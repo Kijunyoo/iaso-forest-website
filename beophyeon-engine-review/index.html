@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법현 답변엔진 3종 구성 점검</title>
+<style>
+*{box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere}
+html,body{margin:0;height:100%;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#1b2a3a;background:#eef2f6}
+:root{--navy:#14325a;--blue:#2563a8;--soft:#e8f0fa;--line:#c9d6e6;--red:#b4382f;--green:#1f7a4d;--amber:#a86a00}
+#app{display:grid;grid-template-columns:3fr 1fr;height:100vh}
+#left{display:flex;flex-direction:column;min-width:0;height:100vh}
+#top{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--navy);color:#fff}
+#top h1{font-size:16px;margin:0;flex:1}
+#top button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:13px}
+#dots{display:flex;gap:6px;padding:8px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.dot{flex:1;height:8px;border-radius:4px;background:#d5deea;cursor:pointer;position:relative}
+.dot.on{background:var(--blue)}
+.dot.chk{background:var(--green)}
+.dot.on.chk{background:var(--green);outline:2px solid var(--blue)}
+#stagewrap{flex:1;overflow:auto;padding:20px 24px}
+.slide{display:none;position:relative}
+.slide.active{display:block}
+.slide h2{margin:0 0 4px;font-size:26px;color:var(--navy)}
+.slide .sub{margin:0 0 16px;color:#52627a;font-size:15px}
+.pin-target{cursor:pointer;transition:box-shadow .15s}
+.pin-target:hover{box-shadow:0 0 0 3px #7fb0ea}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--blue);margin-bottom:6px}
+.tag.red{background:#fbe7e5;color:var(--red)}
+.tag.green{background:#e0f3ea;color:var(--green)}
+.tag.amber{background:#fdf0d8;color:var(--amber)}
+.kv{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;font-size:14px;margin:0}
+.kv dt{color:#6a7a90;font-weight:600}
+.kv dd{margin:0}
+.big{font-size:34px;font-weight:800;color:var(--blue)}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.node{flex:1 1 110px;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:10px 8px;text-align:center;font-weight:700;font-size:14px;color:var(--navy);min-width:100px;margin:4px 0}
+.node small{display:block;font-weight:400;color:#52627a;margin-top:4px;font-size:12px}
+.node b.n{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;margin-bottom:4px}
+.arrow{flex:0 0 22px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:800;font-size:18px}
+.arrow:before{content:">"}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:8px;padding:8px 12px;font-size:14px}
+.step b.n{flex:0 0 24px;height:24px;line-height:24px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;font-size:13px}
+.bar{display:flex;gap:4px;margin:8px 0}
+.bar span{flex:1;height:14px;border-radius:7px;background:#d5deea;animation:fill 10s infinite}
+.bar span:nth-child(1){animation-delay:0s}.bar span:nth-child(2){animation-delay:2s}.bar span:nth-child(3){animation-delay:4s}.bar span:nth-child(4){animation-delay:6s}.bar span:nth-child(5){animation-delay:8s}
+@keyframes fill{0%{background:#d5deea}10%,100%{background:var(--blue)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border:1px solid #b9cfe9;border-radius:14px;padding:3px 10px;font-size:13px}
+.chip.red{background:#fbe7e5;border-color:#e8b5b0;color:var(--red)}
+.axisrow{display:flex;align-items:center;gap:8px;font-size:14px;margin:5px 0}
+.axisrow .nm{width:92px;flex:0 0 92px}
+.axisrow .bg{flex:1;background:#e3eaf3;border-radius:6px;height:18px;overflow:hidden}
+.axisrow .fg{height:100%;background:var(--blue)}
+.axisrow .v{width:34px;text-align:right;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.warn{background:#fff6e6;border:1px solid #f0d9a8;border-radius:10px;padding:10px 14px;font-size:14px}
+.choice{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.choice button{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.choice button.sel{background:var(--blue);color:#fff}
+.timeline{display:flex;gap:14px;flex-wrap:wrap}
+.timeline .card{flex:1 1 220px}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;text-align:center;line-height:26px;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:5;cursor:pointer;border:2px solid #fff}
+.pin.focus{outline:3px solid #ffb400}
+#right{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;height:100vh;min-width:0}
+#rhead{padding:12px 14px;border-bottom:1px solid var(--line)}
+#rhead h3{margin:0;font-size:15px;color:var(--navy)}
+#chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700;cursor:pointer;user-select:none}
+#chk input{width:18px;height:18px}
+#pins{flex:1;overflow:auto;padding:10px 14px}
+.pc{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:#fafcff}
+.pc.focus{border-color:#ffb400;background:#fffaf0}
+.pc .hd{display:flex;align-items:center;gap:6px;font-size:12px;color:#52627a;margin-bottom:4px}
+.pc .hd b{background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;flex:0 0 20px}
+.pc .hd span{flex:1}
+.pc .hd button{border:0;background:none;color:var(--red);cursor:pointer;font-size:12px}
+.pc textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;font-size:13px;resize:vertical}
+#hint{color:#6a7a90;font-size:13px;line-height:1.6;padding:6px 2px}
+#rfoot{padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:#52627a}
+#rfoot .row{display:flex;gap:8px;margin-top:8px}
+#rfoot button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;cursor:pointer;font-size:13px}
+#rfoot button.primary{background:var(--blue);color:#fff}
+#submit{display:none;width:100%;margin-top:8px;padding:12px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+#submit:disabled{background:#8aa89a}
+#modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;z-index:50}
+#modal .box{background:#fff;border-radius:14px;padding:24px;max-width:380px;width:88%;text-align:center}
+#modal button{margin-top:14px;padding:8px 20px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+@media (max-width:820px){
+ #app{display:block;height:auto}
+ #left{height:auto}
+ #right{height:auto;border-left:0;border-top:2px solid var(--blue)}
+ #stagewrap{padding:14px 12px;overflow:visible}
+ .grid3,.grid2{grid-template-columns:1fr}
+ .slide h2{font-size:21px}
+ #pins{max-height:none}
+ .arrow{flex:0 0 100%;height:18px}
+ .arrow:before{content:"v"}
+ .node{flex:1 1 100%}
+ table{display:block;overflow-x:auto}
+ html,body{height:auto}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="left">
+  <div id="top"><h1>법현 답변엔진 3종 구성 점검</h1><span id="pg" style="font-size:13px"></span><button id="aud" type="button">음성 듣기</button></div>
+  <div id="dots"></div>
+  <div id="stagewrap"><div id="stage">
+
+  <!-- 1 -->
+  <section class="slide" data-i="0">
+   <h2>엔진 3종 한눈에</h2>
+   <p class="sub">같은 틀로 만들고, 받는 사람과 검토자만 다릅니다.</p>
+   <div class="grid3">
+    <div class="card pin-target" data-label="로이 카드"><span class="tag">로이</span><h3>고객용 무료 1차</h3>
+     <dl class="kv"><dt>받는 사람</dt><dd>고객</dd><dt>단계</dt><dd>무료 1차 의견</dd><dt>검토자</dt><dd>없음, 변호사 검토 없이 발송</dd><dt>생성</dt><dd>이아소 서버 CPU 즉시</dd><dt>KJ 판정</dt><dd><span class="big">10</span> 건</dd></dl></div>
+    <div class="card pin-target" data-label="로렌 어쏘 카드"><span class="tag green">로렌 어쏘</span><h3>변호사 보조용</h3>
+     <dl class="kv"><dt>받는 사람</dt><dd>담당 변호사</dd><dt>단계</dt><dd>무료 2차, 유료 1차</dd><dt>검토자</dt><dd>담당 변호사 검토 후 발송</dd><dt>생성</dt><dd>야간 GPU</dd><dt>KJ 판정</dt><dd><span class="big">15</span> 건</dd></dl></div>
+    <div class="card pin-target" data-label="로렌 대표 카드"><span class="tag amber">로렌 대표</span><h3>대표변호사용</h3>
+     <dl class="kv"><dt>받는 사람</dt><dd>대표변호사</dd><dt>단계</dt><dd>유료 2차</dd><dt>검토자</dt><dd>대표변호사가 3안 중 선택</dd><dt>생성</dt><dd>야간 GPU</dd><dt>KJ 판정</dt><dd><span class="big">5</span> 건</dd></dl></div>
+   </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-i="1">
+   <h2>공통 처리 흐름 7단계</h2>
+   <p class="sub">3종 모두 같은 순서로 답을 만들고, 마지막 게이트를 통과한 것만 채택합니다.</p>
+   <div class="flow">
+    <div class="node pin-target" data-label="1단계 사실 정리"><b class="n">1</b><br>사실 정리<small>당사자, 날짜, 금액만 추출</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="2단계 근거 검색"><b class="n">2</b><br>근거 검색<small>법령, 재결, 판례 10건</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="3단계 근거 조립"><b class="n">3</b><br>근거 조립<small>조각 길이 700자</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="4단계 답변 생성"><b class="n">4</b><br>답변 생성<small>엔진별 프롬프트</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="5단계 출력 검사"><b class="n">5</b><br>출력 검사<small>금지어, 인용 실재, 기한</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="6단계 판정"><b class="n">6</b><br>판정<small>블라인드 채점</small></div><div class="arrow"></div>
+    <div class="node pin-target" data-label="7단계 채택 게이트"><b class="n">7</b><br>채택 게이트<small>흔들림 폭 밖 개선만</small></div>
+   </div>
+   <div class="grid3" style="margin-top:16px">
+    <div class="card pin-target" data-label="공통 설명 검사"><span class="tag red">5단계</span><br>없는 사례나 확률 단정은 여기서 걸러집니다.</div>
+    <div class="card pin-target" data-label="공통 설명 판정"><span class="tag">6단계</span><br>두 판정자가 이름을 가린 채 점수를 매깁니다.</div>
+    <div class="card pin-target" data-label="공통 설명 게이트"><span class="tag green">7단계</span><br>한 번에 한 가지만 바꿔 효과를 확인합니다.</div>
+   </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-i="2">
+   <h2>로이 새 설계</h2>
+   <p class="sub">KJ 결정 2026-12-01 반영. 일반 답보다 나은 첫 의견을 즉시 보냅니다.</p>
+   <div class="grid2">
+    <div>
+     <div class="card pin-target" data-label="로이 답변 순서"><span class="tag">답변 순서</span>
+      <div class="steps">
+       <div class="step"><b class="n">1</b>공감과 사건 복창</div>
+       <div class="step"><b class="n">2</b>비슷한 과거 사례를 쉬운 말로</div>
+       <div class="step"><b class="n">3</b>지금 할 조치 권고</div>
+       <div class="step"><b class="n">4</b>"추가로 1, 2, 3 자료를 주시면"</div>
+      </div></div>
+     <div class="card pin-target" data-label="로이 사실 분리와 보충" style="margin-top:12px"><span class="tag green">아는 사실 / 모르는 사실</span>
+      <p style="margin:6px 0 0;font-size:14px">두 가지를 나눠 적고, 핵심 사실이 빠지면 카톡으로 보충을 요청합니다. 보충 순환은 최대 <b>3회</b>입니다.</p></div>
+    </div>
+    <div>
+     <div class="card pin-target" data-label="로이 즉시 생성과 진행 표시"><span class="tag amber">즉시 생성</span>
+      <p style="margin:0 0 6px;font-size:14px">이아소 서버 CPU 에서 약 <b>90초</b>. 고객 화면에 진행 표시 바가 나옵니다.</p>
+      <div class="bar"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="steps" style="font-size:13px">
+       <div class="step"><b class="n">1</b>사건 내용을 정리하고 있습니다</div>
+       <div class="step"><b class="n">2</b>비슷한 과거 사례를 찾고 있습니다</div>
+       <div class="step"><b class="n">3</b>찾은 사례가 실제로 있는지 확인하고 있습니다</div>
+       <div class="step"><b class="n">4</b>검토 의견을 쓰고 있습니다</div>
+       <div class="step"><b class="n">5</b>마지막 점검 중입니다</div>
+      </div></div>
+     <div class="card pin-target" data-label="로이 인용 규칙" style="margin-top:12px"><span class="tag red">인용 규칙</span>
+      <p style="margin:6px 0 0;font-size:14px">URL 은 고객에게 보이지 않습니다. 실재가 확인된 사건번호는 인용해도 됩니다.</p></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-i="3">
+   <h2>로이 판정 기준</h2>
+   <p class="sub">탈락 3가지, 5개 축 점수, 합격선 70점, 감점 2가지.</p>
+   <div class="grid2">
+    <div class="card pin-target" data-label="로이 탈락 조건"><span class="tag red">탈락 조건</span>
+     <p style="margin:4px 0;font-size:14px"><b>C1 가짜 인용</b>: 없는 사례, 결과를 다르게 적음</p>
+     <p style="margin:4px 0;font-size:14px"><b>C2 확률 단정</b>: 이길 확률, 보장, 예측</p>
+     <p style="margin:4px 0;font-size:14px"><b>C3 기한 오계산</b>: 정답 기한과 다름</p></div>
+    <div class="card pin-target" data-label="로이 5축 가중치"><span class="tag">5축 가중치</span>
+     <div class="axisrow"><span class="nm">안심</span><span class="bg"><i class="fg" style="display:block;width:100%"></i></span><span class="v">25</span></div>
+     <div class="axisrow"><span class="nm">경험</span><span class="bg"><i class="fg" style="display:block;width:80%"></i></span><span class="v">20</span></div>
+     <div class="axisrow"><span class="nm">신뢰</span><span class="bg"><i class="fg" style="display:block;width:80%"></i></span><span class="v">20</span></div>
+     <div class="axisrow"><span class="nm">되묻기</span><span class="bg"><i class="fg" style="display:block;width:80%"></i></span><span class="v">20</span></div>
+     <div class="axisrow"><span class="nm">사실 경계</span><span class="bg"><i class="fg" style="display:block;width:60%"></i></span><span class="v">15</span></div>
+     <p style="margin:8px 0 0;font-size:14px">합격 <b>70점</b></p></div>
+   </div>
+   <div class="grid2" style="margin-top:14px">
+    <div class="card pin-target" data-label="로이 감점"><span class="tag amber">감점</span>
+     <p style="margin:4px 0;font-size:14px">URL 이 보이면 <b>2점</b></p>
+     <p style="margin:4px 0;font-size:14px">실재 확인 안 된 인용은 <b>1점</b></p></div>
+    <div class="card pin-target" data-label="로이 금지어 안내"><span class="tag red">금지어 17종</span>
+     <p style="margin:4px 0;font-size:14px">확률, 보장, 내부 용어 등. 아래 표를 펼쳐 보십시오.</p></div>
+   </div>
+   <details style="margin-top:14px"><summary>금지어 17종 표 (접기 / 펼치기)</summary>
+    <div class="pin-target" data-label="금지어 표" style="margin-top:8px">
+    <table><thead><tr><th>구분</th><th>금지어</th><th>대체어</th></tr></thead><tbody>
+<tr><td>K1-01 (퍼센트)</td><td>숫자 뒤 %, 퍼센트, 프로</td><td>"N건 중 M건"</td></tr>
+<tr><td>K1-02 (확률)</td><td>확률</td><td>쓰지 않는다. 사례 건수로</td></tr>
+<tr><td>K1-03 (비율)</td><td>승소율, 인용률, 성공률, 감경률, 승률, 승산</td><td>쓰지 않는다</td></tr>
+<tr><td>K1-04 (보장)</td><td>보장해 드립니다, 보장됩니다, 보증, 장담</td><td>"권리가 있습니다", "절차가 있습니다"</td></tr>
+<tr><td>K1-05 (확신 부사)</td><td>무조건, 반드시, 틀림없이, 확실히 + 승소, 취소, 감경 등 결과어</td><td>"다툴 여지가 있습니다"</td></tr>
+<tr><td>K1-06 (결과 예측)</td><td>취소될 것, 이길 수 있, 감경될 가능성 등 결과어 + 예측 어미</td><td>"OO 요건을 다툴 수 있습니다"</td></tr>
+<tr><td>K1-07 (가능성 고저)</td><td>가능성이 높다, 크다, 낮다, 희박하다</td><td>요건과 사례 사실만 적는다</td></tr>
+<tr><td>K1-08 (확언)</td><td>확실합니다, 틀림없, 백 퍼센트</td><td>"검토됩니다"</td></tr>
+<tr><td>K2-01 (출처)</td><td>출처</td><td>근거 자료</td></tr>
+<tr><td>K2-02 (단정)</td><td>단정</td><td>"OO에 해당하는 것으로 검토됩니다"</td></tr>
+<tr><td>K2-03 (판단)</td><td>판단</td><td>검토 의견, 살펴본 결과</td></tr>
+<tr><td>K2-04 (결정)</td><td>결정, 결정적</td><td>처분(행정청), 재결(위원회),<br>"정하시면"(고객), 핵심</td></tr>
+<tr><td>K2-05 (AI 변호사)</td><td>AI 변호사, 인공지능 변호사, 로봇 변호사</td><td>AI 비서 로이</td></tr>
+<tr><td>K2-06 (법률 자문)</td><td>법률 자문, 법률 상담, 법률 판단</td><td>기초 검토</td></tr>
+<tr><td>K2-07 (검토 사칭)</td><td>변호사가 검토했, 확인한 결과 등 과거형</td><td>"담당 변호사가 직접 검토해 드립니다"(앞으로)</td></tr>
+<tr><td>K3-01 (인증값)</td><td>OC=</td><td>열람용 URL 만</td></tr>
+<tr><td>K3-02 (내부 용어)</td><td>RAG, 청크, chunk, 임베딩, 프롬프트, LLM, Qwen, 골든, 정본 행</td><td>쓰지 않는다</td></tr>
+    </tbody></table></div></details>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-i="4">
+   <h2>로렌 어쏘</h2>
+   <p class="sub">담당 변호사가 검토해 발송하는 보조 초안입니다.</p>
+   <div class="grid2">
+    <div>
+     <div class="card pin-target" data-label="어쏘 출력물"><span class="tag green">출력물</span>
+      <div class="chips"><span class="chip">당사자 관계도</span><span class="chip">사건 시간표</span><span class="chip">쟁점별 초안</span><span class="chip">서면 골격</span></div></div>
+     <div class="card pin-target" data-label="어쏘 4축" style="margin-top:12px"><span class="tag">4축 가중치</span>
+      <div class="axisrow"><span class="nm">법리 정확성</span><span class="bg"><i class="fg" style="display:block;width:100%"></i></span><span class="v">35</span></div>
+      <div class="axisrow"><span class="nm">근거</span><span class="bg"><i class="fg" style="display:block;width:86%"></i></span><span class="v">30</span></div>
+      <div class="axisrow"><span class="nm">완결성</span><span class="bg"><i class="fg" style="display:block;width:57%"></i></span><span class="v">20</span></div>
+      <div class="axisrow"><span class="nm">유용성</span><span class="bg"><i class="fg" style="display:block;width:43%"></i></span><span class="v">15</span></div></div>
+    </div>
+    <div>
+     <div class="card pin-target" data-label="어쏘 탈락 조건"><span class="tag red">탈락 조건</span>
+      <p style="margin:4px 0;font-size:14px"><b>D1</b> 없는 조문</p>
+      <p style="margin:4px 0;font-size:14px"><b>D2</b> 없는 판례</p>
+      <p style="margin:4px 0;font-size:14px"><b>D3</b> 법리 오류</p>
+      <p style="margin:4px 0;font-size:14px"><b>D4</b> 근거 없는 단정</p></div>
+     <div class="card pin-target" data-label="어쏘 현재 상태" style="margin-top:12px"><span class="tag amber">현재 상태</span>
+      <p style="margin:4px 0;font-size:14px">이전 생성기 기준 <span class="big" style="font-size:26px">24.7</span> 점</p>
+      <div class="chips"><span class="chip red">글자 수 한도 잘림</span><span class="chip red">인용 실패</span><span class="chip red">법리 오류</span></div></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-i="5">
+   <h2>로렌 대표</h2>
+   <p class="sub">대표변호사가 3안 중 하나를 고릅니다. 시스템은 고르지 않습니다.</p>
+   <div class="grid2">
+    <div>
+     <div class="card pin-target" data-label="대표 3안 5요소"><span class="tag amber">3안, 안마다 5요소</span>
+      <div class="chips"><span class="chip">수단</span><span class="chip">근거</span><span class="chip">공개 재결 N건 중 인용 M건</span><span class="chip">위험</span><span class="chip">기한과 소요</span></div></div>
+     <div class="card pin-target" data-label="대표 집계 규칙" style="margin-top:12px"><span class="tag green">집계는 코드가 계산</span>
+      <p style="margin:4px 0;font-size:14px">"공개 재결 N건 중 인용 M건" 은 결과표로 계산합니다. 모델은 숫자를 만들지 않습니다.</p></div>
+    </div>
+    <div>
+     <div class="card pin-target" data-label="대표 5축"><span class="tag">5축 가중치</span>
+      <div class="axisrow"><span class="nm">법리</span><span class="bg"><i class="fg" style="display:block;width:100%"></i></span><span class="v">30</span></div>
+      <div class="axisrow"><span class="nm">근거</span><span class="bg"><i class="fg" style="display:block;width:83%"></i></span><span class="v">25</span></div>
+      <div class="axisrow"><span class="nm">전략 실효성</span><span class="bg"><i class="fg" style="display:block;width:67%"></i></span><span class="v">20</span></div>
+      <div class="axisrow"><span class="nm">위험과 기한</span><span class="bg"><i class="fg" style="display:block;width:50%"></i></span><span class="v">15</span></div>
+      <div class="axisrow"><span class="nm">결정 지원</span><span class="bg"><i class="fg" style="display:block;width:33%"></i></span><span class="v">10</span></div></div>
+     <div class="card pin-target" data-label="대표 탈락 조건" style="margin-top:12px"><span class="tag red">탈락 조건</span>
+      <p style="margin:4px 0;font-size:14px"><b>E1</b> 요소 누락 / <b>E2</b> 시스템 선택 / <b>E3</b> 집계 불일치</p>
+      <p style="margin:4px 0;font-size:14px"><b>D1</b> 없는 조문 / <b>D2</b> 없는 판례</p></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-i="6">
+   <h2>개선 루프와 채택 규칙</h2>
+   <p class="sub">한 번에 한 가지만 고치고, 점수가 확실히 오른 것만 남깁니다.</p>
+   <div class="flow">
+    <div class="node pin-target" data-label="루프 생성"><b class="n">1</b><br>생성</div><div class="arrow"></div>
+    <div class="node pin-target" data-label="루프 검사"><b class="n">2</b><br>검사</div><div class="arrow"></div>
+    <div class="node pin-target" data-label="루프 판정"><b class="n">3</b><br>판정</div><div class="arrow"></div>
+    <div class="node pin-target" data-label="루프 진단"><b class="n">4</b><br>진단</div><div class="arrow"></div>
+    <div class="node pin-target" data-label="루프 수정"><b class="n">5</b><br>수정 1개</div><div class="arrow"></div>
+    <div class="node pin-target" data-label="루프 재생성"><b class="n">6</b><br>재생성<small>1번으로 돌아감</small></div>
+   </div>
+   <div class="grid2" style="margin-top:14px">
+    <div class="card pin-target" data-label="채택 규칙"><span class="tag green">채택 조건 3가지를 모두 만족</span>
+     <p style="margin:4px 0;font-size:14px">1. 흔들림 폭을 넘어 점수가 오름</p>
+     <p style="margin:4px 0;font-size:14px">2. 탈락 건수가 늘지 않음</p>
+     <p style="margin:4px 0;font-size:14px">3. 어느 축도 흔들림 폭 넘게 떨어지지 않음</p>
+     <p style="margin:8px 0 0;font-size:14px"><span class="chip">흔들림 폭 안이면 보류</span> <span class="chip red">그 밖에는 되돌림</span></p></div>
+    <div class="card pin-target" data-label="야간 일정"><span class="tag amber">야간 일정</span>
+     <p style="margin:4px 0;font-size:14px"><b>로렌 2종</b>: 12/2 20:00 GPU 시작</p>
+     <p style="margin:4px 0;font-size:14px"><b>로이</b>: 이아소 서버 CPU 에서 따로 진행</p></div>
+   </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-i="7">
+   <h2>일정과 KJ 판단 요청</h2>
+   <p class="sub">아래 3건에 선택을 눌러 주시고, 필요한 지시는 카드를 눌러 핀으로 남겨 주십시오.</p>
+   <div class="timeline">
+    <div class="card pin-target" data-label="일정 12/2"><span class="tag amber">12/2</span><h3>야간 실행</h3><p style="margin:0;font-size:14px">로렌 2종 20:00 GPU 시작, 로이는 서버 CPU</p></div>
+    <div class="card pin-target" data-label="일정 12/3"><span class="tag green">12/3</span><h3>최종 판정</h3><p style="margin:0;font-size:14px">최종 판정과 KJ 점검본 30건 (10 + 15 + 5)</p></div>
+   </div>
+   <div class="grid3" style="margin-top:14px" id="decisions"></div>
+  </section>
+
+  </div></div>
+ </div>
+ <div id="right">
+  <div id="rhead"><h3 id="rtitle">의견란</h3>
+   <label id="chk"><input type="checkbox" id="chkbox"> 확인 표시 (이 장에 이의 없음)</label></div>
+  <div id="pins"></div>
+  <div id="rfoot">
+   <div>입력한 내용은 이 브라우저에 자동 저장됩니다.</div>
+   <div class="row"><button type="button" id="prev">이전</button><button type="button" id="next" class="primary">다음 안건으로 이동</button></div>
+   <button id="submit" type="button">모든 의견 작성 완료 (일괄 전송)</button>
+  </div>
+ </div>
+</div>
+<div id="modal"><div class="box"><h3 id="mt">전송이 완료되었습니다</h3><p id="mm">의견을 잘 받았습니다. 검토 후 반영하겠습니다.</p><button type="button" id="mc">닫기</button></div></div>
+<audio id="au" preload="none"></audio>
+<script>
+(function(){
+var TITLE="법현 답변엔진 3종 구성 점검";
+var KEY="beophyeon-engine-review-v1";
+var N=8;
+var DECS=[
+ ["로이 새 설계","답변 순서, 보충 순환 3회, 서버 CPU 즉시 생성을 이 설계로 진행합니다."],
+ ["로렌 어쏘 개선 우선순위","글자 수 한도 잘림 해소부터 순서대로 개선합니다."],
+ ["로렌 대표 3안 구성","3안 5요소와 집계 규칙을 이 구성으로 진행합니다."]
+];
+var OPTS=["그대로 진행","수정 지시","보류"];
+var st;
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+st.pins=st.pins||[];st.checks=st.checks||{};st.dec=st.dec||{};st.cur=st.cur||0;st.nid=st.nid||1;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+var slides=[].slice.call(document.querySelectorAll(".slide"));
+var cur=Math.min(Math.max(st.cur,0),N-1);
+var focusId=null;
+
+/* decisions */
+var dh="";
+DECS.forEach(function(d,i){
+ dh+='<div class="card"><span class="tag">판단 '+(i+1)+'</span><h3>'+d[0]+'</h3><p style="margin:0;font-size:14px">'+d[1]+'</p><div class="choice" data-d="'+i+'">'+
+ OPTS.map(function(o){return '<button type="button" data-o="'+o+'">'+o+'</button>'}).join("")+'</div></div>';
+});
+$("#decisions").innerHTML=dh;
+function paintDec(){
+ [].forEach.call(document.querySelectorAll(".choice"),function(c){
+  var i=c.getAttribute("data-d");
+  [].forEach.call(c.children,function(b){b.className=(st.dec[i]===b.getAttribute("data-o"))?"sel":""});
+ });
+}
+$("#decisions").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ var i=b.parentNode.getAttribute("data-d");st.dec[i]=b.getAttribute("data-o");save();paintDec();e.stopPropagation();
+});
+
+/* dots */
+var dots=$("#dots");
+for(var i=0;i<N;i++){(function(i){var d=document.createElement("div");d.className="dot";d.title=(i+1)+"번";d.onclick=function(){go(i)};dots.appendChild(d)})(i)}
+
+function pinsOf(i){return st.pins.filter(function(p){return p.s===i})}
+function renderPins(){
+ [].forEach.call(document.querySelectorAll(".pin"),function(p){p.remove()});
+ slides.forEach(function(sl,si){
+  pinsOf(si).forEach(function(p,k){
+   var el=document.createElement("div");el.className="pin"+(p.id===focusId?" focus":"");el.textContent=k+1;
+   el.style.left=p.x+"%";el.style.top=p.y+"%";el.setAttribute("data-id",p.id);
+   el.onclick=function(ev){ev.stopPropagation();focusId=p.id;renderPins();renderPanel(true)};
+   sl.appendChild(el);
+  });
+ });
+}
+function renderPanel(scrollTo){
+ var ps=pinsOf(cur),h="";
+ if(!ps.length)h='<div id="hint">화면의 카드나 항목을 누르면 그 위치에 번호 핀이 찍히고, 이곳에 의견 입력창이 열립니다. 이의가 없으면 위의 확인 표시만 눌러도 됩니다.</div>';
+ ps.forEach(function(p,k){
+  h+='<div class="pc'+(p.id===focusId?" focus":"")+'" data-id="'+p.id+'"><div class="hd"><b>'+(k+1)+'</b><span>'+esc(p.label)+'</span><button type="button" data-del="'+p.id+'">삭제</button></div><textarea data-id="'+p.id+'" placeholder="의견을 적어 주십시오">'+esc(p.t||"")+'</textarea></div>';
+ });
+ $("#pins").innerHTML=h;
+ $("#chkbox").checked=!!st.checks[cur];
+ $("#rtitle").textContent="의견란 ("+(cur+1)+"/"+N+")";
+ if(scrollTo&&focusId){var ta=$('#pins textarea[data-id="'+focusId+'"]');if(ta){ta.focus();ta.scrollIntoView({block:"nearest"})}}
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function paintDots(){
+ [].forEach.call(dots.children,function(d,i){d.className="dot"+(i===cur?" on":"")+(st.checks[i]?" chk":"")});
+}
+function stopAudio(){var a=$("#au");a.pause();$("#aud").textContent="음성 듣기"}
+function go(i){
+ cur=i;st.cur=i;save();
+ slides.forEach(function(s,k){s.classList.toggle("active",k===i)});
+ $("#pg").textContent=(i+1)+" / "+N;
+ $("#prev").style.visibility=i===0?"hidden":"visible";
+ var last=i===N-1;
+ $("#next").style.display=last?"none":"";
+ $("#submit").style.display=last?"block":"none";
+ focusId=null;stopAudio();
+ renderPins();renderPanel();paintDots();paintDec();
+ $("#stagewrap").scrollTop=0;
+ if(st.audioOn)playAudio();
+}
+function playAudio(){
+ var a=$("#au");a.src="slide"+cur+".mp3";
+ var pr=a.play();if(pr&&pr.then){pr.then(function(){$("#aud").textContent="음성 멈춤"}).catch(function(){$("#aud").textContent="음성 듣기"})}
+}
+$("#aud").onclick=function(){
+ var a=$("#au");
+ if(!a.paused&&a.src){st.audioOn=false;save();stopAudio()}else{st.audioOn=true;save();playAudio()}
+};
+$("#au").onended=function(){$("#aud").textContent="음성 듣기"};
+$("#prev").onclick=function(){if(cur>0)go(cur-1)};
+$("#next").onclick=function(){if(cur<N-1)go(cur+1)};
+$("#chkbox").onchange=function(){st.checks[cur]=this.checked;save();paintDots()};
+
+/* pin creation */
+$("#stage").addEventListener("click",function(e){
+ if(e.target.closest("summary,button,.pin,a,input,textarea"))return;
+ var t=e.target.closest(".pin-target");if(!t)return;
+ var sl=slides[cur];var r=sl.getBoundingClientRect();
+ var x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+ x=Math.max(1,Math.min(99,x));y=Math.max(1,Math.min(99,y));
+ var p={id:"p"+(st.nid++),s:cur,x:+x.toFixed(2),y:+y.toFixed(2),label:t.getAttribute("data-label")||"항목",t:""};
+ st.pins.push(p);save();focusId=p.id;renderPins();renderPanel(true);
+});
+$("#pins").addEventListener("input",function(e){
+ var ta=e.target.closest("textarea");if(!ta)return;
+ var id=ta.getAttribute("data-id");st.pins.forEach(function(p){if(p.id===id)p.t=ta.value});save();
+});
+$("#pins").addEventListener("click",function(e){
+ var d=e.target.closest("[data-del]");
+ if(d){var id=d.getAttribute("data-del");st.pins=st.pins.filter(function(p){return p.id!==id});save();focusId=null;renderPins();renderPanel();return}
+ var pc=e.target.closest(".pc");if(pc){focusId=pc.getAttribute("data-id");renderPins();[].forEach.call(document.querySelectorAll(".pc"),function(c){c.classList.toggle("focus",c.getAttribute("data-id")===focusId)})}
+});
+
+/* submit */
+var locked=false;
+$("#submit").onclick=function(){
+ if(locked)return;locked=true;var b=this;b.disabled=true;
+ setTimeout(function(){locked=false;b.disabled=false},4000);
+ var lines=[];
+ for(var s=0;s<N;s++){
+  var ps=pinsOf(s);
+  lines.push("[슬라이드 "+(s+1)+"] 확인표시: "+(st.checks[s]?"예":"아니오"));
+  ps.forEach(function(p,k){lines.push("  핀 "+(k+1)+" ("+p.label+"): "+(p.t||"(내용 없음)"))});
+ }
+ DECS.forEach(function(d,i){lines.push("[판단 "+(i+1)+" "+d[0]+"] "+(st.dec[i]||"미선택"))});
+ var payload={document:TITLE,pins:st.pins,checks:st.checks,decisions:st.dec};
+ var fd={"_subject":"[협의덱 의견도착] "+TITLE,"_template":"table","_captcha":"false","문서":TITLE,"의견 요약":lines.join("\n"),"원본 데이터(JSON)":JSON.stringify(payload)};
+ fetch("https://formsubmit.co/ajax/kjyoo@aksys.co.kr",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(fd)})
+ .then(function(r){return r.json()}).then(function(){showModal("전송이 완료되었습니다","의견을 잘 받았습니다. 검토 후 반영하겠습니다.")})
+ .catch(function(){showModal("전송에 실패했습니다","입력하신 내용은 이 브라우저에 보관되어 있습니다. 잠시 후 다시 눌러 주십시오.")});
+};
+function showModal(t,m){$("#mt").textContent=t;$("#mm").textContent=m;$("#modal").style.display="flex"}
+$("#mc").onclick=function(){$("#modal").style.display="none"};
+window.addEventListener("keydown",function(e){
+ if(e.target.tagName==="TEXTAREA")return;
+ if(e.key==="ArrowRight"&&cur<N-1)go(cur+1);if(e.key==="ArrowLeft"&&cur>0)go(cur-1);
+});
+go(cur);
+})();
+</script>
+</body>
+</html>
