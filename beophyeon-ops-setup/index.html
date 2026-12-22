@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법률사무소 법현 | 온라인 운영 전환 사전 협의 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2540;
+    --navy-light: #1B3A63;
+    --gold: #B4833E;
+    --gold-bg: #FDF8F0;
+    --gold-border: #E8D2B0;
+    --safe: #0D7A5F;
+    --safe-bg: #ECF8F4;
+    --safe-border: #B7E4D7;
+    --warn: #B93815;
+    --warn-bg: #FEF3F0;
+    --warn-border: #F8C9BC;
+    --bg: #F3F5F9;
+    --card: #FFFFFF;
+    --text: #1A2433;
+    --muted: #556275;
+    --border: #DCE2EC;
+    --shadow: 0 4px 16px rgba(15, 37, 64, 0.06);
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* Header */
+  .top-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #17355B 100%);
+    color: #FFFFFF;
+    padding: 20px 28px 18px;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 20px rgba(15, 37, 64, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-area h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-tag {
+    background: var(--gold);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0;
+  }
+
+  .brand-sub {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: #CBD7E8;
+  }
+
+  .trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .trust-badge {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trust-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+    display: inline-block;
+  }
+
+  /* Topic Tabs */
+  .nav-bar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 28px;
+  }
+
+  .nav-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    border: 1.5px solid var(--border);
+    background: #F8FAFC;
+    color: var(--muted);
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: inherit;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--navy-light);
+    color: var(--navy);
+    background: #FFFFFF;
+  }
+
+  .tab-btn.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+    box-shadow: 0 3px 10px rgba(15, 37, 64, 0.2);
+  }
+
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    background: rgba(15, 37, 64, 0.1);
+    color: var(--navy);
+  }
+
+  .tab-btn.active .tab-num {
+    background: var(--gold);
+    color: #FFFFFF;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .progress-track {
+    width: 120px;
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--safe);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1520px;
+    margin: 20px auto 40px;
+    padding: 0 28px;
+  }
+
+  /* Topic Banner */
+  .topic-banner {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--navy);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .topic-banner h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .topic-banner p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .banner-pill {
+    background: var(--safe-bg);
+    color: var(--safe);
+    border: 1px solid var(--safe-border);
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 3-Column Dashboard Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.05fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .col-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .col-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .col-head.left-head { background: #F8FAFD; border-top: 4px solid var(--navy); }
+  .col-head.mid-head  { background: #F5FBF9; border-top: 4px solid var(--safe); }
+  .col-head.right-head{ background: #FDF9F3; border-top: 4px solid var(--gold); }
+
+  .col-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .col-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #E8EEF6;
+    color: var(--navy);
+  }
+
+  .mid-head .col-badge { background: #D7F2E9; color: var(--safe); }
+  .right-head .col-badge { background: #F5E6CE; color: #8A5E21; }
+
+  .col-body {
+    padding: 18px;
+  }
+
+  /* Info Blocks */
+  .info-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 12px;
+    background: #FAFBFD;
+  }
+
+  .info-box:last-child { margin-bottom: 0; }
+
+  .info-box h4 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .info-box p, .info-box li {
+    margin: 0;
+    font-size: 14px;
+    color: #2D3B4E;
+  }
+
+  .info-box ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .info-box li { margin-bottom: 5px; }
+
+  .info-box.safe-box {
+    background: var(--safe-bg);
+    border-color: var(--safe-border);
+  }
+
+  .info-box.safe-box h4 { color: var(--safe); }
+
+  .info-box.warn-box {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+  }
+
+  .info-box.warn-box h4 { color: var(--warn); }
+
+  .info-box.gold-box {
+    background: var(--gold-bg);
+    border-color: var(--gold-border);
+  }
+
+  .info-box.gold-box h4 { color: #8A5E21; }
+
+  /* Flow Steps */
+  .flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    position: relative;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-content h5 {
+    margin: 0 0 3px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .step-content p {
+    margin: 0;
+    font-size: 13.8px;
+    color: #36455A;
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: var(--safe);
+    font-weight: 800;
+    font-size: 14px;
+    margin: -5px 0;
+    user-select: none;
+  }
+
+  /* Split Role Table */
+  .role-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .role-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #FAFBFD;
+  }
+
+  .role-card.owner { border-top: 3px solid var(--navy); }
+  .role-card.operator { border-top: 3px solid var(--safe); }
+
+  .role-card h5 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .role-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .role-card li { margin-bottom: 4px; }
+
+  /* Checklist & Actions */
+  .party-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px 0 10px;
+  }
+
+  .party-law { background: #E6EDF7; color: var(--navy); }
+  .party-kj  { background: #E4F5EE; color: var(--safe); }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .check-item:hover {
+    border-color: var(--gold);
+    background: #FFFCF7;
+  }
+
+  .check-item.checked {
+    background: var(--safe-bg);
+    border-color: var(--safe-border);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--safe);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-text strong {
+    display: block;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .check-text span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Memo Box */
+  .memo-area {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .memo-area label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .memo-area textarea {
+    width: 100%;
+    min-height: 72px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    resize: vertical;
+    color: var(--text);
+    background: #FAFBFD;
+  }
+
+  .memo-area textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    background: #FFFFFF;
+  }
+
+  .save-hint {
+    font-size: 12px;
+    color: var(--safe);
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Footer Nav & Submit */
+  .bottom-bar {
+    margin-top: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.16s ease;
+  }
+
+  .btn-outline {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+  }
+
+  .btn-outline:hover { border-color: var(--navy); background: #F8FAFC; }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover { background: var(--navy-light); }
+
+  .btn-submit {
+    background: var(--safe);
+    color: #FFFFFF;
+  }
+
+  .btn-submit:hover { background: #0A634C; }
+
+  .btn-submit:disabled {
+    background: #94A3B8;
+    cursor: not-allowed;
+  }
+
+  /* Guarantee Grid */
+  .guarantee-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .g-item {
+    border: 1px solid var(--safe-border);
+    background: #FFFFFF;
+    border-radius: 9px;
+    padding: 10px 13px;
+  }
+
+  .g-item strong {
+    color: var(--safe);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .g-item span {
+    font-size: 13.3px;
+    color: #2D3B4E;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 37, 64, 0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 100%;
+    padding: 26px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-box h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 19px;
+  }
+
+  .modal-box p {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: #334155;
+  }
+
+  /* Responsive */
+  @media (max-width: 1120px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .role-split { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .top-header, .nav-bar, .main-wrap { padding-left: 16px; padding-right: 16px; }
+    .brand-area h1 { font-size: 18px; }
+    .tab-btn { font-size: 13px; padding: 8px 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-inner">
+    <div class="brand-area">
+      <h1>
+        <span>법률사무소 법현 | 온라인 운영 전환 사전 협의</span>
+        <span class="brand-tag">2026-12-23 12:00 미팅</span>
+      </h1>
+      <p class="brand-sub">변호사법 제34조 준수 명의 구조, 이아소 안전 대행 세팅 방식, 주제별 준비사항 및 안심 잠금장치</p>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge"><span class="dot"></span>모든 소유권 100% 법현 귀속</div>
+      <div class="trust-badge"><span class="dot"></span>수임료 100% 법현 통장 직수령</div>
+      <div class="trust-badge"><span class="dot"></span>언제든 1클릭 권한 회수 가능</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" aria-label="협의 주제 선택">
+  <div class="nav-inner">
+    <div class="tabs" id="topicTabs"></div>
+    <div class="progress-wrap">
+      <span id="progressText">확인 0 / 0</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-wrap">
+  <section class="topic-banner" id="topicBanner"></section>
+
+  <section class="grid-3">
+    <!-- Left Column: Background & Reason -->
+    <article class="col-card">
+      <div class="col-head left-head">
+        <h3 class="col-title">1. 배경 및 이유</h3>
+        <span class="col-badge">WHY / 준법 근거</span>
+      </div>
+      <div class="col-body" id="colLeft"></div>
+    </article>
+
+    <!-- Center Column: Operations Flow & Method -->
+    <article class="col-card">
+      <div class="col-head mid-head">
+        <h3 class="col-title">2. 운영 플로우 및 안전 세팅 방법</h3>
+        <span class="col-badge">HOW / 안심 구조</span>
+      </div>
+      <div class="col-body" id="colMid"></div>
+    </article>
+
+    <!-- Right Column: Preparation & Action -->
+    <article class="col-card">
+      <div class="col-head right-head">
+        <h3 class="col-title">3. 각자 준비/제공 사항 및 Action</h3>
+        <span class="col-badge">ACTION / 체크</span>
+      </div>
+      <div class="col-body" id="colRight"></div>
+    </article>
+  </section>
+
+  <footer class="bottom-bar">
+    <div style="font-size:13.5px; color:var(--muted);">
+      체크 표시와 메모는 브라우저에 자동 저장됩니다. 상단 탭 또는 이전/다음 버튼으로 6개 주제를 순서대로 검토하실 수 있습니다.
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-outline" id="btnPrev" type="button">이전 주제</button>
+      <button class="btn btn-primary" id="btnNext" type="button">다음 주제</button>
+      <button class="btn btn-outline" id="btnCopy" type="button">체크/메모 요약 복사</button>
+      <button class="btn btn-submit" id="btnSubmit" type="button" style="display:none;">미팅 전 확인 의견 일괄 전송</button>
+    </div>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="doneModal">
+  <div class="modal-box">
+    <h3>사전 확인 의견이 전송되었습니다</h3>
+    <p id="modalMsg">체크하신 준비 항목과 메모가 유기준 대표에게 정상 전달되었습니다. 오늘 12시 미팅에서 바로 확정 진행하겠습니다.</p>
+    <div style="text-align:right;">
+      <button class="btn btn-primary" id="btnCloseModal" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = [
+  {
+    id: 'trust',
+    num: '0',
+    shortTitle: '핵심 원칙 & 안심장치',
+    title: '0. 변호사법 준수 원칙 및 대표변호사님 안심 5대 잠금장치',
+    subtitle: '복잡한 IT 계정 개설은 이아소(유기준 대표)가 전담 대행하되, 모든 소유권과 자금 통제권은 100% 법률사무소 법현에 고정하는 구조입니다.',
+    pill: '용도 외 사용 0% / 소유권 100% 법현',
+    left: `
+      <div class="info-box">
+        <h4>어제 협의한 변호사법 제34조 기본 원칙</h4>
+        <ul>
+          <li><strong>대외 주체 단일화:</strong> 고객이 보고, 대화하고, 계약하고, 결제하는 모든 창구는 <strong>법률사무소 법현</strong> 명의여야 합니다.</li>
+          <li><strong>자금 흐름 완전 분리:</strong> 의뢰인 수임료는 100% 법현 통장으로 직입금되고, 광고비와 발송 실비도 법현 전용 카드로 직접 집행합니다.</li>
+          <li><strong>이아소(AKSys/IASO) 역할:</strong> 매출 비례 배분 없이 약정된 시스템 개발 및 운영 대행 역할만 수행합니다.</li>
+        </ul>
+      </div>
+      <div class="info-box gold-box">
+        <h4>왜 유기준 대표가 세팅을 대행하는가?</h4>
+        <p>카카오 비즈 심사, Solapi 발신프로필, PG 가맹, 모두싸인 API, 네이버/구글 광고주 인증은 설정 항목이 매우 복잡합니다. 대표변호사님께서 직접 시간을 쓰시지 않도록 <strong>필요한 서류와 본인인증만 최소한으로 받아 유기준 대표가 초기 세팅을 일괄 완료</strong>해 드립니다.</p>
+      </div>
+      <div class="info-box safe-box">
+        <h4>서류/카드 제공 시 가장 중요한 전제</h4>
+        <p>서류와 전용 카드를 제공하시는 만큼, <strong>"법현 온라인 운영 외 다른 어떤 용도로도 절대 쓰이지 않는다"</strong>는 확신을 말뿐 아니라 <strong>시스템 구조와 서면 확약</strong>으로 보장합니다.</p>
+      </div>
+    `,
+    mid: `
+      <div class="guarantee-grid">
+        <div class="g-item">
+          <strong>잠금 1. 전용 용도 제한 및 서면 확약</strong>
+          <span>제공받는 사업자등록증, 카드, 인증 정보는 오직 "법률사무소 법현 5대 공식 계정(카카오, 알림톡, PG, 모두싸인, 광고)" 초기 개설 용도로만 사용하며, 타 사업/타 용도 사용 및 외부 보관을 금지하는 확약서를 교부합니다.</span>
+        </div>
+        <div class="g-item">
+          <strong>잠금 2. 전용 카드 분리 + 월 한도 + 실시간 알림 직수신</strong>
+          <span>법현 전용 체크/신용카드 1장을 별도 지정하고 월 이용 한도를 낮게 설정합니다. 모든 승인 문자와 앱 알림은 100% 대표변호사님 휴대폰으로 즉시 도착합니다.</span>
+        </div>
+        <div class="g-item">
+          <strong>잠금 3. 수임료 100% 법현 통장 직수령 (이아소 경유 0원)</strong>
+          <span>PG 정산 계좌는 법현 명의 통장으로 고정됩니다. 이아소 측은 정산 계좌 변경이나 출금 권한을 일절 갖지 않습니다.</span>
+        </div>
+        <div class="g-item">
+          <strong>잠금 4. 마스터 소유권 즉시 인계 + 복구 메일 통일</strong>
+          <span>모든 계정의 마스터(소유자) 및 복구 이메일을 법현 대표 이메일로 등록합니다. 세팅 완료 즉시 이아소는 "운영 관리자(매니저)" 권한만 남깁니다.</span>
+        </div>
+        <div class="g-item">
+          <strong>잠금 5. 비밀번호 비공유 + 언제든 1클릭 권한 회수</strong>
+          <span>초기 세팅 완료 후 비밀번호를 대표님께서 변경하시거나, 각 플랫폼 관리자 화면에서 1클릭만으로 이아소 운영 권한을 즉시 해지/정지할 수 있습니다.</span>
+        </div>
+      </div>
+    `,
+    lawActions: [
+      { id: 't0_l1', title: '법현 전용 결제 카드 1장 지정 (월 한도 설정 권장)', desc: '광고비, 모두싸인, 알림톡 실비 전용. 승인 알림은 대표님 휴대폰 직수신' },
+      { id: 't0_l2', title: '법현 공식 서류 1세트 제공 (전용 용도)', desc: '사업자등록증, 정산 통장 사본, 변호사 등록증(심사 시), 통신서비스 이용증명원' },
+      { id: 't0_l3', title: '마스터 소유용 법현 대표 이메일 확인', desc: '모든 계정의 소유자/복구 메일을 법현 이메일로 통일' }
+    ],
+    kjActions: [
+      { id: 't0_k1', title: '목적 외 사용 금지 및 초기 세팅 대행 확약서 작성/전달', desc: '법현 5대 계정 개설 외 사용 금지, 세팅 후 서류 사본 파기 명시' },
+      { id: 't0_k2', title: '세팅 완료 후 계정 소유권 및 권한 목록표(인수인계서) 교부', desc: '마스터=법현, 운영자=KJ 권한 분리 완료 화면 캡처 증빙 제출' }
+    ]
+  },
+  {
+    id: 'kakao',
+    num: '1',
+    shortTitle: '카카오톡 채널 2개',
+    title: '1. 카카오톡 비즈니스 채널 2개 (AI 로이 + 사람 1:1 상담)',
+    subtitle: '현재 개발용 테스트 채널에서 실제 운영용 법률사무소 법현 공식 비즈니스 채널 2개로 전환합니다.',
+    pill: '마스터=법현 / KJ=매니저',
+    left: `
+      <div class="info-box">
+        <h4>왜 채널을 2개로 나누어 법현 명의로 여는가?</h4>
+        <ul>
+          <li><strong>1번 채널 (AI 로이):</strong> 24시간 챗봇 자동 응대 및 인앱 보안 접수 연결 (1:1 채팅 OFF, 봇 전용).</li>
+          <li><strong>2번 채널 (사람 상담):</strong> 법현 담당자/변호사가 의뢰인과 직접 대화하는 창구 (1:1 채팅 ON).</li>
+          <li><strong>법현 명의 필수:</strong> 카카오 비즈니스 채널 심사 시 사업자등록증이 필수이며, 채널명에 상호명("법률사무소 법현")이 포함되어야 승인됩니다.</li>
+        </ul>
+      </div>
+      <div class="info-box safe-box">
+        <h4>대표변호사님 안심 포인트</h4>
+        <p>카카오비즈니스는 <strong>마스터(소유자)</strong>와 <strong>매니저(운영자)</strong>가 완벽히 분리됩니다. 유기준 대표는 매니저 권한만 받아 챗봇과 메뉴를 연결하며, 채널 삭제나 소유권 이전 권한은 오직 대표변호사님께만 남습니다.</p>
+      </div>
+    `,
+    mid: `
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h5>법현 명의 카카오비즈니스 채널 2개 개설</h5>
+            <p>대표변호사님 명의 카카오계정으로 1번(AI 로이), 2번(법현 1:1 상담) 채널 생성 및 사업자등록증 비즈 심사 신청</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h5>이아소(KJ) 매니저 초대 및 기술 연동 대행</h5>
+            <p>관리자 추가 메뉴에서 KJ 계정을 "매니저"로 초대 -> KJ가 AI 로이 챗봇, 인앱 웹 접수, 5대 분야 메뉴를 일괄 세팅</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h5>마스터 소유권 확정 및 실고객 공개 전환</h5>
+            <p>대표변호사님 최종 화면 확인 후 채널 공개 전환 (기존 개발 테스트 채널의 검색 아이디는 사전 정리)</p>
+          </div>
+        </div>
+      </div>
+      <div class="role-split">
+        <div class="role-card owner">
+          <h5>법현 (마스터 권한)</h5>
+          <ul>
+            <li>채널 소유권 영구 보유</li>
+            <li>매니저 추가/삭제 1클릭 제어</li>
+            <li>2번 채널 실제 의뢰인 상담</li>
+          </ul>
+        </div>
+        <div class="role-card operator">
+          <h5>이아소 (매니저 권한)</h5>
+          <ul>
+            <li>챗봇 시나리오 및 웹 연결 세팅</li>
+            <li>메뉴/공지 문구 반영 대행</li>
+            <li>소유권 변경/채널 삭제 불가</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    lawActions: [
+      { id: 't1_l1', title: '법현 사업자등록증 사본 제공', desc: '카카오 비즈니스 채널 인증 심사 제출용' },
+      { id: 't1_l2', title: '마스터 계정 본인인증 협조 (미팅/전화 시 1회 약 3분)', desc: '최초 개설 및 KJ 매니저 초대 승인 단계만 필요' },
+      { id: 't1_l3', title: '2번 1:1 상담 채널 응대 담당자 지정', desc: '상담 맡으실 법현 직원/어쏘 변호사 성함 및 카카오계정' }
+    ],
+    kjActions: [
+      { id: 't1_k1', title: '기존 테스트 채널 검색 아이디(법현_법률사무소) 사전 해제', desc: '정식 채널이 공식 검색 아이디를 바로 쓸 수 있도록 정리' },
+      { id: 't1_k2', title: '1번/2번 채널 메뉴, AI 고지 문구, 로이 웹 연결 세팅 완료', desc: '세팅 후 마스터 단독 소유 상태 화면 캡처 보고' }
+    ]
+  },
+  {
+    id: 'solapi',
+    num: '2',
+    shortTitle: '알림톡 / 문자 (Solapi)',
+    title: '2. 카카오 알림톡 및 대표번호 문자 발송 (Solapi)',
+    subtitle: '검토 결과 도착, 예약 일정, 서류 제출 안내를 법현 공식 채널과 대표번호(02-595-8333)로 자동 발송합니다.',
+    pill: '발신번호=법현 / 소액 한도 충전',
+    left: `
+      <div class="info-box">
+        <h4>왜 법현 명의 계정과 발신번호가 필요한가?</h4>
+        <ul>
+          <li><strong>의뢰인 신뢰 확보:</strong> 검토 결과 알림톡이 "법률사무소 법현" 이름으로 도착하고, 카톡 미도달 시 법현 대표번호(02-595-8333) 문자로 대체 발송됩니다.</li>
+          <li><strong>비용/증빙 일치:</strong> 건당 약 7~15원 수준의 실비가 법현 전용 카드로 직접 결제되고 세금계산서도 법현으로 발행됩니다.</li>
+          <li><strong>광고성 스팸 0건:</strong> 의뢰인이 요청한 사건 진행 안내(정보성 알림톡)만 발송합니다.</li>
+        </ul>
+      </div>
+      <div class="info-box safe-box">
+        <h4>대표변호사님 안심 포인트</h4>
+        <p>발송비는 건당 소액이며, <strong>월 최대 충전 한도(예: 5만~10만 원)</strong>를 걸어두어 과다 과금이 원천 불가능합니다. 발송되는 모든 알림톡 문구는 카카오 사전 심사를 통과한 <strong>대표변호사님 승인 문구</strong>만 나갑니다.</p>
+      </div>
+    `,
+    mid: `
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h5>법현 명의 Solapi 계정 개설 및 발신프로필 연동</h5>
+            <p>1번 카카오 비즈 채널 승인 직후 Solapi에 법현 발신프로필 연결 및 대표번호(02-595-8333) 발신번호 등록</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h5>정보성 알림톡 표준 템플릿 심사 등록</h5>
+            <p>대표변호사님 확인을 거친 4~5종 안내 문구(접수 완료, 검토 도착, 결제 확인, 일정 안내)만 심사 등록</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h5>API 키 서버 연동 및 소액 충전 한도 설정</h5>
+            <p>이아소 서버에 발송 API만 연결하고 결제 알림은 대표변호사님 휴대폰으로 직수신</p>
+          </div>
+        </div>
+      </div>
+      <div class="info-box gold-box">
+        <h4>발송 비용 투명성</h4>
+        <p>알림톡 1건 약 7~9원 / 대체 문자 1건 약 15~30원 수준으로, 초기 월 3~5만 원 충전만으로도 수천 건 안내가 가능합니다.</p>
+      </div>
+    `,
+    lawActions: [
+      { id: 't2_l1', title: '통신서비스 이용증명원 발급 제공 (02-595-8333)', desc: '통신사(KT/SKB/LGU+) 고객센터 또는 홈페이지에서 5분 내 발급 가능' },
+      { id: 't2_l2', title: '알림톡 표준 문구 4~5종 최종 확인', desc: '이아소가 초안 제시 -> 대표변호사님 검토 후 심사 신청' }
+    ],
+    kjActions: [
+      { id: 't2_k1', title: '법현 명의 Solapi 가입, 발신프로필/발신번호 등록 대행', desc: '전용 카드 소액 충전 한도 설정 및 알림 직수신 확인' },
+      { id: 't2_k2', title: '로이/로렌 서버 자동 알림 연동 및 실기기 수신 테스트', desc: '실제 발송 테스트 후 결과 캡처 보고' }
+    ]
+  },
+  {
+    id: 'pg',
+    num: '3',
+    shortTitle: 'PG 결제 & 모두싸인',
+    title: '3. 실 PG 온라인 결제 및 모두싸인 전자 위임계약서',
+    subtitle: '유료 검토(11만/55만) 및 본안 수임 결제와 전자서명 계약을 100% 법률사무소 법현 명의로 직결합니다.',
+    pill: '수임료 100% 법현 통장 직입금',
+    left: `
+      <div class="info-box">
+        <h4>변호사법 제34조의 핵심 방어선</h4>
+        <ul>
+          <li><strong>직접 결제/직접 정산:</strong> 의뢰인이 카드 결제하면 PG사를 거쳐 <strong>100% 법률사무소 법현 통장으로 직접 입금</strong>됩니다. 이아소 계좌를 단 1원도 거치지 않습니다.</li>
+          <li><strong>직접 계약 체결:</strong> 전자 위임계약서(모두싸인)의 발신자 및 계약 당사자 역시 <strong>법률사무소 법현(이성섭 대표변호사)</strong> 단독 명의입니다.</li>
+          <li><strong>세무 일원화:</strong> 카드 매출전표, 현금영수증, 세금계산서 모두 법현 명의로 정상 발행됩니다.</li>
+        </ul>
+      </div>
+      <div class="info-box safe-box">
+        <h4>대표변호사님 안심 포인트</h4>
+        <p>PG사 정산 계좌는 <strong>사업자등록증과 동일한 법현 명의 통장만 등록 가능</strong>하며, 타인 계좌로 변경 자체가 시스템상 차단되어 있습니다. 이아소는 결제창 연동용 API 키만 받아 연결하며 출금/정산 권한은 0입니다.</p>
+      </div>
+    `,
+    mid: `
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h5>법현 명의 PG 가맹 계약 (토스페이먼츠 / 포트원 등)</h5>
+            <p>사업자등록증 + 법현 정산 통장 제출 -> PG사 심사(영업일 3~5일) -> 법현 가맹점 ID 발급</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h5>법현 명의 모두싸인 기업(API) 계정 개설</h5>
+            <p>법현 표준 위임계약서 양식 업로드 -> 결제 완료 즉시 의뢰인에게 법현 명의 전자계약서 자동 발송</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h5>실결제 -> 정산 입금 -> 전자서명 원스톱 연동</h5>
+            <p>필요 시 PG 부가서비스로 휴대폰 본인확인(PASS) 동시 계약. 이아소는 연동 API만 연결하고 어드민 결제/환불 권한은 법현 보유</p>
+          </div>
+        </div>
+      </div>
+      <div class="role-split">
+        <div class="role-card owner">
+          <h5>법현 (단독 소유/정산)</h5>
+          <ul>
+            <li>수임료 100% 직입금 및 세무 발행</li>
+            <li>환불/취소 및 정산 계좌 통제</li>
+            <li>위임계약서 원본 영구 보관</li>
+          </ul>
+        </div>
+        <div class="role-card operator">
+          <h5>이아소 (API 연동만)</h5>
+          <ul>
+            <li>웹 결제창 및 웹훅 기술 연결</li>
+            <li>결제 완료 시 다음 단계 자동 전환</li>
+            <li>정산금 접근/출금 권한 0</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    lawActions: [
+      { id: 't3_l1', title: '법현 정산 통장 사본 및 사업자등록증 제공', desc: 'PG 가맹 심사 및 정산 계좌 등록용' },
+      { id: 't3_l2', title: '변호사 등록증(또는 개업신고확인증) 사본 제공', desc: 'PG사 법률 업종 심사 시 요청 대비' },
+      { id: 't3_l3', title: '모두싸인용 법현 표준 위임계약서 양식 확인', desc: '유료 검토 / 본안 수임 전자서명 서식 확정' }
+    ],
+    kjActions: [
+      { id: 't3_k1', title: 'PG사(토스/포트원) 및 통신판매업 신고 요부 사전 확인/신청 대행', desc: '법률서비스 온라인 결제 심사 서류 일괄 준비 및 접수' },
+      { id: 't3_k2', title: '모두싸인 API 연동 및 1,000원 실결제/취소 검증 후 보고', desc: '법현 통장 정산 계좌 고정 상태 캡처 제출' }
+    ]
+  },
+  {
+    id: 'ads',
+    num: '4',
+    shortTitle: '검색광고 & 플레이스',
+    title: '4. 네이버 검색광고, 구글 Ads 및 지역 플레이스 주권',
+    subtitle: '광고 계정은 KJ 개인 계정이 아닌 법현 명의로 개설하고, KJ 계정은 "결제 제외 운영 관리자"로만 연결합니다.',
+    pill: '광고주=법현 / KJ=운영 대행 권한',
+    left: `
+      <div class="info-box warn-box">
+        <h4>왜 KJ 계정에 법현 카드만 넣으면 안 되는가?</h4>
+        <ul>
+          <li><strong>변호사법/변협 리스크:</strong> 비변호사(KJ) 명의 광고 계정은 비변호사의 법률 광고 주도 및 동업 외관 시비를 부릅니다.</li>
+          <li><strong>네이버 세무/심의 반려:</strong> 네이버는 사업자등록증 기준으로 광고주를 인증하고 세금계산서를 발행합니다. 계정 명의와 카드 명의가 다르면 심의 반려 및 세무 충돌이 발생합니다.</li>
+          <li><strong>구글 신원 확인:</strong> 구글 Ads는 사업자등록증 기반 광고주 신원 확인을 강제합니다.</li>
+        </ul>
+      </div>
+      <div class="info-box safe-box">
+        <h4>대표변호사님 안심 포인트</h4>
+        <p><strong>법현 명의 계정 + 법현 전용 카드(월 예산 상한 설정)</strong>로 개설한 뒤, KJ 계정은 <strong>운영 권한(구글 MCC / 네이버 운영 대행)</strong>만 연결합니다. 광고비는 100% 대표변호사님께서 정하신 월 예산 안에서만 집행되며 실시간 알림이 갑니다.</p>
+      </div>
+    `,
+    mid: `
+      <div class="flow-list">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h5>네이버 검색광고 / 구글 Ads 법현 명의 개설</h5>
+            <p>법현 사업자등록증으로 광고주 인증 + 전용 카드 등록 + 광고책임변호사(이성섭) 표기 적용</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h5>KJ 운영 계정 관리자 초대 (결제/소유권 분리)</h5>
+            <p>구글 Ads는 KJ MCC 관리자 계정과 연결 승인, 네이버는 운영 권한 초대 -> KJ가 본인 계정으로 안전하게 키워드 최적화 수행</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h5>서초동 본진(화평빌딩 904호) 플레이스 주권 확보</h5>
+            <p>네이버 플레이스, 구글 비즈니스 프로필, Bing Places를 법현 단독 소유로 확보하고 기존 와이즈로 자산과 100% 절연</p>
+          </div>
+        </div>
+      </div>
+      <div class="info-box gold-box">
+        <h4>고비용 출혈 광고 차단 원칙</h4>
+        <p>클릭당 5~10만 원 광역/음주 키워드는 <strong>0원 동결</strong>합니다. 처분통지서 서류명 등 초니치 진성 키워드(클릭당 500~2,500원)만 대표변호사님 승인 예산 내에서 정밀 집행합니다.</p>
+      </div>
+    `,
+    lawActions: [
+      { id: 't4_l1', title: '초기 월 광고 예산 상한선 합의', desc: '전용 카드 한도와 맞춰 대표변호사님이 직접 상한선 지정' },
+      { id: 't4_l2', title: '네이버/구글 광고주 개설 및 플레이스 소유 인증 협조', desc: '최초 개설 시 본인확인 1회 + KJ 운영자 초대 수락' },
+      { id: 't4_l3', title: '기존 와이즈로(wiselaw) 자산과 100% 절연 재확인', desc: '법현 단독 클린 브랜드로만 집행' }
+    ],
+    kjActions: [
+      { id: 't4_k1', title: '네이버/구글 광고 계정 세팅 및 KJ MCC/운영권한 연결 대행', desc: '모든 광고 소재에 광고책임변호사 이성섭 표기 적용' },
+      { id: 't4_k2', title: '광역 허수 키워드 차단 목록 및 주간 성과 리포트 세팅', desc: '주간 단위 집행액/유입/수임 효율 투명 보고' }
+    ]
+  },
+  {
+    id: 'final',
+    num: '5',
+    shortTitle: '도메인 & 오늘 미팅 Action',
+    title: '5. 도메인/대표 이메일 귀속 및 오늘 12시 미팅 최종 Action',
+    subtitle: '모든 마스터 계정의 뿌리가 되는 도메인(buphyun.com)과 법현 대표 이메일을 확정하고, 오늘 미팅 후 바로 착수할 준비물을 체크합니다.',
+    pill: '최종 점검 및 사전 의견 전송',
+    left: `
+      <div class="info-box">
+        <h4>도메인 및 대표 이메일을 왜 법현에 귀속시키는가?</h4>
+        <ul>
+          <li><strong>영구적 자산 소유:</strong> buphyun.com 도메인과 공식 대표 이메일을 법현 명의로 두고, 이아소는 기술적 DNS/웹 배포 권한만 위임받습니다.</li>
+          <li><strong>마스터 복구 창구 통일:</strong> 카카오, Solapi, PG, 모두싸인, 광고 계정 모두의 복구 이메일을 법현 대표 이메일로 통일하면 대표변호사님께서 언제든 모든 계정을 직접 통제하실 수 있습니다.</li>
+        </ul>
+      </div>
+      <div class="info-box gold-box">
+        <h4>미팅 직후 D+1 ~ D+5 착수 순서</h4>
+        <ul>
+          <li><strong>오늘(D-Day):</strong> 원칙 확정 + 서류 1세트 전달 + 전용 카드 지정</li>
+          <li><strong>D+1~D+2:</strong> 법현 대표 이메일, 카카오 채널 2개, 네이버/구글 계정 개설 및 심사 신청</li>
+          <li><strong>D+3~D+5:</strong> PG 가맹/모두싸인/Solapi 승인 완료 -> 실결제/실알림톡 최종 검증 -> 대외 오픈</li>
+        </ul>
+      </div>
+    `,
+    mid: `
+      <div class="info-box safe-box">
+        <h4>오늘 12시 미팅에서 확정할 핵심 4가지</h4>
+        <ul>
+          <li><strong>1. 안전 대행 원칙 합의:</strong> 소유권/자금 100% 법현 귀속 + 초기 세팅 KJ 대행 + 목적 외 사용 금지 확약서 교부.</li>
+          <li><strong>2. 서류 및 전용 카드 전달 일정:</strong> 아래 우측 체크리스트 5종 준비 가능 시점 확인.</li>
+          <li><strong>3. 법현 내부 담당자 지정:</strong> 2번 카톡 1:1 상담 및 검토 화면에 접속할 어쏘 변호사/직원 성명 및 이메일.</li>
+          <li><strong>4. 화면/알림톡 문구 및 가격표 확인:</strong> 광고책임변호사 이성섭 표기 및 최종 유료 검토/수임 가격표 확정.</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h4>2단계 후속(참고 - 운영 안정화 이후)</h4>
+        <p>현재는 카카오톡 + 웹 접수 운영 전환이 최우선이며, 추후 AI 전화 상담을 실제 대표번호에 연동할 때 법현 명의 070/SIP 회선 계약을 별도 협의합니다.</p>
+      </div>
+    `,
+    lawActions: [
+      { id: 't5_l1', title: '필수 서류 패키지 준비 (사업자등록증, 통장사본, 변호사등록증, 통신이용증명원)', desc: '전용 용도 확약서 수령 후 전달' },
+      { id: 't5_l2', title: '법현 전용 신용/체크카드 1장 지정 및 월 한도 설정', desc: '승인 알림 대표변호사님 휴대폰 직수신' },
+      { id: 't5_l3', title: '법현 대표 이메일 및 담당자(어쏘/상담원) 명단 확정', desc: '마스터 복구 메일 및 상담/검토 권한 부여용' }
+    ],
+    kjActions: [
+      { id: 't5_k1', title: '목적 외 사용 금지 확약서 + 계정 인수인계 표준표 준비', desc: '오늘 미팅 또는 착수 시점 즉시 교부' },
+      { id: 't5_k2', title: 'buphyun.com 도메인 법현 귀속 확인 및 DNS 연동 세팅', desc: '구글 서치콘솔/네이버 서치어드바이저 연결 포함' }
+    ]
+  }
+];
+
+const STORAGE_KEY = 'beophyeon_ops_meeting_20261223_v1';
+let state = { activeIdx: 0, checks: {}, memos: {} };
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  if (saved && typeof saved === 'object') {
+    state.checks = saved.checks || {};
+    state.memos = saved.memos || {};
+  }
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ checks: state.checks, memos: state.memos }));
+  } catch (e) {}
+  updateProgress();
+}
+
+function getAllCheckIds() {
+  const ids = [];
+  TOPICS.forEach(t => {
+    t.lawActions.forEach(a => ids.push(a.id));
+    t.kjActions.forEach(a => ids.push(a.id));
+  });
+  return ids;
+}
+
+function updateProgress() {
+  const all = getAllCheckIds();
+  const done = all.filter(id => state.checks[id]).length;
+  const pct = all.length ? Math.round((done / all.length) * 100) : 0;
+  document.getElementById('progressText').textContent = `확인 ${done} / ${all.length} (${pct}%)`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('topicTabs');
+  wrap.innerHTML = '';
+  TOPICS.forEach((t, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab-btn' + (idx === state.activeIdx ? ' active' : '');
+    btn.innerHTML = `<span class="tab-num">${t.num}</span><span>${t.shortTitle}</span>`;
+    btn.addEventListener('click', () => {
+      state.activeIdx = idx;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderChecklist(items, partyClass, partyText) {
+  let html = `<div class="party-label ${partyClass}">${partyText}</div>`;
+  items.forEach(item => {
+    const isChecked = !!state.checks[item.id];
+    html += `
+      <label class="check-item ${isChecked ? 'checked' : ''}" data-id="${item.id}">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} data-check-id="${item.id}">
+        <div class="check-text">
+          <strong>${item.title}</strong>
+          <span>${item.desc}</span>
+        </div>
+      </label>
+    `;
+  });
+  return html;
+}
+
+function render() {
+  const t = TOPICS[state.activeIdx];
+  renderTabs();
+
+  document.getElementById('topicBanner').innerHTML = `
+    <div>
+      <h2>${t.title}</h2>
+      <p>${t.subtitle}</p>
+    </div>
+    <div class="banner-pill">${t.pill}</div>
+  `;
+
+  document.getElementById('colLeft').innerHTML = t.left;
+  document.getElementById('colMid').innerHTML = t.mid;
+
+  const memoVal = state.memos[t.id] || '';
+  document.getElementById('colRight').innerHTML = `
+    ${renderChecklist(t.lawActions, 'party-law', '법률사무소 법현 준비/제공')}
+    <div style="height:8px;"></div>
+    ${renderChecklist(t.kjActions, 'party-kj', '유기준 대표(이아소) 대행 및 안심 조치')}
+    <div class="memo-area">
+      <label for="topicMemo">이 주제에 대한 대표변호사님 의견 / 확인 요청</label>
+      <textarea id="topicMemo" placeholder="미팅 전 궁금하신 점, 수정 요청, 조건 등을 편하게 적어주세요. 자동 저장됩니다.">${memoVal}</textarea>
+      <div class="save-hint">
+        <span id="saveStatus">자동 저장 준비됨</span>
+        <span>${state.activeIdx + 1} / ${TOPICS.length} 주제</span>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('input[data-check-id]').forEach(el => {
+    el.addEventListener('change', (e) => {
+      const id = e.target.getAttribute('data-check-id');
+      state.checks[id] = e.target.checked;
+      e.target.closest('.check-item').classList.toggle('checked', e.target.checked);
+      saveState();
+    });
+  });
+
+  const memoEl = document.getElementById('topicMemo');
+  memoEl.addEventListener('input', (e) => {
+    state.memos[t.id] = e.target.value;
+    saveState();
+    const st = document.getElementById('saveStatus');
+    if (st) st.textContent = '브라우저에 자동 저장됨';
+  });
+
+  // Buttons
+  document.getElementById('btnPrev').disabled = state.activeIdx === 0;
+  const isLast = state.activeIdx === TOPICS.length - 1;
+  document.getElementById('btnNext').style.display = isLast ? 'none' : 'inline-block';
+  document.getElementById('btnSubmit').style.display = isLast ? 'inline-block' : 'none';
+
+  updateProgress();
+}
+
+function buildSummaryText() {
+  const lines = ['[법률사무소 법현 | 2026-12-23 12:00 미팅 사전 확인 요약]', ''];
+  TOPICS.forEach(t => {
+    lines.push(`■ ${t.title}`);
+    const checkedLaw = t.lawActions.filter(a => state.checks[a.id]).map(a => `  [확인] (법현) ${a.title}`);
+    const checkedKj  = t.kjActions.filter(a => state.checks[a.id]).map(a => `  [확인] (이아소) ${a.title}`);
+    if (checkedLaw.length) lines.push(...checkedLaw);
+    if (checkedKj.length)  lines.push(...checkedKj);
+    if (state.memos[t.id] && state.memos[t.id].trim()) {
+      lines.push(`  [의견] ${state.memos[t.id].trim()}`);
+    }
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+document.getElementById('btnPrev').addEventListener('click', () => {
+  if (state.activeIdx > 0) {
+    state.activeIdx--;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  if (state.activeIdx < TOPICS.length - 1) {
+    state.activeIdx++;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  const text = buildSummaryText();
+  try {
+    await navigator.clipboard.writeText(text);
+    const btn = document.getElementById('btnCopy');
+    const orig = btn.textContent;
+    btn.textContent = '요약 복사 완료';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  } catch (e) {
+    alert(text);
+  }
+});
+
+let submitLocked = false;
+document.getElementById('btnSubmit').addEventListener('click', async () => {
+  if (submitLocked) return;
+  submitLocked = true;
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = '전송 중...';
+
+  const payload = {
+    _subject: '[법현 사전협의] 2026-12-23 운영 전환 대시보드 확인 의견',
+    _template: 'table',
+    _captcha: 'false',
+    요약: buildSummaryText()
+  };
+  TOPICS.forEach(t => {
+    const m = (state.memos[t.id] || '').trim();
+    if (m) payload[`의견_${t.shortTitle}`] = m;
+  });
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/kjyoo@aksys.co.kr', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      document.getElementById('modalMsg').textContent = '체크하신 준비 항목과 의견이 유기준 대표에게 정상 전달되었습니다. 오늘 12시 미팅에서 바로 확정 진행하겠습니다.';
+    } else {
+      document.getElementById('modalMsg').textContent = '전송 응답이 지연되었습니다. "체크/메모 요약 복사" 버튼으로 복사해 카카오톡으로 전달해 주셔도 됩니다.';
+    }
+  } catch (err) {
+    document.getElementById('modalMsg').textContent = '네트워크 상태로 자동 전송이 완료되지 않았습니다. "체크/메모 요약 복사" 버튼으로 복사해 카카오톡으로 전달해 주십시오.';
+  } finally {
+    document.getElementById('doneModal').classList.add('open');
+    setTimeout(() => {
+      submitLocked = false;
+      btn.disabled = false;
+      btn.textContent = '미팅 전 확인 의견 일괄 전송';
+    }, 4000);
+  }
+});
+
+document.getElementById('btnCloseModal').addEventListener('click', () => {
+  document.getElementById('doneModal').classList.remove('open');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight' && state.activeIdx < TOPICS.length - 1) {
+    state.activeIdx++;
+    render();
+  } else if (e.key === 'ArrowLeft' && state.activeIdx > 0) {
+    state.activeIdx--;
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
