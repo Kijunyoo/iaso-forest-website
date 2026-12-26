@@ -48,7 +48,7 @@
   .nav-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -64,7 +64,7 @@
     font-size: 14px;
     color: #FFFFFF;
     white-space: nowrap;
-    margin-right: 6px;
+    margin-right: 4px;
   }
   .brand-dot {
     width: 26px;
@@ -82,8 +82,8 @@
     background: transparent;
     color: #DCE6F2;
     border-radius: 999px;
-    padding: 7px 13px;
-    font-size: 12.5px;
+    padding: 6px 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -105,7 +105,7 @@
     color: #FFFFFF;
     border-radius: 8px;
     padding: 7px 12px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -119,16 +119,16 @@
     padding-top: 56px;
   }
   .home-view {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 28px 20px 36px;
+    padding: 24px 20px 32px;
   }
   .hero-box {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 22px;
+    padding: 22px;
+    margin-bottom: 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -148,13 +148,13 @@
   }
   .hero-box h1 {
     margin: 0 0 6px;
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.3;
     color: var(--ink);
   }
   .hero-box p {
     margin: 0;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.55;
     color: var(--muted);
   }
@@ -163,25 +163,25 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 12px 16px;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 12.5px;
+    line-height: 1.6;
     color: var(--ink);
   }
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
   }
   .deck-card {
     background: var(--surface);
     border: 1.5px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
+    border-radius: 15px;
+    padding: 18px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
   }
   .deck-card:hover {
@@ -196,7 +196,7 @@
     gap: 8px;
   }
   .card-num {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     color: var(--navy);
     background: var(--soft);
@@ -204,28 +204,28 @@
     border-radius: 999px;
   }
   .card-count {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--muted);
   }
   .deck-card h2 {
-    margin: 0 0 8px;
-    font-size: 18px;
+    margin: 0 0 7px;
+    font-size: 17px;
     line-height: 1.35;
     color: var(--ink);
   }
   .deck-card p {
     margin: 0;
-    font-size: 13.5px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.55;
     color: var(--muted);
   }
   .card-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding-top: 12px;
+    gap: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--soft);
   }
   .btn-enter {
@@ -233,8 +233,8 @@
     color: #FFFFFF;
     border: none;
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 13px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -246,24 +246,55 @@
     background: var(--bg);
     color: var(--ink);
     border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 12.5px;
+    padding: 6px 11px;
+    font-size: 12px;
     font-weight: 600;
     text-decoration: none;
   }
   .btn-ext:hover {
     background: var(--soft);
   }
-  .master-footer {
-    margin-top: 28px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+  .archive-bar {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     font-size: 12.5px;
+  }
+  .archive-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .archive-link {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .archive-link:hover {
+    background: var(--soft);
+  }
+  .master-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
     color: var(--muted);
   }
   .deck-stage {
@@ -282,7 +313,12 @@
     display: block;
     background: #FFFFFF;
   }
-  @media (max-width: 820px) {
+  @media (max-width: 1024px) {
+    .cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
     .cards-grid {
       grid-template-columns: 1fr;
     }
@@ -295,17 +331,18 @@
 </head>
 <body>
   <header class="navbar">
-    <div class="nav-left" role="tablist" aria-label="법현 검토 보드 전환">
+    <div class="nav-left" role="tablist" aria-label="법현 6단계 검토 보드 전환">
       <div class="brand-mark">
         <span class="brand-dot">법현</span>
         <span>법현 리걸 AI 마스터</span>
       </div>
       <button type="button" class="nav-tab active" data-tab="home" role="tab" aria-selected="true">마스터 홈</button>
-      <button type="button" class="nav-tab" data-tab="poc" role="tab" aria-selected="false">1. POC 준비도/로드맵</button>
-      <button type="button" class="nav-tab" data-tab="ux" role="tab" aria-selected="false">2. 고객 여정/카톡 UX</button>
-      <button type="button" class="nav-tab" data-tab="uxui" role="tab" aria-selected="false">3. UX/UI 화면 검수</button>
-      <button type="button" class="nav-tab" data-tab="engine" role="tab" aria-selected="false">4. 로이-로렌 AI 엔진</button>
-      <button type="button" class="nav-tab" data-tab="ops" role="tab" aria-selected="false">5. 운영 전환/AEO-PPC</button>
+      <button type="button" class="nav-tab" data-tab="plan" role="tab" aria-selected="false">1. 사업기획</button>
+      <button type="button" class="nav-tab" data-tab="ux" role="tab" aria-selected="false">2. 고객 여정</button>
+      <button type="button" class="nav-tab" data-tab="uxui" role="tab" aria-selected="false">3. UX/UI 화면</button>
+      <button type="button" class="nav-tab" data-tab="engine" role="tab" aria-selected="false">4. 로이-로렌 엔진</button>
+      <button type="button" class="nav-tab" data-tab="poc" role="tab" aria-selected="false">5. POC 준비도</button>
+      <button type="button" class="nav-tab" data-tab="ops" role="tab" aria-selected="false">6. 운영 전환 액션</button>
     </div>
     <button type="button" id="openCurrentBtn" class="open-new-btn">현재 탭 새 창 열기</button>
   </header>
@@ -314,41 +351,41 @@
     <section id="homeView" class="home-view" aria-label="마스터 홈">
       <div class="hero-box">
         <div>
-          <span class="hero-tag">법률사무소 법현 통합 관제 허브</span>
-          <h1>법현 리걸 AI 통합 관제 대시보드</h1>
-          <p>5개 핵심 검토 보드를 상단 탭으로 오가며 음성 브리핑과 핀 의견을 바로 남기고 일괄 전송 가능</p>
+          <span class="hero-tag">법률사무소 법현 개발 중간 컨센서스 미팅 허브</span>
+          <h1>법현 리걸 AI 통합 관제 대시보드 (6단계)</h1>
+          <p>사업기획부터 운영 전환 액션 리스트까지 6개 보드를 한 화면에서 검토, 음성 브리핑 및 의견 일괄 전송 지원</p>
         </div>
         <div class="hero-meta">
-          <strong>보유 검토 보드 5종 (v2.0 표준)</strong><br>
-          기준 정본: 사건DB 및 로이-로렌 통합기획서 v3.2 (2026-12-27 실측)<br>
-          각 보드에서 음성 브리핑, 전체 의견 복사, 메일 일괄 전송 지원
+          <strong>검토 보드 6종 (v2.0 단일 표준)</strong><br>
+          기준 기획서: 사건DB 및 로이-로렌 통합기획서 v3.2 (2026-12-27)<br>
+          전 보드 남성 음성 브리핑, 클릭 핀 메모, 전체 복사 및 일괄 전송 지원
         </div>
       </div>
 
       <div class="cards-grid">
-        <article class="deck-card" data-switch="poc">
+        <article class="deck-card" data-switch="plan">
           <div>
             <div class="card-top">
-              <span class="card-num">1번 보드</span>
+              <span class="card-num">1단계</span>
               <span class="card-count">5개 안건 / 음성 지원</span>
             </div>
-            <h2>1. POC 진입 준비도 및 실행 로드맵</h2>
-            <p>이성섭 대표변호사 POC 진입 판정, 라이브 실측 현황, 선행 과제와 본오픈 분리, 3단계 실행 계획을 다룹니다.</p>
+            <h2>1. 사업기획 및 가격-수임 구조</h2>
+            <p>5대 집중 송무 분야, 11만-55만 정찰 및 본안 100% 차감, 법현-이아소 명의 분리, 표준 위임계약서 핵심</p>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn-enter" data-switch="poc">이 화면에서 보기</button>
-            <a class="btn-ext" href="https://iasoforest.com/beophyeon-poc-readiness/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창 열기</a>
+            <button type="button" class="btn-enter" data-switch="plan">이 화면에서 보기</button>
+            <a class="btn-ext" href="https://iasoforest.com/beophyeon-business-plan/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창 열기</a>
           </div>
         </article>
 
         <article class="deck-card" data-switch="ux">
           <div>
             <div class="card-top">
-              <span class="card-num">2번 보드</span>
+              <span class="card-num">2단계</span>
               <span class="card-count">4개 안건 / 음성 지원</span>
             </div>
             <h2>2. 고객 여정 및 카카오 2채널 UX</h2>
-            <p>공식 카카오 2채널(_HaZkX, _HNZkX) 분리 구조, 6칸 메뉴, 인앱 보안웹 C1-C12, 15분 예약과 지인 소개를 다룹니다.</p>
+            <p>공식 카카오 2채널(_HaZkX, _HNZkX) 분리, 인앱 보안웹 C1-C12, 15분 전화상담 예약, 지인 소개 의전</p>
           </div>
           <div class="card-actions">
             <button type="button" class="btn-enter" data-switch="ux">이 화면에서 보기</button>
@@ -359,11 +396,11 @@
         <article class="deck-card" data-switch="uxui">
           <div>
             <div class="card-top">
-              <span class="card-num">3번 보드</span>
-              <span class="card-count">5개 안건 / 음성 지원</span>
+              <span class="card-num">3단계</span>
+              <span class="card-count">6개 안건 / 음성 지원</span>
             </div>
-            <h2>3. UX/UI 화면 검수 Interactive Deck</h2>
-            <p>카카오 6칸 메뉴, 인앱 보안웹 접수-답변, 유료 전환-예약, 어쏘 L1-L3 및 대표변호사 P1 실물 화면 시안 검수 보드</p>
+            <h2>3. UX/UI 화면 설계 검수</h2>
+            <p>카톡 6칸, 인앱 보안웹 C2-C8, 어쏘 L1-L3, 대표 P1/O1-O2 및 사건개요 DB 6대 패널 실개발 샘플</p>
           </div>
           <div class="card-actions">
             <button type="button" class="btn-enter" data-switch="uxui">이 화면에서 보기</button>
@@ -374,11 +411,11 @@
         <article class="deck-card" data-switch="engine">
           <div>
             <div class="card-top">
-              <span class="card-num">4번 보드</span>
+              <span class="card-num">4단계</span>
               <span class="card-count">4개 안건 / 음성 지원</span>
             </div>
-            <h2>4. 로이-로렌 AI 구조 및 안전장치</h2>
-            <p>무료 로이($0 사내 AI)와 유료 로렌(11만/55만 정밀 분석) 이원화 구조, 개발 완료 현황, 변호사 PC 화면 및 4대 안전장치</p>
+            <h2>4. 로이-로렌 엔진 구현 및 안전장치</h2>
+            <p>무료 로이($0 사내 AI) vs 유료 로렌(11만-55만) 이원화, 개발-설계 구분, 변호사 PC 화면, 4대 안전장치</p>
           </div>
           <div class="card-actions">
             <button type="button" class="btn-enter" data-switch="engine">이 화면에서 보기</button>
@@ -386,20 +423,44 @@
           </div>
         </article>
 
+        <article class="deck-card" data-switch="poc">
+          <div>
+            <div class="card-top">
+              <span class="card-num">5단계</span>
+              <span class="card-count">5개 안건 / 음성 지원</span>
+            </div>
+            <h2>5. POC 준비도 및 실행 로드맵</h2>
+            <p>영역별 완성도, 라이브 실측 현황, POC 선행 필수 2건과 본오픈 분리, 3단계 로드맵 및 합격 기준</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-enter" data-switch="poc">이 화면에서 보기</button>
+            <a class="btn-ext" href="https://iasoforest.com/beophyeon-poc-readiness/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창 열기</a>
+          </div>
+        </article>
+
         <article class="deck-card" data-switch="ops">
           <div>
             <div class="card-top">
-              <span class="card-num">5번 보드</span>
-              <span class="card-count">4개 안건 / 음성 지원</span>
+              <span class="card-num">6단계</span>
+              <span class="card-count">5개 안건 / 음성 지원</span>
             </div>
-            <h2>5. 운영 전환 및 마케팅 AEO-PPC 계획</h2>
-            <p>1월 10일 이후 Solapi/PG/모두사인/TimeTree 실연동, 법현-이아소 명의 분리, AEO/SEO와 초니치 핀셋 광고</p>
+            <h2>6. 운영 전환 액션 리스트 및 AEO-PPC</h2>
+            <p>이변 즉시 액션 4건(메일, TimeTree, 계약서, 리허설), 1/10 본오픈 4대 실연동, AEO/SEO 및 핀셋 광고</p>
           </div>
           <div class="card-actions">
             <button type="button" class="btn-enter" data-switch="ops">이 화면에서 보기</button>
             <a class="btn-ext" href="https://iasoforest.com/beophyeon-ops-growth/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창 열기</a>
           </div>
         </article>
+      </div>
+
+      <div class="archive-bar">
+        <span><strong>기배포 상세 참고 자료 (원문 아카이브):</strong> 기존 송부 협의안 원문 열람</span>
+        <div class="archive-links">
+          <a class="archive-link" href="https://iasoforest.com/beophyeon/" target="_blank" rel="noopener noreferrer">구 공동사업 사전 협의안</a>
+          <a class="archive-link" href="https://iasoforest.com/pricing/" target="_blank" rel="noopener noreferrer">구 가격 정책 상세 협의안</a>
+          <a class="archive-link" href="https://iasoforest.com/beophyeon-ops-setup/" target="_blank" rel="noopener noreferrer">구 온라인 운영 전환 협의안</a>
+        </div>
       </div>
 
       <footer class="master-footer">
@@ -416,10 +477,11 @@
 <script>
 const BOARD_URLS = {
   home: "https://iasoforest.com/beophyeon-legal-master/",
-  poc: "https://iasoforest.com/beophyeon-poc-readiness/",
+  plan: "https://iasoforest.com/beophyeon-business-plan/",
   ux: "https://iasoforest.com/beophyeon-customer-ux/",
   uxui: "https://iasoforest.com/beophyeon-ux-ui-review/",
   engine: "https://iasoforest.com/beophyeon-ai-engine/",
+  poc: "https://iasoforest.com/beophyeon-poc-readiness/",
   ops: "https://iasoforest.com/beophyeon-ops-growth/"
 };
 
