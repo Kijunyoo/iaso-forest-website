@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법률사무소 법현 - 로이-로렌 AI 아키텍처 및 안전장치</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --ink: #17202a;
+    --muted: #566573;
+    --line: #dbe2ea;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif; min-height: 100dvh; }
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .badge { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .title-wrap h1 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px; }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-audio.playing { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .tabs { background: var(--surface); border-bottom: 1px solid var(--line); padding: 6px 16px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; padding: 16px; max-width: 1520px; margin: 0 auto; align-items: start; }
+  .canvas { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-height: 68vh; cursor: crosshair; }
+  .slide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  .slide-head h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+  .slide-num { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .slide-summary { background: #f8fafc; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 0 8px 8px 0; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+  .slide-body { font-size: 14px; line-height: 1.65; }
+  .slide-body .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .slide-body .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fff; }
+  .slide-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .slide-body th, .slide-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .slide-body th { background: #f1f5f9; }
+  .pin-marker { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; z-index: 10; }
+  .panel { position: sticky; top: 106px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100dvh - 122px); overflow-y: auto; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed var(--line); border-radius: 8px; padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #dc2626; }
+  .pin-del { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; font-family: inherit; resize: vertical; min-height: 58px; }
+  .status-badge { border-radius: 8px; padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--line); background: #f8fafc; color: var(--muted); }
+  .status-badge.ok { background: var(--ok-bg); border-color: #86efac; color: var(--ok); font-weight: 600; }
+  .status-badge.warn { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); font-weight: 600; }
+  .status-badge.err { background: var(--err-bg); border-color: #fca5a5; color: var(--err); font-weight: 600; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .panel { position: static; max-height: none; }
+    .slide-body .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge" id="deckBadge">RD</div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">법률사무소 법현 - 로이-로렌 AI 아키텍처 및 안전장치</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <main class="layout">
+    <section class="canvas" id="slideCanvas" aria-label="슬라이드 비주얼 캔버스">
+      <div class="slide-head">
+        <h2 id="slideTitle"></h2>
+        <span class="slide-num" id="slideCounter"></span>
+      </div>
+      <div class="slide-summary" id="slideSummary"></div>
+      <div class="slide-body" id="slideBody"></div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--muted);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--muted);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "beophyeon-ai-engine", "title": "법률사무소 법현 - 로이-로렌 AI 아키텍처 및 안전장치", "subtitle": "정본 v3.2 불변 조항, 로컬 무료 로이 vs 유료 로렌 분리, 변호사 PC 콘솔", "badge": "AI", "recipient_email": "kjyoo@aksys.co.kr", "slides": [{"title": "1. 정본 v3.2 이원화 아키텍처 (로이 vs 로렌)", "short_title": "이원화 구조", "summary": "무료 초동 상담은 API 비용 $0 로컬 모델로 처리하고, 유료 결제 이후에만 고성능 원천 법률 RAG와 정밀 진단 엔진을 투입합니다.", "body_html": "\u003cdiv style='display:grid;grid-template-columns:repeat(2,1fr);gap:12px;'\u003e\u003cdiv class='card' style='border-top:4px solid #1E5631;'\u003e\u003cstrong\u003e무료 로이 (1~5단계 / API 비용 $0)\u003c/strong\u003e\u003cul style='margin:8px 0 0 18px;line-height:1.6;'\u003e\u003cli\u003e로컬 Ollama + 법현 특화 DB만 검색(원천 RAG 호출 금지)\u003c/li\u003e\u003cli\u003e고객 글 사실표 정리 -\u003e 순수 객관 빈칸 질문 -\u003e 사건개요 -\u003e 5블록 답변\u003c/li\u003e\u003cli\u003e출력 직전 금지어 필터(filter_v3) 자동 검문\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003cdiv class='card' style='border-top:4px solid #00213E;'\u003e\u003cstrong\u003e유료 로렌 (6~9단계 / 11만-55만 결제 후)\u003c/strong\u003e\u003cul style='margin:8px 0 0 18px;line-height:1.6;'\u003e\u003cli\u003e원천 법률 RAG(판례/법령/재결례 하이브리드 검색) 전용 투입\u003c/li\u003e\u003cli\u003e11만(진단표 4개 절)과 55만(사전의견서 초안 + 15분 브리핑) 실질 분리\u003c/li\u003e\u003cli\u003e8~9단계: 3안 전략 비교(P1) 및 법원 제출 서면 DOCX 3종 자동 조립\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "정본 v3.2 기준 로이와 로렌 이원화 구조입니다. 무료 로이는 API 비용 0원 로컬 모델과 특화 DB만 검색하고, 유료 로렌은 결제 이후 원천 법률 RAG와 서면 초안 생성을 담당합니다."}, {"title": "2. 유료 로렌 품질 실측 성과 및 2차 고도화", "short_title": "품질 실측", "summary": "개발 평가셋 기준 생성률 100%, 인용 무결성 98.08%, 법정 기한 반영 100%를 실측했으며 2차 고도화 설계를 마쳤습니다.", "body_html": "\u003cdiv style='display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;'\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e정상 생성률\u003c/strong\u003e\u003cdiv style='font-size:24px;font-weight:800;color:#1E5631;margin-top:4px;'\u003e100.0%\u003c/div\u003e\u003cp\u003e오류 및 게이트 차단 0건\u003c/p\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e법령/판례 인용 무결성\u003c/strong\u003e\u003cdiv style='font-size:24px;font-weight:800;color:#00213E;margin-top:4px;'\u003e98.08%\u003c/div\u003e\u003cp\u003e원천 DB 역검증 통과\u003c/p\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e법정 기한 반영\u003c/strong\u003e\u003cdiv style='font-size:24px;font-weight:800;color:#FF6700;margin-top:4px;'\u003e100.0%\u003c/div\u003e\u003cp\u003e공휴일 연장 포함 확정기한\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e2차 고도화 준비 현황 (계획서 v0.95)\u003c/strong\u003e\u003cp style='margin-top:6px;'\u003e전사 공용 RAG 엔진 표준(v1.4.1) 안전장치와 법현 전용 법률 스킬 4종(초동 접수, 사건기록, 어쏘 진단, 송무 서면)을 POC 이후 순차 반영할 수 있도록 설계를 완료했습니다.\u003c/p\u003e\u003c/div\u003e", "script": "유료 로렌은 개발 평가셋 기준 정상 생성 100퍼센트, 인용 무결성 98.08퍼센트, 법정 기한 반영 100퍼센트를 기록했습니다. 전사 표준과 법현 전용 스킬 4종은 2차 고도화로 준비되어 있습니다."}, {"title": "3. 변호사 PC 콘솔 (L1-L3, P1, O1-O2)", "short_title": "변호사 콘솔", "summary": "변호사가 처음부터 조사하지 않고 3분 안에 전략 줄기와 서면 초안을 검토 승인하도록 설계된 전용 업무 화면입니다.", "body_html": "\u003cdiv style='display:grid;grid-template-columns:repeat(2,1fr);gap:12px;'\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e어쏘/담당 변호사 화면 (L1-L3)\u003c/strong\u003e\u003cul style='margin:8px 0 0 18px;line-height:1.6;'\u003e\u003cli\u003eL1: 접수 사건 큐, 마감 기한 및 소개자 배지 확인\u003c/li\u003e\u003cli\u003eL2: 사실표, 로렌 진단표, 7번 칸 내부 메모, 15분 통화 브리핑 1화면 검토\u003c/li\u003e\u003cli\u003eL3: 의견제출서, 집행정지신청서, 행정심판청구서 DOCX 3종 출력\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e대표변호사/운영 화면 (P1, O1-O2)\u003c/strong\u003e\u003cul style='margin:8px 0 0 18px;line-height:1.6;'\u003e\u003cli\u003eP1: 1-2-3안 전략 비교 무스크롤 화면(시스템 자동 선택 금지, 변호사 직접 선택)\u003c/li\u003e\u003cli\u003eO1-O2: 장애/알림 큐 모니터링 및 지속 고객 관리 큐\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "변호사 PC 콘솔은 담당 변호사용 L1부터 L3 화면과 대표변호사용 P1 전략 비교 화면, 운영 모니터링 O1과 O2로 구성됩니다. 현재 상시 서비스 등록과 리허설을 진행 중입니다."}, {"title": "4. 4대 핵심 안전장치 및 의견 제출", "short_title": "안전장치", "summary": "고객 원문 보호, 감경 노하우 격리, 저장 선행 발송, 무결성 봉인의 4대 안전장치를 코드로 강제합니다.", "body_html": "\u003cdiv style='display:grid;grid-template-columns:repeat(2,1fr);gap:12px;'\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e1. 익명화 게이트웨이 및 원문 격리\u003c/strong\u003e\u003cp style='margin-top:6px;'\u003eDB 정본은 비식별 상태를 유지하며, 법원 서면 출력 시점에만 실명을 복호화합니다.\u003c/p\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e2. 7번 칸 감경 노하우 비노출\u003c/strong\u003e\u003cp style='margin-top:6px;'\u003e초기 문진 및 고객 답변에서 7번 칸 제재/감경 노하우를 물리 배제하고 변호사 내부 메모에만 제공합니다.\u003c/p\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e3. 사건DB 불변 판 누적 및 저장 선행\u003c/strong\u003e\u003cp style='margin-top:6px;'\u003e사건 판본(v0-\u003evK) 저장과 변호사 승인 완료 전에는 외부 발송이 물리 차단됩니다.\u003c/p\u003e\u003c/div\u003e\u003cdiv class='card'\u003e\u003cstrong\u003e4. 출력 가드레일 및 운영 DB 격리\u003c/strong\u003e\u003cp style='margin-top:6px;'\u003e고객/콘솔/서면/알림톡 4대상 출력 필터와 운영 DB(15433) 물리 분리를 유지합니다.\u003c/p\u003e\u003c/div\u003e\u003c/div\u003e", "script": "익명화 게이트웨이, 7번 칸 비노출, 저장 완료 후 발송, 출력 가드레일 4대 안전장치를 코드로 강제합니다. 우측 패널에서 검토 의견을 복사하거나 일괄 전송해 주십시오."}]};
+const STORAGE_KEY = "aksys_review_deck_v2_" + (DECK_CONFIG.slug || "default");
+let submitLockUntil = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, lastSubmit: null };
+}
+
+const state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+
+function stopAudio() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx) {
+  audioEl.src = `slide${idx}.mp3`;
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[검토덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    lines.push(`=== ${idx + 1}. ${s.title} (${checked}) ===`);
+    if (pins.length === 0 && !note) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 바로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+
+  document.getElementById("deckBadge").textContent = DECK_CONFIG.badge || "RD";
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+  document.getElementById("slideTitle").textContent = slide.title;
+  document.getElementById("slideCounter").textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById("slideSummary").textContent = slide.summary || "";
+  document.getElementById("slideBody").innerHTML = slide.body_html || "";
+
+  // Tabs
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // Pins on canvas
+  const canvas = document.getElementById("slideCanvas");
+  canvas.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    canvas.appendChild(mk);
+  });
+
+  // Panel pins
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 화면에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  renderStatusBadge();
+}
+
+document.getElementById("slideCanvas").addEventListener("click", (ev) => {
+  if (ev.target.closest("a, button, input, textarea, select")) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(2, Math.min(98, Math.round(((ev.clientX - rect.left) / rect.width) * 100)));
+  const y = Math.max(2, Math.min(98, Math.round(((ev.clientY - rect.top) / rect.height) * 100)));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
