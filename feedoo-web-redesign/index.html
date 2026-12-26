@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>feedookorea.com 동적 웹 개편 계획 협의안</title>
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface-alt: #EDF2F7;
+    --ink: #132238;
+    --ink-muted: #4A5B72;
+    --border: #D5DFEA;
+    --accent: #0F6B57;
+    --accent-soft: #E6F4F0;
+    --accent-dark: #0A4D3E;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --pin: #C2410C;
+    --shadow: 0 2px 10px rgba(19, 34, 56, 0.06);
+  }
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body {
+    margin: 0; padding: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .app-shell {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    min-height: 100dvh;
+  }
+  /* Left 3/4 Canvas */
+  .canvas-col {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+    min-width: 0;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .audio-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 36px;
+  }
+  .audio-btn.playing {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  .nav-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 36px;
+  }
+  .nav-tab.active {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+  }
+  .nav-tab.checked {
+    border-color: var(--accent);
+  }
+  .stage-wrap {
+    flex: 1;
+    padding: 24px 28px 32px;
+    position: relative;
+    overflow-y: auto;
+  }
+  .slide-canvas {
+    position: relative;
+    max-width: 1060px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    cursor: crosshair;
+  }
+  .slide-head {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .slide-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .slide-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .slide-sub {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .grid-asym {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .card.accent {
+    background: var(--accent-soft);
+    border-color: #A7D7CA;
+  }
+  .card.warn {
+    background: var(--warn-soft);
+    border-color: #F3C677;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .card ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .card li { margin-bottom: 5px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1 1 160px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .flow-step strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+  .flow-step span { font-size: 13px; color: var(--ink-muted); }
+  table.spec-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+  table.spec-tbl th, table.spec-tbl td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.spec-tbl th {
+    background: var(--surface-alt);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ia-tree {
+    background: #132238;
+    color: #E8EEF5;
+    border-radius: 8px;
+    padding: 16px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-x: auto;
+    white-space: pre;
+    margin-bottom: 16px;
+  }
+  /* Pins */
+  .pin-marker {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pin);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    border: 2px solid #FFFFFF;
+    z-index: 15;
+    cursor: pointer;
+  }
+  /* Simulator */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 10px;
+  }
+  .slider-group {
+    margin-bottom: 14px;
+  }
+  .slider-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .slider-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  /* Right 1/4 Comment Panel */
+  .panel-col {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    min-width: 280px;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+  }
+  .panel-head {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-head h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .agree-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    text-align: left;
+  }
+  .agree-btn.agreed {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 18px;
+  }
+  .empty-hint {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .pin-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+  }
+  .pin-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .pin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--pin);
+    color: #FFFFFF;
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  .pin-del {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .pin-item textarea, .general-note {
+    width: 100%;
+    min-height: 66px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .note-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 12px 0 6px;
+  }
+  .panel-foot {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .autosave-info {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sec {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .btn-pri {
+    flex: 2;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .btn-pri:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(19, 34, 56, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 10px;
+    max-width: 420px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  }
+  .modal-box h3 { margin: 0 0 10px; font-size: 18px; }
+  .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--ink-muted); }
+  @media (max-width: 960px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .panel-col { height: auto; position: static; border-top: 2px solid var(--border); }
+    .grid-2, .grid-3, .grid-asym, .kpi-row, .sim-grid { grid-template-columns: 1fr; }
+    .slide-canvas { padding: 20px 16px; }
+    .stage-wrap { padding: 16px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="canvas-col">
+    <header class="topbar">
+      <div class="brand-title">
+        <span>feedookorea.com 동적 웹 개편 계획</span>
+        <span class="tag-pill">사전 협의안</span>
+      </div>
+      <div class="audio-bar">
+        <button id="audioToggle" class="audio-btn" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+        <audio id="slideAudio" preload="none"></audio>
+      </div>
+    </header>
+    <nav id="slideTabs" class="nav-dots" aria-label="안건 목록"></nav>
+    <main class="stage-wrap">
+      <div id="slideCanvas" class="slide-canvas" role="region" aria-label="안건 비주얼 캔버스"></div>
+    </main>
+  </div>
+
+  <aside class="panel-col" aria-label="검토 의견 패널">
+    <div class="panel-head">
+      <h2 id="panelTitle">안건 검토 의견</h2>
+      <button id="agreeToggle" class="agree-btn" type="button">[ ] 이 안건 방향에 동의함 (확인 표시)</button>
+    </div>
+    <div class="panel-body">
+      <div id="pinList"></div>
+      <label class="note-label" for="generalNote">이 안건 종합 메모</label>
+      <textarea id="generalNote" class="general-note" placeholder="수정할 메뉴명, 우선순위, 제외할 항목 등을 편하게 적어 주세요."></textarea>
+    </div>
+    <div class="panel-foot">
+      <div id="autosaveInfo" class="autosave-info">모든 핀과 메모는 브라우저에 자동 저장됩니다.</div>
+      <div id="footBtns" class="btn-row"></div>
+    </div>
+  </aside>
+</div>
+
+<div id="doneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="modal-box">
+    <h3 id="doneTitle">의견이 일괄 전송되었습니다</h3>
+    <p id="doneMsg">남겨 주신 전체 안건의 핀 의견, 확인 표시, 시뮬레이터 조율값이 담당 메일(kjyoo@aksys.co.kr)로 정상 접수되었습니다. 검토 내용을 반영해 실제 제작 착수안을 준비하겠습니다.</p>
+    <button id="closeModal" class="btn-pri" type="button" style="width:100%;">확인</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "feedoo_web_redesign_deck_v1";
+const SLIDES = [
+  {
+    short: "1. 개편 목표",
+    title: "개편 목표와 동적 플랫폼 전환 배경",
+    sub: "단품 소개형 페이지에서 제품 + 피두 AI 펫케어 통합 동적 웹사이트로 확장하는 협의안",
+    html: `
+      <div class="kpi-row">
+        <div class="kpi-box"><div class="kpi-val">2단 전환</div><div class="kpi-lbl">외부 유입 -> 자사몰 CRM -> 와디즈</div></div>
+        <div class="kpi-box"><div class="kpi-val">5개 서비스</div><div class="kpi-lbl">상단 피두 서비스 하위 메뉴 통합</div></div>
+        <div class="kpi-box"><div class="kpi-val">27,045곳</div><div class="kpi-lbl">전국 동물병원/약국/유치원 DB 연동</div></div>
+        <div class="kpi-box"><div class="kpi-val">5대 스킬</div><div class="kpi-lbl">웹빌더/AEO/디자인/탈AI/협의덱</div></div>
+      </div>
+      <div class="grid-asym">
+        <div class="card">
+          <h3>현행 사이트의 한계 (개편 필요성)</h3>
+          <ul>
+            <li>상단 메뉴가 제품, 후기, 크기 찾기, 출시 안내 4개에 머물러 이미 개발된 피두 AI 펫케어 서비스가 방문자에게 보이지 않음</li>
+            <li>단발성 와디즈 연결 위주 동선으로 인해 자사몰 자체 고객 접점과 재방문 이유가 약함</li>
+            <li>정적 소개 화면 비중이 높아 보호자가 직접 참여하고 결과를 받아보는 동적 경험이 분산되어 있음</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>이번 개편의 3대 방향 (제시안)</h3>
+          <ul>
+            <li><strong>피두 서비스 하위 메뉴 신설</strong>: AI 사진 분석, 상담, 급여량 도구, 병원 찾기, 품종 진단기를 상단 드롭다운으로 통합</li>
+            <li><strong>동적(Dynamic) 구조 전환</strong>: FastAPI 서버 렌더링 위에 실시간 DB, CRM, 리퍼럴, 검색 API 결합</li>
+            <li><strong>전사 표준 스킬 전면 적용</strong>: 웹빌더 v1.4, AEO/SEO, 크리에이티브 디자인, 탈AI 4단계 게이트 준수</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-step"><strong>1단계. 협의안 검토</strong><span>본 대시보드에서 메뉴와 기능 범위 합의</span></div>
+        <div class="flow-step"><strong>2단계. 헌법 고정</strong><span>SITE.md 및 DESIGN.md 토큰 확정</span></div>
+        <div class="flow-step"><strong>3단계. 격리 스테이징</strong><span>worktree + 전용 스테이징 DB 구현</span></div>
+        <div class="flow-step"><strong>4단계. 감리 및 본배포</strong><span>CI 8단계 + 독립 감리 + AEO 게이트 통과</span></div>
+      </div>
+    `
+  },
+  {
+    short: "2. 정보구조(IA)",
+    title: "정보구조(IA) 및 상단 메뉴 개편안",
+    sub: "홈에서 3클릭 이내 모든 기능 도달, 헤더 5개 메뉴 + 우측 핵심 CTA 1개 절제 설계",
+    html: `
+      <div class="ia-tree">feedookorea.com (헤더 5개 핵심 메뉴 + 우측 CTA 1개)
+|-- 제품 (/products/)
+|   |-- 슬로우피더 소형 S / 중형 M / 대형 L
+|   |-- 15cm 원목 받침대 세트 (Lift M)
+|-- 피두 서비스 [신설 드롭다운 2열 메가메뉴]
+|   |-- AI 식사/배변 사진 분석 (/care/scan)
+|   |-- AI 펫케어 1:1 상담 (/care/chat)
+|   |-- 급여량 / 사료성분 / 건강체크 도구 (/care/tools/)
+|   |-- 내 주변 동물병원/약국/유치원 찾기 (/care/clinics)
+|   |-- 74품종 맞춤 식기 진단기 (/breed-guide/)
+|-- 맞춤 크기 찾기 (/size-calc/)
+|-- 미국 실구매 후기 (/#reviews)
+|-- 출시 안내 &amp; 가이드 (/guide/, /faq/)
++-- [우측 CTA 버튼] 사전알림 &amp; 2년 무료 (/#notify)</div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>URL 및 무손실 이전 원칙 (aksys-web-builder 2.1)</h3>
+          <ul>
+            <li>기존 운영 중인 모든 경로(/products/, /size-calc/, /breed-guide/, /guide/, /faq/, /r/{code})는 100% 유지해 검색 색인 손실 차단</li>
+            <li>경로 변경이 필요한 메뉴는 홈페이지 일괄 이동 대신 1:1 HTTP 301 영구 리다이렉트 적용</li>
+            <li>소문자, 하이픈(-), 일관된 슬래시(/) 규칙과 브레드크럼 1:1 정렬 적용</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>모바일 375px / 390px 내비게이션 설계</h3>
+          <ul>
+            <li>모바일 헤더: 로고 + [사전알림] 버튼 + 햄버거 메뉴(터치 타깃 44px 이상)</li>
+            <li>드로어 메뉴 최상단에 [피두 서비스] 5종을 아코디언으로 배치해 2탭 이내 진입</li>
+            <li>푸터 4열 구성 유지(링크 50개 미만), 법정 사업자 정보 및 약관 정본 유지</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    short: "3. 동적 아키텍처",
+    title: "동적(Dynamic) 웹 아키텍처 설계안",
+    sub: "검색/AI 크롤러 친화적 SSR 초기 렌더링 + PostgreSQL 실시간 동적 API 하이브리드",
+    html: `
+      <table class="spec-tbl">
+        <thead>
+          <tr><th>구분</th><th>정적 사이트 (배제)</th><th>순수 CSR SPA (배제)</th><th>제시안: SSR + 동적 API 하이브리드</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>초기 HTML</strong></td>
+            <td>고정 파일만 서빙</td>
+            <td>빈 HTML (JS 실행 후 렌더)</td>
+            <td><strong>FastAPI + Jinja2 SSR 완전 렌더링</strong> (봇/AI 100% 판독)</td>
+          </tr>
+          <tr>
+            <td><strong>실시간 데이터</strong></td>
+            <td>불가 (빌드마다 수동 수정)</td>
+            <td>클라이언트 fetch 의존</td>
+            <td><strong>PostgreSQL(feedoo_crm) 실시간 조회/저장</strong></td>
+          </tr>
+          <tr>
+            <td><strong>성능(CWV)</strong></td>
+            <td>빠르나 기능 한계</td>
+            <td>초기 JS 무거움, LCP 저하</td>
+            <td><strong>초기 JS 200KB 미만, LCP 2.5초 이내 목표</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid-3">
+        <div class="card">
+          <h3>실시간 CRM &amp; 리퍼럴</h3>
+          <p>사전알림 접수(/api/v1/leads), 90일 쿠키 추천 링크(/r/{code}), 5칸 스탬프 보드, 메가커피 선착순 50명 잔여 카운터 실시간 연동</p>
+        </div>
+        <div class="card">
+          <h3>실시간 퍼널 계측</h3>
+          <p>방문(landing) -> 알림 접수 -> 와디즈 이동(cta_wadiz_click) 전 과정을 UTM 화이트리스트와 함께 DB 실시간 집계</p>
+        </div>
+        <div class="card">
+          <h3>SSoT 단일 정본 바인딩</h3>
+          <p>가격, 재고, 체험단 모집 상태, FAQ, 품종 74종 데이터를 정본 DB/JSON에서 동적 렌더링(HTML 하드코딩 0건)</p>
+        </div>
+      </div>
+      <div class="card warn">
+        <h3>인프라 및 DB 격리 원칙</h3>
+        <p>Hostinger VPS Caddy 리버스 프록시(자동 TLS) + 내부망 전용 바인딩 유지. 개편 작업은 git worktree 격리 스테이징과 전용 스테이징 DB에서만 진행하며 운영 DB 직접 연결을 차단합니다.</p>
+      </div>
+    `
+  },
+  {
+    short: "4. 피두 서비스 5종",
+    title: "피두 서비스 하위 메뉴 5대 기능 상세",
+    sub: "이미 구축 완료된 /care/ 백엔드와 27,045건 오프라인 DB를 상단 메뉴로 즉시 연결",
+    html: `
+      <table class="spec-tbl">
+        <thead>
+          <tr><th>하위 메뉴명</th><th>연결 경로</th><th>핵심 동적 기능</th><th>구현 현황</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AI 사진 분석</strong></td>
+            <td>/care/scan</td>
+            <td>반려견 식사/사료/배변 사진 업로드 -> 실시간 비전 분석 및 관리 가이드 제공</td>
+            <td>백엔드 및 템플릿 구축됨 (메뉴 연결 + UI 통합)</td>
+          </tr>
+          <tr>
+            <td><strong>AI 펫케어 상담</strong></td>
+            <td>/care/chat</td>
+            <td>반려견 식습관, 급체, 사료 고민 24시간 대화형 상담(수의사법 가드레일 내장)</td>
+            <td>하이브리드 RAG 엔진 구축됨 (메뉴 연결)</td>
+          </tr>
+          <tr>
+            <td><strong>급여량/성분 도구</strong></td>
+            <td>/care/tools/</td>
+            <td>체중별 하루 급여량 계산기, 사료 성분 스캐너, 일상 건강 체크 3종 인터랙티브 도구</td>
+            <td>도구 3종 구축됨 (단일 허브 화면 정리)</td>
+          </tr>
+          <tr>
+            <td><strong>주변 병원/유치원</strong></td>
+            <td>/care/clinics</td>
+            <td>전국 동물병원 5,432 / 약국 13,329 / 유치원 5,924 / 용구 2,360곳 실시간 지역 검색</td>
+            <td>27,045건 DB 확보 완료 (검색 필터 연결)</td>
+          </tr>
+          <tr>
+            <td><strong>품종별 식기 진단</strong></td>
+            <td>/breed-guide/</td>
+            <td>74개 품종 + 153개 고민별 맞춤 식기 크기와 급여 속도 실시간 진단 및 제품 연결</td>
+            <td>라이브 운영 중 (피두 서비스 메뉴 편입)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card accent">
+        <h3>업종 법규 및 브랜드 격리 준수 (수의사법 / 도메인 분리)</h3>
+        <p>모든 피두 서비스 화면은 일상 관리와 웰니스 안내로 한정하며 치료/진단/예방 표현과 의료기기 오인 문구를 전면 배제합니다. 또한 Carepet 도메인과 코드, DB, 자산을 완전히 분리 유지합니다.</p>
+      </div>
+    `
+  },
+  {
+    short: "5. 디자인/탈AI",
+    title: "디자인 시스템(DESIGN.md) 및 탈AI(not-ai) 기준",
+    sub: "aksys-creative-design v1.3 + not-ai 4단계 파이프라인으로 AI 티와 모바일 깨짐 원천 차단",
+    html: `
+      <div class="grid-2">
+        <div class="card">
+          <h3>디자인 헌법 &amp; 안티-슬롭 차단</h3>
+          <ul>
+            <li>착수 전 프로젝트 루트에 <strong>SITE.md</strong>와 <strong>DESIGN.md</strong>(밀도/변주/모션 3축, Hex 색상표, 타이포 스케일) 확정</li>
+            <li>AI 전형 패턴 차단: 크림+테라코타, 보라 그라디언트, 네온 다크, 동일 3열 SaaS 카드 남발, 순수 검정(#000000), 장식 이모지 금지</li>
+            <li>기계 점검 13대 안티패턴 차단: 치수 없는 img, outline-none, div onClick, h-screen 잘림, user-scalable=no 전면 제거</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>한국어 타이포, 이미지 &amp; 접근성</h3>
+          <ul>
+            <li>로컬 WOFF2 서브셋 폰트(Pretendard / NanumSquareRound) + <strong>word-break: keep-all</strong> + tabular-nums, 외부 UI CDN 요청 0건</li>
+            <li>이미지 표준: WebP q85 반응형 srcset(480w / 800w / 1200w / 1600w / 2400w), 폴드 위 LCP fetchpriority=high</li>
+            <li>실측 검증: 모바일 <strong>375px / 390px</strong> 및 데스크톱 <strong>1440px</strong> DOM 실측(가로 스크롤 0, WCAG 2.2 AA 대비 4.5:1)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-step"><strong>not-ai 1단계. 덜어내기</strong><span>내부 기획어, 번호표, 중복 문구 삭제</span></div>
+        <div class="flow-step"><strong>not-ai 2단계. 문체 윤문</strong><span>번역투 제거, 보호자 일상 한국어 적용</span></div>
+        <div class="flow-step"><strong>not-ai 3단계. 기계 스캔</strong><span>금지어(특허/304/내부상호) 0건 통과</span></div>
+        <div class="flow-step"><strong>not-ai 4단계. 실렌더 검수</strong><span>실제 브라우저 375/1440px 최종 육안 확인</span></div>
+      </div>
+    `
+  },
+  {
+    short: "6. AEO/보안/배포",
+    title: "AEO/SEO, OWASP 보안 및 CI 8단계 무중단 배포",
+    sub: "aksys-web-builder v1.4 최종 필수 단계(aksys-aeo-seo v1.1 PASS) 통과 후 본배포",
+    html: `
+      <div class="grid-3">
+        <div class="card">
+          <h3>AEO/SEO 5종 엔드포인트</h3>
+          <ul>
+            <li>/robots.txt (검색/학습 AI 봇 분리)</li>
+            <li>/sitemap.xml (신규 서비스 경로 반영)</li>
+            <li>/llms.txt &amp; /llms-full.txt (사실군 정본)</li>
+            <li>/favicon.ico HTTP 200</li>
+            <li>Schema.org @graph JSON-LD (가시 텍스트 100% 일치)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>OWASP &amp; Caddy 보안 하드닝</h3>
+          <ul>
+            <li>D-05 하드락: /admin/*, /.env 공개망 HTTP 404 차단</li>
+            <li>보안 헤더 7종(CSP Allowlist, HSTS, nosniff, DENY 등)</li>
+            <li>세션 HttpOnly/Secure/SameSite=Lax, Rate Limit 적용</li>
+            <li>trust proxy = 1 지정, AI 봇 자가오염(self_test) 격리</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3>CI 8단계 &amp; 5분 롤백</h3>
+          <ul>
+            <li>Lint -> Type -> Unit -> Build -> Integration -> E2E(consoleErr=0) -> Security -> CWV 95+</li>
+            <li>2층 독립 감리(Blocker/Major 0건) 후 KJ 승인 본배포</li>
+            <li>롤백 목표: 플래그 1분 / 재배포 5분 / DB 15분</li>
+            <li>배포 후 IndexNow 재전송 + 1시간 6항 점검</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>최종 종결 조건 (aksys-aeo-seo 검토 게이트)</h3>
+        <p>본배포 직후 외부 실도메인 기준 5종 엔드포인트 HTTP 200, Google PSI Mobile/Desktop 90+, AI 봇 접근성, 4대 웹마스터(구글/빙/네이버/다음) 색인 및 IndexNow 전송까지 PASS 판정을 받아야 개편을 최종 완료합니다.</p>
+      </div>
+    `
+  },
+  {
+    short: "7. 일정/시뮬레이터",
+    title: "단계별 제작 일정 및 CRM 전환 시뮬레이터",
+    sub: "KJ님 협의 확정 후 총 6일(3단계) 진행안 - 슬라이더로 목표 유입과 CRM 축적 규모를 조율해 보세요",
+    html: `
+      <table class="spec-tbl">
+        <thead>
+          <tr><th>단계</th><th>기간(안)</th><th>핵심 작업 및 산출물</th><th>담당 / 게이트</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1. 헌법 및 메뉴 통합</strong></td>
+            <td>D+1 ~ D+2 (2일)</td>
+            <td>SITE.md / DESIGN.md 확정, 상단 5메뉴 + 피두 서비스 드롭다운, 5대 동적 기능 연결</td>
+            <td>CMO 기획 + 전문 개발 워커 (스테이징 DB)</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2. 동적 UX / 탈AI / 성능</strong></td>
+            <td>D+3 ~ D+5 (3일)</td>
+            <td>실시간 CRM/리퍼럴/병원검색 UI 고도화, WebP/폰트 최적화, not-ai 4단계, WCAG 2.2 AA</td>
+            <td>디자인/프론트 워커 + CI 8단계</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3. 독립 감리 및 본배포</strong></td>
+            <td>D+6 (1일)</td>
+            <td>2층 독립 감리 PASS -> KJ 본배포 승인 -> 무중단 배포 -> aksys-aeo-seo 최종 게이트</td>
+            <td>독립 감리 + KJ 최종 승인</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="sim-grid">
+        <div class="card">
+          <h3>목표 유입 및 전환 시뮬레이터 (조율값 자동 저장)</h3>
+          <div class="slider-group">
+            <label><span>일평균 자사몰 방문자 수</span><strong id="vVisitors">150명</strong></label>
+            <input id="sVisitors" type="range" min="50" max="1000" step="10" value="150">
+          </div>
+          <div class="slider-group">
+            <label><span>사전알림 / CRM 전환율</span><strong id="vCrmRate">8%</strong></label>
+            <input id="sCrmRate" type="range" min="2" max="25" step="1" value="8">
+          </div>
+          <div class="slider-group">
+            <label><span>피두 AI 서비스(진단/스캔) 이용률</span><strong id="vCareRate">35%</strong></label>
+            <input id="sCareRate" type="range" min="10" max="70" step="5" value="35">
+          </div>
+          <div class="slider-group">
+            <label><span>자사몰 -> 와디즈 2단 이동률</span><strong id="vWadizRate">30%</strong></label>
+            <input id="sWadizRate" type="range" min="10" max="60" step="5" value="30">
+          </div>
+        </div>
+        <div class="card accent">
+          <h3>월간(30일) 예상 축적 효과 (시뮬레이션)</h3>
+          <div class="kpi-row" style="grid-template-columns: 1fr 1fr; margin-top: 8px;">
+            <div class="kpi-box"><div id="rMonthlyVisits" class="kpi-val">4,500명</div><div class="kpi-lbl">월간 자사몰 방문</div></div>
+            <div class="kpi-box"><div id="rMonthlyCrm" class="kpi-val">360명</div><div class="kpi-lbl">월간 자체 CRM 확보</div></div>
+            <div class="kpi-box"><div id="rMonthlyCare" class="kpi-val">1,575회</div><div class="kpi-lbl">월간 피두 서비스 이용</div></div>
+            <div class="kpi-box"><div id="rMonthlyWadiz" class="kpi-val">1,350회</div><div class="kpi-lbl">월간 와디즈 2단 이동</div></div>
+          </div>
+          <p style="font-size:13px; margin-top:6px;">위 수치는 슬라이더 입력값 기반 단순 곱셈 추정치이며, 개편 후 funnel_daily 실측 데이터로 매일 검증합니다.</p>
+        </div>
+      </div>
+    `
+  }
+];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    current: 0,
+    agreed: {},
+    notes: {},
+    pins: {},
+    sim: { visitors: 150, crmRate: 8, careRate: 35, wadizRate: 30 }
+  };
+}
+
+const state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const tabsEl = document.getElementById("slideTabs");
+const canvasEl = document.getElementById("slideCanvas");
+const panelTitleEl = document.getElementById("panelTitle");
+const agreeBtn = document.getElementById("agreeToggle");
+const pinListEl = document.getElementById("pinList");
+const generalNoteEl = document.getElementById("generalNote");
+const footBtnsEl = document.getElementById("footBtns");
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+let isPlaying = false;
+let submitLockUntil = 0;
+
+function stopAudio() {
+  audioEl.pause();
+  isPlaying = false;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+audioToggle.addEventListener("click", () => {
+  if (isPlaying) {
+    stopAudio();
+    return;
+  }
+  audioEl.src = `slide${state.current}.mp3`;
+  audioEl.play().then(() => {
+    isPlaying = true;
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+  }).catch(() => {
+    audioToggle.textContent = "음성 파일 준비 확인 필요";
+  });
+});
+audioEl.addEventListener("ended", stopAudio);
+
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  SLIDES.forEach((s, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nav-tab" + (idx === state.current ? " active" : "") + (state.agreed[idx] ? " checked" : "");
+    btn.textContent = (state.agreed[idx] ? "[V] " : "") + s.short;
+    btn.addEventListener("click", () => {
+      stopAudio();
+      state.current = idx;
+      saveState();
+      renderAll();
+    });
+    tabsEl.appendChild(btn);
+  });
+}
+
+function renderPinsOnCanvas() {
+  canvasEl.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const list = state.pins[state.current] || [];
+  list.forEach((p, idx) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(idx + 1);
+    mk.title = p.text || `핀 ${idx + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.querySelector(`textarea[data-pin-id="${p.id}"]`);
+      if (ta) ta.focus();
+    });
+    canvasEl.appendChild(mk);
+  });
+}
+
+function renderPinPanel() {
+  const list = state.pins[state.current] || [];
+  pinListEl.innerHTML = "";
+  if (list.length === 0) {
+    const hint = document.createElement("div");
+    hint.className = "empty-hint";
+    hint.textContent = "좌측 화면에서 수정하거나 질문할 영역을 클릭하면 번호 핀이 찍히고 여기에 의견 입력칸이 열립니다.";
+    pinListEl.appendChild(hint);
+    return;
+  }
+  list.forEach((p, idx) => {
+    const box = document.createElement("div");
+    box.className = "pin-item";
+    const head = document.createElement("div");
+    head.className = "pin-item-head";
+    const left = document.createElement("span");
+    left.innerHTML = `<span class="pin-badge">${idx + 1}</span>클릭 위치 의견`;
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "pin-del";
+    del.textContent = "삭제";
+    del.addEventListener("click", () => {
+      state.pins[state.current] = list.filter(x => x.id !== p.id);
+      saveState();
+      renderPinsOnCanvas();
+      renderPinPanel();
+    });
+    head.appendChild(left);
+    head.appendChild(del);
+    const ta = document.createElement("textarea");
+    ta.setAttribute("data-pin-id", p.id);
+    ta.placeholder = "이 항목에 대한 수정 지시나 의견을 적어 주세요.";
+    ta.value = p.text || "";
+    ta.addEventListener("input", () => {
+      p.text = ta.value;
+      saveState();
+    });
+    box.appendChild(head);
+    box.appendChild(ta);
+    pinListEl.appendChild(box);
+  });
+}
+
+function bindSimulator() {
+  const sV = document.getElementById("sVisitors");
+  if (!sV) return;
+  const sC = document.getElementById("sCrmRate");
+  const sCa = document.getElementById("sCareRate");
+  const sW = document.getElementById("sWadizRate");
+
+  sV.value = state.sim.visitors;
+  sC.value = state.sim.crmRate;
+  sCa.value = state.sim.careRate;
+  sW.value = state.sim.wadizRate;
+
+  const update = () => {
+    const v = Number(sV.value);
+    const c = Number(sC.value);
+    const ca = Number(sCa.value);
+    const w = Number(sW.value);
+    state.sim = { visitors: v, crmRate: c, careRate: ca, wadizRate: w };
+    saveState();
+    document.getElementById("vVisitors").textContent = v.toLocaleString() + "명";
+    document.getElementById("vCrmRate").textContent = c + "%";
+    document.getElementById("vCareRate").textContent = ca + "%";
+    document.getElementById("vWadizRate").textContent = w + "%";
+    const mv = v * 30;
+    document.getElementById("rMonthlyVisits").textContent = mv.toLocaleString() + "명";
+    document.getElementById("rMonthlyCrm").textContent = Math.round(mv * c / 100).toLocaleString() + "명";
+    document.getElementById("rMonthlyCare").textContent = Math.round(mv * ca / 100).toLocaleString() + "회";
+    document.getElementById("rMonthlyWadiz").textContent = Math.round(mv * w / 100).toLocaleString() + "회";
+  };
+  [sV, sC, sCa, sW].forEach(el => {
+    el.addEventListener("input", update);
+    el.addEventListener("click", ev => ev.stopPropagation());
+  });
+  update();
+}
+
+function renderFooter() {
+  footBtnsEl.innerHTML = "";
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "btn-sec";
+  prevBtn.textContent = "이전";
+  prevBtn.disabled = state.current === 0;
+  prevBtn.addEventListener("click", () => {
+    if (state.current > 0) {
+      stopAudio();
+      state.current -= 1;
+      saveState();
+      renderAll();
+    }
+  });
+  footBtnsEl.appendChild(prevBtn);
+
+  if (state.current < SLIDES.length - 1) {
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn-pri";
+    nextBtn.textContent = "다음 안건으로 이동";
+    nextBtn.addEventListener("click", () => {
+      stopAudio();
+      state.current += 1;
+      saveState();
+      renderAll();
+    });
+    footBtnsEl.appendChild(nextBtn);
+  } else {
+    const sendBtn = document.createElement("button");
+    sendBtn.type = "button";
+    sendBtn.className = "btn-pri";
+    sendBtn.id = "submitAllBtn";
+    sendBtn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+    sendBtn.addEventListener("click", () => submitAllFeedback(sendBtn));
+    footBtnsEl.appendChild(sendBtn);
+  }
+}
+
+async function submitAllFeedback(btn) {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+
+  const summary = SLIDES.map((s, idx) => {
+    const ag = state.agreed[idx] ? "동의(확인)" : "미체크";
+    const pins = (state.pins[idx] || []).map((p, i) => `핀${i + 1}: ${p.text || "(내용 없음)"}`).join(" | ");
+    const note = state.notes[idx] || "";
+    return `[${s.short}] ${ag}` + (pins ? ` / ${pins}` : "") + (note ? ` / 종합메모: ${note}` : "");
+  }).join("\n");
+
+  const payload = {
+    _subject: "[협의덱 의견도착] feedookorea.com 동적 웹 개편 계획안",
+    _template: "table",
+    _captcha: "false",
+    deck_title: "feedookorea.com 동적 웹 개편 계획 협의안",
+    submitted_at: new Date().toISOString(),
+    simulator_values: JSON.stringify(state.sim),
+    review_summary: summary,
+    raw_json: JSON.stringify(state)
+  };
+
+  try {
+    const resp = await fetch("https://formsubmit.co/ajax/kjyoo@aksys.co.kr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) {
+      document.getElementById("doneModal").classList.add("open");
+    } else {
+      alert("전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+    }
+  } catch (e) {
+    alert("네트워크 오류로 전송되지 않았습니다. 잠시 후 다시 시도해 주세요.");
+  } finally {
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+    }, 4000);
+  }
+}
+
+function renderAll() {
+  const s = SLIDES[state.current];
+  renderTabs();
+  canvasEl.innerHTML = `
+    <div class="slide-head">
+      <div>
+        <div class="slide-num">안건 ${state.current + 1} / ${SLIDES.length}</div>
+        <h1 class="slide-title">${s.title}</h1>
+        <p class="slide-sub">${s.sub}</p>
+      </div>
+    </div>
+    ${s.html}
+  `;
+  panelTitleEl.textContent = `${s.short} 검토 의견`;
+  const isAgreed = !!state.agreed[state.current];
+  agreeBtn.className = "agree-btn" + (isAgreed ? " agreed" : "");
+  agreeBtn.textContent = isAgreed ? "[V] 이 안건 방향에 동의함 (확인 완료)" : "[ ] 이 안건 방향에 동의함 (확인 표시)";
+  generalNoteEl.value = state.notes[state.current] || "";
+  renderPinsOnCanvas();
+  renderPinPanel();
+  bindSimulator();
+  renderFooter();
+}
+
+canvasEl.addEventListener("click", (ev) => {
+  if (ev.target.closest("input, button, a, label")) return;
+  const rect = canvasEl.getBoundingClientRect();
+  const x = Math.max(2, Math.min(98, ((ev.clientX - rect.left) / rect.width) * 100));
+  const y = Math.max(2, Math.min(98, ((ev.clientY - rect.top) / rect.height) * 100));
+  if (!state.pins[state.current]) state.pins[state.current] = [];
+  const pin = { id: "p_" + Date.now(), x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), text: "" };
+  state.pins[state.current].push(pin);
+  saveState();
+  renderPinsOnCanvas();
+  renderPinPanel();
+  const ta = document.querySelector(`textarea[data-pin-id="${pin.id}"]`);
+  if (ta) ta.focus();
+});
+
+agreeBtn.addEventListener("click", () => {
+  state.agreed[state.current] = !state.agreed[state.current];
+  saveState();
+  renderAll();
+});
+
+generalNoteEl.addEventListener("input", () => {
+  state.notes[state.current] = generalNoteEl.value;
+  saveState();
+});
+
+document.getElementById("closeModal").addEventListener("click", () => {
+  document.getElementById("doneModal").classList.remove("open");
+});
+
+renderAll();
+</script>
+</body>
+</html>
