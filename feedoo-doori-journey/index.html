@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>피두 두리 고객 여정 6단계 서비스 흐름도</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --ink: #17202a;
+    --muted: #566573;
+    --line: #dbe2ea;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif; min-height: 100dvh; }
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .badge { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .title-wrap h1 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px; }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-audio.playing { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .tabs { background: var(--surface); border-bottom: 1px solid var(--line); padding: 6px 16px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; padding: 16px; max-width: 1520px; margin: 0 auto; align-items: start; }
+  .canvas { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-height: 68vh; cursor: crosshair; }
+  .slide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  .slide-head h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+  .slide-num { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .slide-summary { background: #f8fafc; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 0 8px 8px 0; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+  .slide-body { font-size: 14px; line-height: 1.65; }
+  .slide-body .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .slide-body .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fff; }
+  .slide-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .slide-body th, .slide-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .slide-body th { background: #f1f5f9; }
+  .pin-marker { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; z-index: 10; }
+  .panel { position: sticky; top: 106px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100dvh - 122px); overflow-y: auto; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed var(--line); border-radius: 8px; padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #dc2626; }
+  .pin-del { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; font-family: inherit; resize: vertical; min-height: 58px; }
+  .status-badge { border-radius: 8px; padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--line); background: #f8fafc; color: var(--muted); }
+  .status-badge.ok { background: var(--ok-bg); border-color: #86efac; color: var(--ok); font-weight: 600; }
+  .status-badge.warn { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); font-weight: 600; }
+  .status-badge.err { background: var(--err-bg); border-color: #fca5a5; color: var(--err); font-weight: 600; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .panel { position: static; max-height: none; }
+    .slide-body .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge" id="deckBadge">RD</div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">피두 두리 고객 여정 6단계 서비스 흐름도</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <main class="layout">
+    <section class="canvas" id="slideCanvas" aria-label="슬라이드 비주얼 캔버스">
+      <div class="slide-head">
+        <h2 id="slideTitle"></h2>
+        <span class="slide-num" id="slideCounter"></span>
+      </div>
+      <div class="slide-summary" id="slideSummary"></div>
+      <div class="slide-body" id="slideBody"></div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--muted);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--muted);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "feedoo-doori-journey", "title": "피두 두리 고객 여정 6단계 서비스 흐름도", "subtitle": "첫 방문 체험과 5종 간편 로그인부터 성장 앨범, 두리 상담, 친구 초대 및 식기 전환까지 전체 여정 검토용", "badge": "FD", "recipient_email": "kjyoo@aksys.co.kr", "slides": [{"title": "1단계. 처음 만나기 (발견, 바로 체험, 5종 간편 로그인)", "short_title": "1. 처음 만나기", "summary": "카톡 채널(@feedoocare)과 웹(/care/)으로 들어와 로그인 없이 바로 체험해 보고, 카카오, 네이버, 구글, Apple, 이메일 5종 간편 로그인으로 이어집니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e1단계. 유입부터 로그인까지\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e바로 체험 우선\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:9px;color:#442E1E;font-size:12px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e1. 채널 진입:\u003c/strong\u003e 인스타, 검색, 와디즈, 친구 초대를 통해 카톡(@feedoocare 1+3 메뉴) 또는 웹(/care/) 방문\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e2. 무로그인 바로 체험:\u003c/strong\u003e 상단 '사용하는 식기와 식사 모습 찍는 요령' 확인 후 가입 없이 사진 상태 점검, 타이머, 두리 질문 바로 이용\u003c/div\u003e\u003cdiv style=\"background:#F3ECDF;border:1.5px solid #F5B448;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e3. 회원가입 4대 혜택 안내:\u003c/strong\u003e\u003cbr\u003e- 우리 아이 식사 일기, 건강 변화 한눈에 보기\u003cbr\u003e- 하루 한 장, 우리 아이 성장 앨범 자동으로 채우기\u003cbr\u003e- 온 가족이 함께 챙기는 우리 아이 밥상 일기\u003cbr\u003e- 반려인 친구 3명에게 알려주고 메가커피 선물 받기\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #274186;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e4. 5종 간편 로그인:\u003c/strong\u003e 카카오, 네이버, 구글, Apple, 이메일로 시작하기 (맨 아래 선택 초대 코드 + 개정 약관 동의)\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"display:flex;flex-direction:column;gap:12px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e첫 방문 이탈 방지 설계\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e로그인 없이 바로 쓰기:\u003c/strong\u003e 첫 화면에서 강제 가입을 요구하지 않고 먼저 체험하게 해 거부감을 줄입니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e5가지 선택권:\u003c/strong\u003e 카카오, 네이버, 구글, Apple, 이메일 중 보호자가 가장 편한 수단을 고릅니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e취소 시 안전 복귀:\u003c/strong\u003e 로그인을 중간에 닫아도 오류 없이 바로 체험 화면으로 되돌아갑니다.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e개정 약관과 체험 기록 승계\u003c/h3\u003e\u003cdiv style=\"font-size:12.5px;\"\u003e회원가입, 소셜 로그인, 사진첩 보관, 두리 AI 상담 기준이 포함된 이용약관과 개인정보 처리방침을 안내하며, 로그인 직전에 체험한 기록은 계정으로 자동 이어집니다.\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e", "script": "고객 여정 1단계, 처음 만나기입니다. 인스타, 검색, 와디즈, 친구 초대로 유입된 보호자는 카카오톡 채널과 웹에서 로그인 없이 바로 사진 촬영 요령과 두리 체험을 시작합니다. 기록 저장이나 성장 앨범, 가족 밥상, 메가커피 선물 네 가지 혜택을 확인한 뒤에는 카카오, 네이버, 구글, 애플, 이메일 다섯 가지 수단 중 편한 방법으로 간편 가입하며, 가입을 취소해도 체험 화면으로 안전하게 돌아옵니다."}, {"title": "2단계. 처음 한 번만 하는 아이와 식기 준비", "short_title": "2. 아이/식기 준비", "summary": "가입 후 처음 한 번만 [1. 우리 아이 등록]과 [2. 우리 아이 식기 등록하기]를 마치면 매 끼니 식기 크기를 다시 잴 필요가 없습니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e2단계. 1분 초기 준비\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e최초 1회\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:10px;color:#442E1E;font-size:12.5px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1.5px solid #274186;border-radius:12px;padding:11px;\"\u003e\u003cdiv style=\"font-weight:800;color:#274186;margin-bottom:5px;\"\u003e준비 1. 우리 아이 등록\u003c/div\u003e\u003cdiv style=\"font-size:11.5px;line-height:1.55;\"\u003e- 동물등록번호 입력 시 품종과 기본 정보 자동 불러오기\u003cbr\u003e- 직접 입력 시 이름, 종(강아지/고양이), 품종, 체중만 간단 등록\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1.5px solid #F5B448;border-radius:12px;padding:11px;\"\u003e\u003cdiv style=\"font-weight:800;color:#442E1E;margin-bottom:5px;\"\u003e준비 2. 우리 아이 식기 등록하기\u003c/div\u003e\u003cdiv style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;\"\u003e\u003cdiv style=\"background:#274186;color:#FFFFFF;border-radius:8px;padding:9px;font-size:11px;\"\u003e\u003cstrong\u003e피두 식기\u003c/strong\u003e\u003cbr\u003e7종 모델 선택 1번으로 실측 크기 바로 적용\u003c/div\u003e\u003cdiv style=\"background:#F3ECDF;color:#442E1E;border:1px solid #442E1E;border-radius:8px;padding:9px;font-size:11px;\"\u003e\u003cstrong\u003e타사 식기\u003c/strong\u003e\u003cbr\u003e500원 동전 옆에 두고 3~4장 최초 1회 촬영 등록\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e초기 준비 핵심 포인트\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e가입 직후 1회 완료:\u003c/strong\u003e 아이와 식기를 처음 한 번만 등록하면 이후 모든 식사 기록과 상담에 자동 반영됩니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e피두 전용 편의:\u003c/strong\u003e 피두 식기를 사용하는 보호자는 동전 촬영 없이 모델만 누르면 곧바로 크기가 맞춰집니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e강아지/고양이 구분 저장:\u003c/strong\u003e 등록한 반려동물 종에 맞춰 이후 6단계에서 강아지 1차 식기 또는 고양이 2차 식기로 자연스럽게 연결됩니다.\u003c/li\u003e\u003c/ul\u003e\u003cdiv style=\"margin-top:10px;padding:9px 11px;background:#F3ECDF;border-left:4px solid #F5B448;border-radius:0 8px 8px 0;font-size:12px;\"\u003e로그인 전 체험 화면에서 찍은 첫 사진과 기록도 계정 연결 직후 빠짐없이 이어서 저장됩니다.\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e", "script": "고객 여정 2단계, 처음 한 번만 하는 아이와 식기 준비입니다. 먼저 동물등록번호 조회나 직접 입력으로 아이 이름, 종, 체중을 등록합니다. 이어서 피두 식기는 모델 한 번 선택으로, 타사 식기는 500원 동전 옆 3~4장 촬영으로 최초 1회만 크기를 등록합니다. 여기서 등록한 반려동물 종 정보는 이후 맞춤 식기 안내의 기준이 됩니다."}, {"title": "3단계. 식사 기록과 속도 타이머 (전후 2장 + 50종 선택)", "short_title": "3. 식사 기록", "summary": "식사 전후 사진 2장, [시작]-\u003e[종료] 자동저장 타이머, 사진 1장 단독 저장을 모두 지원하며 50종 음식을 4단계로 빠르게 고릅니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e3단계. 가벼운 매일 기록\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e7일 그래프 연동\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:9px;color:#442E1E;font-size:12px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e방법 A. 식사 전후 2장 + 타이머:\u003c/strong\u003e\u003cbr\u003e- 식사 전 1장, 식사 후 1장 촬영 시각 비교로 속도와 먹은 양 정리\u003cbr\u003e- [타이머] 시작 클릭 -\u003e 측정 중 -\u003e 종료 클릭 시 시간 자동 저장\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e방법 B. 바쁜 날 사진 1장 단독 저장:\u003c/strong\u003e\u003cbr\u003e사진 1장만 올려도 오늘 날짜 기록으로 바로 저장\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e50종 음식 4단 고르기:\u003c/strong\u003e\u003cbr\u003e최근 음식 Top 5 -\u003e 초성 검색 -\u003e 5대 분류 그림 카드 -\u003e 직접 입력\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e매일 쓰기 쉬운 기록 설계\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e부담 없는 선택 입력:\u003c/strong\u003e 매 끼니 모든 칸을 채울 필요 없이 사진 1장만 남겨도 기록이 쌓입니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e다른 기기에서도 그대로:\u003c/strong\u003e 모든 식사 기록은 계정에 안전하게 저장되어 PC와 모바일 어디서나 7일 변화 그래프를 이어서 봅니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e적정성 바로 확인:\u003c/strong\u003e 급여량, 식사 시간, 음식 주의사항을 저장 즉시 한눈에 안내합니다.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "고객 여정 3단계, 식사 기록과 속도 타이머입니다. 식사 전후 사진 두 장의 촬영 시각으로 먹은 속도와 양을 계산하거나, 타이머의 시작과 종료를 눌러 시간을 자동 저장할 수 있습니다. 바쁜 날에는 사진 한 장만 올려도 기록됩니다. 음식은 최근 먹은 다섯 가지, 초성 검색, 다섯 가지 분류 그림 카드, 직접 입력으로 빠르게 고르고 7일 변화 그래프에서 추이를 확인합니다."}, {"title": "4단계. 영구 보관 성장 앨범 (100장, 꾸미기, 기록 저장됨 배지)", "short_title": "4. 성장 앨범", "summary": "기간 제한 없이 최대 100장까지 영구 보관하고, 속마음 한 줄 꾸미기와 1탭 삭제, 가족 공유를 제공하며 분석 완료 사진에는 [기록 저장됨] 배지를 붙입니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e4단계. 우리 아이 성장 앨범\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e100장 영구 보관\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:9px;color:#442E1E;font-size:12px;\"\u003e\u003cdiv style=\"background:#F3ECDF;border-radius:10px;padding:10px;display:flex;justify-content:space-between;\"\u003e\u003cspan\u003e\u003cstrong\u003e보관 기준:\u003c/strong\u003e 최대 100장 (기간 제한 없음)\u003c/span\u003e\u003cspan\u003e\u003cstrong\u003e용량:\u003c/strong\u003e 파일 10MB / 총 500MB\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cspan style=\"display:inline-block;background:#E7F6EC;color:#166534;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;margin-bottom:5px;\"\u003e기록 저장됨\u003c/span\u003e\u003cdiv style=\"font-weight:700;\"\u003e사진을 지워도 식사 기록은 남아 있어요\u003c/div\u003e\u003cdiv style=\"font-size:11.5px;color:#6E5847;margin-top:4px;\"\u003e분석이 끝난 사진은 식사 수치가 계정에 따로 저장되므로 100장 한도를 관리할 때 안심하고 삭제할 수 있습니다.\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;text-align:center;\"\u003e\u003cdiv style=\"background:#F5B448;padding:8px;border-radius:8px;font-weight:700;\"\u003e속마음 한 줄 꾸미기\u003c/div\u003e\u003cdiv style=\"background:#274186;color:#FFFFFF;padding:8px;border-radius:8px;font-weight:700;\"\u003e원본 내려받기\u003c/div\u003e\u003cdiv style=\"background:#F3ECDF;padding:8px;border-radius:8px;font-weight:700;\"\u003e가족 공유 링크 켜기/끄기\u003c/div\u003e\u003cdiv style=\"background:#FDECEC;color:#B91C1C;padding:8px;border-radius:8px;font-weight:700;\"\u003e1탭 사진 삭제\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e보호자 중심 사진첩 기능\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e오래 남는 앨범:\u003c/strong\u003e 1년 뒤 자동 삭제 없이 회원당 100장, 총 500MB까지 계속 보관합니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e부담 없는 꾸미기:\u003c/strong\u003e 원본 사진 위에 속마음 한 줄, 날짜와 아이 이름 도장, 자르기/회전을 바로 적용합니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e가족과 함께 보기:\u003c/strong\u003e 가족 공유 링크를 만들어 보내고, 원할 때 언제든 공유를 끌 수 있습니다.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "고객 여정 4단계, 영구 보관 성장 앨범입니다. 보관 기간 제한 없이 최대 백 장, 총 오백 메가바이트까지 사진을 남길 수 있습니다. 사진 위에 속마음 한 줄과 날짜, 이름 도장을 넣는 꾸미기, 원본 내려받기, 언제든 끌 수 있는 가족 공유 링크를 제공합니다. 분석이 완료된 식사 사진에는 기록 저장됨 배지가 표시되어, 용량을 비우기 위해 사진을 삭제해도 식사 기록은 그대로 남습니다."}, {"title": "5단계. 두리 AI 케어 상담과 주간 리포트", "short_title": "5. 두리 AI/리포트", "summary": "전 화면 하단 고정 바에서 두리에게 바로 질문하고, 전체 반려동물 케어 지식과 3중 안전 안내 아래 상담하며 주 1회 카톡 채널에서 주간 리포트를 봅니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e5단계. 상시 상담과 주간 소식\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e전체 지식 활용\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:9px;color:#442E1E;font-size:12px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #274186;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e어디서나 두리 질문하기:\u003c/strong\u003e\u003cbr\u003e- 카톡 @feedoocare 상단 [피두 두리(AI)에 물어보기]\u003cbr\u003e- 웹 전 화면 하단 고정 1줄 입력 바 바로 질문\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e상담 3중 안전 안내:\u003c/strong\u003e\u003cbr\u003e1. 모든 답변 아래 비의료 참고 안내 문구 고정\u003cbr\u003e2. 약 용량이나 처방 요청 시 수의사 상담 권고\u003cbr\u003e3. 응급 증상 감지 시 가까운 동물병원 3곳 즉시 안내\u003c/div\u003e\u003cdiv style=\"background:#F3ECDF;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e주 1회 카톡 주간 리포트:\u003c/strong\u003e\u003cbr\u003e@feedoocare 채널 소식 버튼을 누르면 내 아이 지난 7일 식사 속도와 먹은 양 리포트로 바로 이동\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e상담 지식 범위와 채널 운영\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e전체 케어 지식 활용:\u003c/strong\u003e 구축된 전체 반려동물 케어 지식을 제한 없이 활용해 보호자 질문에 답합니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e식자재 안전 정보 점검:\u003c/strong\u003e 생난백 등 잘못된 식자재 안전 정보와 중복 항목을 사전에 바로잡아 신뢰도를 높입니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e단순한 주간 알림 구조:\u003c/strong\u003e 별도 문자 발송 없이 카카오톡 채널 공통 소식으로 내 아이 개인화 리포트 링크를 안내합니다.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "고객 여정 5단계, 두리 에이아이 케어 상담과 주간 리포트입니다. 카톡 채널 상단 메뉴와 웹 모든 화면 하단 입력 바에서 언제든 두리에게 질문할 수 있으며, 구축된 전체 반려동물 케어 지식을 제한 없이 활용해 답합니다. 모든 답변에는 비의료 참고 안내와 약 처방 불가 안내, 응급 시 가까운 병원 세 곳 안내를 함께 둡니다. 또한 주 1회 카톡 채널 소식으로 내 아이 주간 식사 리포트를 열어볼 수 있습니다."}, {"title": "6단계. 친구 초대 메가커피 선물 및 강아지 1차 / 고양이 2차 식기 전환", "short_title": "6. 초대/식기 전환", "summary": "친구 3명을 초대하면 메가커피 기프티콘을 선물하고, 식사 속도 비교 결과에 따라 강아지는 와디즈 1차 식기, 고양이는 2차 고양이 식기 사전알림으로 이어집니다.", "body_html": "\u003cdiv class=\"grid-2\"\u003e\u003cdiv style=\"background:#FCF7EF;border:2px solid #442E1E;border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(68,46,30,0.08);\"\u003e\u003cdiv style=\"background:#442E1E;color:#FFFFFF;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;\"\u003e\u003cspan\u003e6단계. 초대 선물과 맞춤 식기 연결\u003c/span\u003e\u003cspan style=\"background:#F5B448;color:#442E1E;padding:2px 8px;border-radius:999px;font-size:10.5px;\"\u003e종별 맞춤 분기\u003c/span\u003e\u003c/div\u003e\u003cdiv style=\"padding:14px;display:flex;flex-direction:column;gap:9px;color:#442E1E;font-size:12px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1.5px solid #F5B448;border-radius:10px;padding:10px;\"\u003e\u003cstrong\u003e친구 3명 초대 메가커피 선물:\u003c/strong\u003e\u003cbr\u003e- 본인 확인 가입을 마친 친구 3명 달성 시 증정 (선착순 50명)\u003cbr\u003e- 중복 적립과 본인 초대 차단, 와디즈 추천 이벤트와 별도 운영\u003c/div\u003e\u003cdiv style=\"display:grid;grid-template-columns:1fr 1fr;gap:8px;\"\u003e\u003cdiv style=\"background:#FFFFFF;border:1.5px solid #274186;border-radius:10px;padding:10px;\"\u003e\u003cdiv style=\"font-weight:800;color:#274186;margin-bottom:4px;\"\u003e강아지 보호자\u003c/div\u003e\u003cdiv style=\"font-size:11.5px;\"\u003e와디즈 강아지 슬로우 식기 6종 안내 페이지로 연결\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1.5px solid #442E1E;border-radius:10px;padding:10px;\"\u003e\u003cdiv style=\"font-weight:800;color:#442E1E;margin-bottom:4px;\"\u003e고양이 보호자\u003c/div\u003e\u003cdiv style=\"font-size:11.5px;\"\u003e2차 출시 고양이 경사 식기(FD-16) 사전알림 신청 연결\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#F3ECDF;border-radius:10px;padding:10px;font-size:11.5px;\"\u003e\u003cstrong\u003e운영사 표기:\u003c/strong\u003e 고객 서비스명 피두 두리 / 법정 안내, 약관, 선물 주체 에이케이시스 주식회사\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv style=\"background:#FFFFFF;border:1px solid #E2D6C3;border-radius:14px;padding:16px;color:#442E1E;font-size:13px;line-height:1.6;\"\u003e\u003ch3 style=\"margin:0 0 10px;font-size:15px;color:#274186;border-bottom:1px solid #F3ECDF;padding-bottom:6px;\"\u003e자연스러운 식기 전환과 공정한 리워드\u003c/h3\u003e\u003cul style=\"margin:0;padding-left:18px;\"\u003e\u003cli\u003e\u003cstrong\u003e속도 비교로 설득:\u003c/strong\u003e 타이머와 식사 전후 기록에서 빠른 식사 습관이 확인되면 일반 식기와 피두 슬로우 식기의 속도 차이를 바로 보여줍니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e종에 맞는 다음 단계:\u003c/strong\u003e 강아지에게는 현재 와디즈 식기를, 고양이에게는 출시 예정인 경사 식기(FD-16) 사전알림을 안내해 헛걸음을 없앱니다.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e선물 규칙 일원화:\u003c/strong\u003e 두리 내부 3명 초대 메가커피 선물과 와디즈 자체 추천 이벤트를 섞이지 않게 구분해 운영합니다.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "마지막 6단계, 친구 초대 메가커피 선물과 강아지 1차, 고양이 2차 식기 전환입니다. 본인 확인 가입을 마친 친구 세 명을 초대하면 선착순 오십 명에게 메가커피 기프티콘을 선물하며, 와디즈 추천 이벤트와는 별도로 운영합니다. 식사 속도 비교를 확인한 뒤 강아지 보호자는 와디즈 강아지 식기 6종으로, 고양이 보호자는 다음 출시 고양이 경사 식기 FD-16 사전알림으로 연결합니다. 법정 안내와 선물 주체는 에이케이시스 주식회사로 표기합니다."}]};
+const STORAGE_KEY = "aksys_review_deck_v2_" + (DECK_CONFIG.slug || "default");
+let submitLockUntil = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, lastSubmit: null };
+}
+
+const state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+
+function stopAudio() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx) {
+  audioEl.src = `slide${idx}.mp3`;
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[검토덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    lines.push(`=== ${idx + 1}. ${s.title} (${checked}) ===`);
+    if (pins.length === 0 && !note) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 바로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+
+  document.getElementById("deckBadge").textContent = DECK_CONFIG.badge || "RD";
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+  document.getElementById("slideTitle").textContent = slide.title;
+  document.getElementById("slideCounter").textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById("slideSummary").textContent = slide.summary || "";
+  document.getElementById("slideBody").innerHTML = slide.body_html || "";
+
+  // Tabs
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // Pins on canvas
+  const canvas = document.getElementById("slideCanvas");
+  canvas.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    canvas.appendChild(mk);
+  });
+
+  // Panel pins
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 화면에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  renderStatusBadge();
+}
+
+document.getElementById("slideCanvas").addEventListener("click", (ev) => {
+  if (ev.target.closest("a, button, input, textarea, select")) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(2, Math.min(98, Math.round(((ev.clientX - rect.left) / rect.width) * 100)));
+  const y = Math.max(2, Math.min(98, Math.round(((ev.clientY - rect.top) / rect.height) * 100)));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
