@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법률사무소 법현 - 3C/4P 리걸 마케팅 및 AEO 전략 협의안</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --ink: #17202a;
+    --muted: #566573;
+    --line: #dbe2ea;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif; min-height: 100dvh; }
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .badge { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; font-size: 13px; }
+  .title-wrap h1 { margin: 0; font-size: 16px; line-height: 1.25; }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 36px; }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-audio.playing { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .tabs { background: var(--surface); border-bottom: 1px solid var(--line); padding: 6px 16px; display: flex; gap: 6px; overflow-x: auto; }
+  .tab { border: 1px solid var(--line); background: #fff; color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; padding: 16px; max-width: 1520px; margin: 0 auto; align-items: start; }
+  .canvas { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-height: 68vh; cursor: crosshair; }
+  .slide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  .slide-head h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+  .slide-num { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .slide-summary { background: #f8fafc; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 0 8px 8px 0; margin-bottom: 18px; font-size: 14px; line-height: 1.6; }
+  .slide-body { font-size: 14px; line-height: 1.65; }
+  .slide-body .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .slide-body .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fff; }
+  .slide-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  .slide-body th, .slide-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .slide-body th { background: #f1f5f9; }
+  .pin-marker { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #dc2626; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; z-index: 10; }
+  .panel { position: sticky; top: 106px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100dvh - 122px); overflow-y: auto; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px dashed var(--line); border-radius: 8px; padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #dc2626; }
+  .pin-del { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; font-family: inherit; resize: vertical; min-height: 58px; }
+  .status-badge { border-radius: 8px; padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--line); background: #f8fafc; color: var(--muted); }
+  .status-badge.ok { background: var(--ok-bg); border-color: #86efac; color: var(--ok); font-weight: 600; }
+  .status-badge.warn { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); font-weight: 600; }
+  .status-badge.err { background: var(--err-bg); border-color: #fca5a5; color: var(--err); font-weight: 600; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .panel { position: static; max-height: none; }
+    .slide-body .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge" id="deckBadge">RD</div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">법률사무소 법현 - 3C/4P 리걸 마케팅 및 AEO 전략 협의안</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <main class="layout">
+    <section class="canvas" id="slideCanvas" aria-label="슬라이드 비주얼 캔버스">
+      <div class="slide-head">
+        <h2 id="slideTitle"></h2>
+        <span class="slide-num" id="slideCounter"></span>
+      </div>
+      <div class="slide-summary" id="slideSummary"></div>
+      <div class="slide-body" id="slideBody"></div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--muted);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--muted);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "beophyeon-marketing-3c4p", "title": "법률사무소 법현 - 3C/4P 리걸 마케팅 및 AEO 전략 협의안", "subtitle": "클로드-제미나이 실측 통합, 예산 미확정(무비용 vs 유료 분리), 정본 가격 충돌 대조 및 전사 스킬 연계", "badge": "MKT", "recipient_email": "kjyoo@aksys.co.kr", "slides": [{"title": "1. 3C 분석 (Customer) - 5대 공법-행정 트랙 수요와 AI 탐색 전환", "short_title": "3C 고객-시장", "summary": "전통 형사-이혼은 역성장 중이나, 법현 5대 트랙은 법령 개정과 단속이 수요를 강제 창출하는 고긴급 시장 (클로드-제미나이 2026-12 실측)", "body_html": "\u003cdiv class='card' style='background:#00213E;color:#FFFFFF;margin-bottom:10px;padding:12px;'\u003e\u003cstrong\u003e시장 구조 전환 (2026 사법연감 및 네이버 데이터랩 실측)\u003c/strong\u003e\u003cdiv style='margin-top:5px;font-size:12.5px;line-height:1.6;'\u003e형사(-3.1%), 이혼(-4.5%) 사건과 포털 검색량이 동반 위축되는 반면, 법현 5대 공법-행정 트랙은 개정법 시행과 행정 단속이 수요를 밀어 올립니다. 탐색 경로도 포털 광역 검색에서 ChatGPT for Kakao, 네이버 AI 브리핑, Perplexity 대화형 검색으로 빠르게 이동 중입니다.\u003c/div\u003e\u003c/div\u003e\u003ctable style='width:100%;border-collapse:collapse;font-size:11.8px;'\u003e\u003cthead\u003e\u003ctr style='background:#EDF2F7;'\u003e\u003cth style='padding:6px;text-align:left;'\u003e우선순위 / 트랙\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e확인된 공식 시장 규모 (출처)\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e2026~2027 핵심 촉매 및 긴급도\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e1순위 T1\u003c/strong\u003e\u003cbr\u003e위반건축물-이행강제금\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e전국 14.8만 동, 부과액 9,884억 원(국토부). 경기 무단 용도변경 평균 930만 원(4분기 84.9% 집중)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e2026-12-17 양성화법 + \u003cstrong\u003e2027-02-12 개정 건축법\u003c/strong\u003e(제79조 제7항 구상권 신설, 반복-영리가중 의무화)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e1순위 T4\u003c/strong\u003e\u003cbr\u003e관급-방산 부정당업자\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e2026.1~9 나라장터 공개 제재 519건(최근 5년 9개월의 85.1% 폭증)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e입찰 차단 시 매출 직격. 조달청 소송 기준 \u003cstrong\u003e집행정지 인용률 86.1%\u003c/strong\u003e vs 본안 24.4%\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e2순위 T2\u003c/strong\u003e\u003cbr\u003e군-공무원 징계-소청\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e소청심사위 2025년 1,093건 접수(+23.5%), 구제율 29.0%\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e처분 통지 후 30일 불변기한. 군 징계는 \u003cstrong\u003e군인 징계 항고\u003c/strong\u003e 키워드 분리, 무방문 비밀 상담 니즈 극대\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e2순위 T3\u003c/strong\u003e\u003cbr\u003e장기요양 환수-정지\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e전국 29,734개소, 연 부정수급 464~667억 원(국회예산정책처)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e업무정지 시 입소자 이탈 및 폐업 직결. 행정사는 법원 집행정지 불가\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e3순위 T5\u003c/strong\u003e\u003cbr\u003e선별 일반행정심판\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e중앙행심위 2025년 일반사건 인용률 27.4%(평균 54.8일)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e11만 진단으로 영세 7일 영업정지 자동 필터링, 중형 처분만 본안 수임\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e", "script": "첫 번째 안건, 3C 분석 중 고객과 시장 현황입니다. 전통 형사와 이혼 시장은 감소세인 반면, 법현의 5대 공법 행정 트랙은 2027년 2월 12일 개정 건축법 시행과 2026년 나라장터 부정당 제재 519건 폭증처럼 법령과 단속이 수요를 직접 밀어 올립니다. 따라서 1순위로 위반건축물과 부정당업자, 2순위로 군 공무원 징계와 장기요양 환수, 3순위로 선별 일반행정심판 순서로 집중하는 협의안입니다."}, {"title": "2. 3C 분석 (Competitor / Company) - 경쟁 공백과 자사 강점-제약", "short_title": "3C 경쟁-자사", "summary": "직접 경쟁군 정찰가 0곳, 계산기 0곳, ChatGPT 인용 22/23건 자사 트랙-요금표 페이지 vs 자사 1/10 이전 수동 회신 한계 명시", "body_html": "\u003cdiv style='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;'\u003e\u003cdiv class='card' style='padding:11px;font-size:12px;line-height:1.55;'\u003e\u003cstrong style='color:#00213E;'\u003eCompetitor (경쟁사 실측 - 제미나이 14곳 / 클로드 11곳)\u003c/strong\u003e\u003cul style='margin:6px 0 0 16px;padding:0;'\u003e\u003cli\u003e\u003cstrong\u003e전환 퍼널 공백:\u003c/strong\u003e 직접 경쟁 로펌 12곳 + 행정심판 기관 2곳 중 \u003cstrong\u003e사건 정찰가 공개 0곳, 공법 감경 계산기 0곳\u003c/strong\u003e, 공법 부티크 다수 카톡 1:1 인테이크 부재.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e광고 출혈과 규제 타격:\u003c/strong\u003e 네이버 파워링크 변호사 포함 153개 광역어 모바일 1위 중앙값 \u003cstrong\u003e80,800원\u003c/strong\u003e(ATAGS 2026.12). 2026-11 개정 변협 규정으로 기존 전문-전담-출신 카피 대거 수정 불가피.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e자격사 면허 한계:\u003c/strong\u003e 건축사 테크(양성화.com 등)는 소송-구상권 불가, 행정사는 법원 집행정지 및 행정소송 대리 불가.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eAEO 인용 구조:\u003c/strong\u003e 클로드 ChatGPT 5트랙 실측 고유 URL 23건 중 \u003cstrong\u003e22건이 로펌 자체 트랙 전용 페이지 및 요금표\u003c/strong\u003e(언론-플랫폼 0건). OpenAI 정책 v1.6상 미국 외 법률 유료광고 공식 금지.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003cdiv class='card' style='padding:11px;font-size:12px;line-height:1.55;'\u003e\u003cstrong style='color:#00213E;'\u003eCompany (자사 강점 및 운영 제약)\u003c/strong\u003e\u003cul style='margin:6px 0 0 16px;padding:0;'\u003e\u003cli\u003e\u003cstrong\u003e신뢰 자산:\u003c/strong\u003e 이성섭 대표변호사 35년 공직-심판 경력(중앙행정심판위원, 국민권익위원, 육군 군사법원장 등 객관적 재직 사실 표기).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e기술-인프라 자산:\u003c/strong\u003e SPEC_LOCK v3.2 하이브리드 엔진(1차 개발 감리 합격 GO, 인용률 99.20%), Block 1 AEO 기초 DB PASS(domains/buphyun), buphyun.com 5트랙 SSR, 공식 카카오 2채널(_HaZkX/_HNZkX).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e1/10 이전 제약 (핵심):\u003c/strong\u003e 2027-01-10 Solapi PFID 및 실알림톡 개통 전에는 \u003cstrong\u003e카톡 수동 회신 체제(일 유효 문의 5~10건 한계)\u003c/strong\u003e로 유료 대량 트래픽 집행 불가.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e준법 구조:\u003c/strong\u003e 변협 규칙 제5조(소비자 AI 직접 연결 금지) 및 변호사법 제34조(이아소 수익배분 금지) 준수를 위한 법현-이아소 완전 분리 필수.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv class='card' style='background:#FFF8F3;border-left:4px solid #FF6700;padding:10px;font-size:12px;'\u003e\u003cstrong\u003e전략 시사점:\u003c/strong\u003e 광역 키워드 출혈 경쟁을 배제하고, 자사 5대 트랙 전용 SSR 페이지 + 정찰 요금표 + 비-AI 법령 계산기를 선점하면 오가닉 AEO와 전환율 양쪽에서 경쟁 공백을 바로 파고들 수 있습니다.\u003c/div\u003e", "script": "두 번째 안건, 경쟁사와 자사 분석입니다. 직접 경쟁군 14곳을 실측한 결과 사건 정찰가 공개와 공법 계산기 보유가 모두 0곳이었고, ChatGPT 실측 인용 링크 23건 중 22건이 로펌 자체 트랙 페이지와 요금표였습니다. 자사는 이성섭 대표변호사 35년 경력과 1차 감리 합격 엔진, 기초 DB를 갖췄으나 2027년 1월 10일 솔라피 개통 전까지는 카톡 수동 회신 하루 5건에서 10건 한계가 있으므로 유료 트래픽 개방 시점을 1월 10일 이후로 통제합니다."}, {"title": "3. 4P 전략 (Product / Price) - 단계별 상품과 100% 차감 정본 충돌 대조", "short_title": "4P 상품-가격 대조", "summary": "비-AI 법령 계산기 및 사례 교체 정책(골든 샘플 -\u003e 실사건 25건) 수립, 2026-12-01 차감 영구 폐지 정본 vs 3개 파일 충돌 실측 교정안", "body_html": "\u003cdiv class='card' style='padding:10px;margin-bottom:10px;font-size:12px;line-height:1.55;'\u003e\u003cstrong\u003eProduct (상품 및 신뢰 증빙 구조)\u003c/strong\u003e\u003cdiv style='margin-top:4px;'\u003e1단계 정밀 진단표(11만 원) -\u003e 2단계 초기 의견서-진술서(55만 원) -\u003e 3단계 본안+집행정지 통합 정찰 패키지(수임 범위에 집행정지 신청 1회 포함). 전단에 비-AI 법령 확정 산식(Rule-based) 무연락처 계산기 2종(T1 이행강제금-2027 가중, T3 장기요양 환수-과징금)을 배치합니다. 사례는 \u003cstrong\u003e오픈 전 5트랙 골든 샘플 선게시 -\u003e 오픈 후 이성섭 대표변호사 승인 비식별 실사건 트랙당 5건(총 25건) 순차 교체\u003c/strong\u003e 원칙을 적용합니다.\u003c/div\u003e\u003c/div\u003e\u003cdiv style='font-size:12px;font-weight:700;margin-bottom:5px;color:#00213E;'\u003ePrice 정본 충돌 실측 대조표 (2026-12-01 KJ 확정 정본 vs 잔존 파일 3곳)\u003c/div\u003e\u003ctable style='width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:8px;'\u003e\u003cthead\u003e\u003ctr style='background:#EDF2F7;'\u003e\u003cth style='padding:6px;text-align:left;'\u003e구분 / 파일\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e현재 기재 내용 (실측)\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e판정\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eAgent_거버넌스.md (4/6절)\u003cbr\u003eCMO 지식베이스 (2.1절)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e앞 단계 결제액 차감 영구 폐지 (KJ 결정 2026-12-01), 부가세 포함 / 법원 실비 별도\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e정본 기준\u003c/strong\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003ebuphyun-web/policy/policy_config.js (L36~39)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003edeductEntry100Pct: true, 기납부 진단-의견서 비용 100% 전액 차감 잔존\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;color:#C53030;'\u003e\u003cstrong\u003e정본 충돌\u003c/strong\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003ebeophyeon-business-plan (4곳)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eSlide 3/5/6 100% 차감 + 법원 집행정지 1회 무료 포함 잔존\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;color:#C53030;'\u003e\u003cstrong\u003e충돌 + 변협 제4조 위험\u003c/strong\u003e\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003ebeophyeon-customer-ux (1곳)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e기납부 11만/55만 원 100% 전액 차감 적용 문구 잔존\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;color:#C53030;'\u003e\u003cstrong\u003e정본 충돌\u003c/strong\u003e\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cdiv class='card' style='background:#EAF0F7;padding:9px;font-size:11.8px;'\u003e\u003cstrong\u003e교정 협의안:\u003c/strong\u003e [1안 권고] 12-01 영구 폐지 정본 및 변협 최보수 기준(무료-반값-공제 금지)으로 통일해 위 3개 파일 일괄 교정 / [2안 대안] 차감 유지 시 Agent_거버넌스.md 개정 후 대외 광고 제외 계약서 내부에만 선납 보수 산입(충당) 표기.\u003c/div\u003e", "script": "세 번째 안건, 4P 중 상품과 가격 충돌 대조입니다. 상품은 11만 진단, 55만 의견서, 본안 집행정지 통합 정찰 패키지에 비-AI 법령 계산기 2종을 결합하며, 사례는 골든 샘플 선게시 후 대표변호사 승인 비식별 실사건 25건으로 교체합니다. 가격에서 2026년 12월 1일 앞 단계 차감 영구 폐지 정본과 달리 정책 설정 파일과 기배포 덱 2종에 100퍼센트 차감과 집행정지 무료 표현이 남아 있어, 12월 1일 정본과 변협 기준에 맞춰 일괄 교정하는 1안을 권고합니다."}, {"title": "4. 4P 전략 (Place / Promotion) - 예산 미확정, 무비용 vs 유료 분리", "short_title": "4P 채널-프로모션", "summary": "임의 예산 총액 배제(예산 미확정 - KJ 별도 결정). 1/10 이전 무비용 자체 실행 선행, 1/10 Solapi 컷오버 후 유료 선택지 개방", "body_html": "\u003cdiv class='card' style='padding:10px;margin-bottom:10px;font-size:12px;line-height:1.5;'\u003e\u003cstrong\u003ePlace (접점 및 처리 용량 통제)\u003c/strong\u003e\u003cdiv style='margin-top:4px;'\u003e자사 본진 buphyun.com(5트랙 SSR + 25개 서류명 허브 + 정찰 요금표 + /blog/ + /newsletter/ + 계산기) -\u003e 공식 카카오 2채널(_HNZkX/_HaZkX) 무방문 접수. \u003cstrong\u003e2027-01-10 Solapi 개통 전은 수동 회신(일 5~10건, 평일 09~18시 3분 SLA 우선 / 야간 익영업일 09시 고지)\u003c/strong\u003e으로 통제합니다.\u003c/div\u003e\u003c/div\u003e\u003cdiv style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'\u003e\u003cdiv class='card' style='padding:11px;font-size:11.8px;line-height:1.55;border-top:3px solid #00213E;'\u003e\u003cstrong\u003e(A) 무비용 / 자체 실행 ($0 - 1/10 이전 선행)\u003c/strong\u003e\u003cul style='margin:6px 0 0 15px;padding:0;'\u003e\u003cli\u003e\u003cstrong\u003e글로벌-네이버 이원화 AEO:\u003c/strong\u003e 25개 서류명 마스터 페이지, JSON-LD(LegalService/Person/Article), /llms.txt, 크롤러 화이트리스트, Bing IndexNow, 네이버 서치어드바이저(Yeti), GBP/플레이스/카카오맵 NAP 통일.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e콘텐츠 허브-OSMU:\u003c/strong\u003e /blog/(주 2~3편) + /newsletter/(격주/월 2회) 정본 생산 후 6채널(web_hub, newsletter, 실명 naver_blog, tistory, brunch, 유튜브-SNS; 와디즈 제외) 배포.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e자체 유틸리티-동맹:\u003c/strong\u003e 비-AI 계산기 2종 개발, 네플라-로톡-아하-직역지 오가닉 기고, 리베이트 0원 자격사 동맹(건축사-행정사-세무사), 합법 VIP 안심 패스(금품-할인 0원).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e상시 모니터링:\u003c/strong\u003e $0 ADB 실폰 주간 AEO 실측 및 환류.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003cdiv class='card' style='padding:11px;font-size:11.8px;line-height:1.55;border-top:3px solid #FF6700;'\u003e\u003cstrong\u003e(B) 유료 집행 선택지 (예산 미확정 / 1/10 이후 승인 시)\u003c/strong\u003e\u003cul style='margin:6px 0 0 15px;padding:0;'\u003e\u003cli\u003e\u003cstrong\u003eB-1 서류명 초니치 검색광고(네이버-구글):\u003c/strong\u003e 광역 변호사(80,800원) 전면 배제, 처분통지서 서류명 150~200개 전용 랜딩 1:1 매칭, 네이버 AI 요약텍스트 OFF. 1주차 API 실측 후 테스트 CPC 1,000~5,000원, 목표 CPL 3만~9만 원.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eB-2 공공데이터 비식별 거시 지오펜싱(당근-카카오-메타):\u003c/strong\u003e 개별 소유자 추출 및 DM 발송 위법 배제. GIS 위반율 상위 행정동-군 관사 반경 비식별 배너(사전 심사 통과 후 CPC 300~1,500원, CPL 4만~8만 원).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eB-3 직역 협회 공동 세미나 실비:\u003c/strong\u003e 건별 사전 승인.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e공통 킬스위치:\u003c/strong\u003e 티어별 LTV:CAC 5:1 상한 CPL(6.6만~22만 원) 초과 세트 7일 내 중단.\u003c/li\u003e\u003c/ul\u003e\u003c/div\u003e\u003c/div\u003e", "script": "네 번째 안건, 채널과 프로모션 전략입니다. 총 예산은 미확정으로 두고 대표님 별도 결정에 따릅니다. 1월 10일 솔라피 개통 전에는 추가 광고비 0원의 자체 실행 트랙인 글로벌 네이버 이원화 AEO, 블로그와 뉴스레터 6채널 OSMU, 비-AI 계산기 2종, 자격사 무보수 동맹에 집중합니다. 유료 검색광고와 비식별 지오펜싱은 1월 10일 컷오버와 별도 예산 승인 후 7일 킬스위치 기준선 안에서 단계적으로 개방합니다."}, {"title": "5. 전사 필수 스킬 프레임워크 연계 및 AEO 상시 환류 루프", "short_title": "스킬 연계-환류", "summary": "08 최상위 기획 관문 -\u003e Block 1~4(20 -\u003e 19/17 -\u003e 21 -\u003e 22) + 12/18 + not-ai/16 횡단 게이트 통합 운영 구조", "body_html": "\u003ctable style='width:100%;border-collapse:collapse;font-size:11.6px;margin-bottom:10px;'\u003e\u003cthead\u003e\u003ctr style='background:#00213E;color:#FFFFFF;'\u003e\u003cth style='padding:6px;text-align:left;'\u003e단계 / 스킬\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e핵심 역할 및 게이트\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e법현 적용 산출물\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e관문: 08\u003c/strong\u003e\u003cbr\u003eaksys-plan-workflow\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eStep 1 Intent 합의 -\u003e Step 2 spec 자체 감리/KJ 승인 -\u003e Step 3 plan -\u003e Step 4 최종 감리\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e02_Marketing/01_Strategy_Plan/ 정본 기획 패키지\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003eBlock 1: 20\u003c/strong\u003e\u003cbr\u003egrowth-foundation-db\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eaudit_foundation.py --strict PASS(blockers 0) 미통과 시 후속 차단\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003edomains/buphyun/ SSoT 기초 DB (현재 PASS)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003eBlock 2: 19 / 17\u003c/strong\u003e\u003cbr\u003eweb-builder / aeo-seo\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eSSR/CWV 95+/WCAG/OWASP + 5대 엔드포인트/크롤러 허용/IndexNow\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003ebuphyun.com 5트랙 SSR, 25 서류명 허브, 요금표, 계산기 2종\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003eBlock 3: 21\u003c/strong\u003e\u003cbr\u003econtent-publishing\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eRAG 공개 팩트 인출 + 트랙 B 4요소 + G-1~G-6 가드 + KJ 건별 승인\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e/blog/, /newsletter/ 정본 + 6채널 OSMU(와디즈 제외)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003eBlock 4: 22\u003c/strong\u003e\u003cbr\u003eaeo-monitor-loop\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e일간 봇로그(3-4) -\u003e 3일 15-Gate(W2) -\u003e 주간 $0 ADB 실폰(10앱) -\u003e Claim Ledger -\u003e 21번 환류\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e월 08:00 주간 Delta 보고, 환각 리프레시 발행 (유료 API 금지)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e\u003cstrong\u003e전문/횡단: 12, 18, not-ai, 16\u003c/strong\u003e\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e변협/변호사법 준법(12), PPC/UTM(18), AI 흔적 4단계 차단(not-ai), 읽기 전용 감리(16)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e모든 대외 산출물 not_ai REJECT 0 및 독립 감리 PASS 출고\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cdiv class='card' style='background:#EAF0F7;padding:9px;font-size:11.8px;'\u003e\u003cstrong\u003e사전 실측 2주 루틴:\u003c/strong\u003e 유료 개방 전 네이버 검색광고 API 읽기 전용 실측(28~200개 서류명) + $0 ADB 실폰 20프롬프트 기준선 로깅 + 당근-카카오 법률 심사 사전 질의 완료.\u003c/div\u003e", "script": "다섯 번째 안건, 전사 필수 스킬 프레임워크 연계입니다. 08번 기획 관문을 통과한 뒤, Block 1 기초 DB, Block 2 웹 구축과 기술 AEO, Block 3 블로그 뉴스레터 6채널 OSMU, Block 4 유료 API 비용 0원 ADB 실폰 주간 모니터링 및 Claim Ledger 환류 루프로 일관 연결되며, 전 단계에 not-ai와 16번 독립 감리 게이트가 상시 작동합니다."}, {"title": "6. 컴플라이언스 레드라인 4대 교정 및 최종 협의 결정 안건", "short_title": "준법-협의 안건", "summary": "2026-11 개정 변협 규정 및 규칙 제5조 최보수 기준 교정표 + 대표님 및 대표변호사 협의 확정 5대 안건", "body_html": "\u003ctable style='width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:10px;'\u003e\u003cthead\u003e\u003ctr style='background:#EDF2F7;'\u003e\u003cth style='padding:6px;text-align:left;'\u003e규정 영역\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e교정 전 위험 표현\u003c/th\u003e\u003cth style='padding:6px;text-align:left;'\u003e합법 대체 표현 및 가드레일\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e규정 제9조 / 제7조\u003cbr\u003e(전문-전담-출신)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e공법-행정 전담 법현, OO 출신 변호사\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e이성섭 대표변호사 (주요 취급 분야: 5대 트랙) 및 객관적 재직 사실만 기재\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e규칙 제5조\u003cbr\u003e(AI 직접 연결 금지)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003eAI 무료 법률상담, AI 감경 계산기\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e비-AI 법령 산식 참고 계산기(AI 상담 아님) + 모든 법률 판단은 변호사 직접 수행 고지\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e규정 제4조/제10조\u003cbr\u003e(무료-반값-공제)\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e집행정지 1회 무료 포함, 반값-공제-리뷰 할인\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e본안+집행정지 통합 정찰 패키지, 착수금-성공보수 구조 선택제, 보상-할인 0원\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e변호사법 제34조 / 제5조5항\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e이아소 매출 연동 정산, 타인 블로그 매수\u003c/td\u003e\u003ctd style='padding:6px;border-top:1px solid #D9E1EC;'\u003e계약-결제-광고 100% 법현 명의, 이아소 고정 용역비, 전 채널 광고책임변호사 이성섭 표기 + 2027-02 변협 사전심의\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cdiv class='card' style='background:#FFF8F3;border-left:4px solid #FF6700;padding:10px;font-size:11.8px;line-height:1.6;'\u003e\u003cstrong\u003e최종 협의 결정 안건 5건 (우측 메모 후 일괄 전송)\u003c/strong\u003e\u003col style='margin:4px 0 0 16px;padding:0;'\u003e\u003cli\u003e\u003cstrong\u003e100% 차감 충돌 교정:\u003c/strong\u003e 1안(권고: 12-01 영구 폐지 통일 + 3개 파일 교정) vs 2안(정본 개정 후 계약서 내부 산입).\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e예산 및 1/10 이전 통제:\u003c/strong\u003e 예산 미확정 유지, 1/10 Solapi 개통 전 무비용(A) 선행 및 유료(B) 보류.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e컴플라이언스 4대 교정:\u003c/strong\u003e 위 최보수 대체 표현 적용 및 2027-02 변협 임의적 사전심의 신청.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e콘텐츠-AEO 운영:\u003c/strong\u003e /blog/-/newsletter/ 6채널 OSMU, 골든 샘플 -\u003e 실사건 25건 교체, $0 ADB 주간 환류.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003e다음 단계 착수:\u003c/strong\u003e 승인 시 Step 2 상품기획서(spec.md) 작성 및 독립 감리 진행 (사이트 실수정-발행은 별도 승인 후).\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e", "script": "마지막 여섯 번째 안건, 컴플라이언스 레드라인 교정과 최종 협의 결정 안건 5건입니다. 사무소 전담 표기, 소비자 AI 직접 연결, 무료 반값 표현, 비변호사 수익 배분을 모두 합법적 대체 구조로 교정하고, 2027년 2월 변협 임의적 사전심의를 신청하는 방안입니다. 아래 5건의 협의 안건에 의견을 남겨 주신 뒤 우측 하단 일괄 전송 버튼을 눌러 주시면 즉시 2단계 기획서로 이어가겠습니다."}]};
+const STORAGE_KEY = "aksys_review_deck_v2_" + (DECK_CONFIG.slug || "default");
+let submitLockUntil = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, lastSubmit: null };
+}
+
+const state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+
+function stopAudio() {
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx) {
+  audioEl.src = `slide${idx}.mp3`;
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[검토덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    lines.push(`=== ${idx + 1}. ${s.title} (${checked}) ===`);
+    if (pins.length === 0 && !note) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 바로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+
+  document.getElementById("deckBadge").textContent = DECK_CONFIG.badge || "RD";
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+  document.getElementById("slideTitle").textContent = slide.title;
+  document.getElementById("slideCounter").textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById("slideSummary").textContent = slide.summary || "";
+  document.getElementById("slideBody").innerHTML = slide.body_html || "";
+
+  // Tabs
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // Pins on canvas
+  const canvas = document.getElementById("slideCanvas");
+  canvas.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    canvas.appendChild(mk);
+  });
+
+  // Panel pins
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 화면에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  renderStatusBadge();
+}
+
+document.getElementById("slideCanvas").addEventListener("click", (ev) => {
+  if (ev.target.closest("a, button, input, textarea, select")) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(2, Math.min(98, Math.round(((ev.clientX - rect.left) / rect.width) * 100)));
+  const y = Math.max(2, Math.min(98, Math.round(((ev.clientY - rect.top) / rect.height) * 100)));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
