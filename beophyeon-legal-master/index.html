@@ -526,14 +526,14 @@
 <script>
 const BOARD_URLS = {
   home: "https://iasoforest.com/beophyeon-legal-master/",
-  plan: "https://iasoforest.com/beophyeon-business-plan/",
-  ux: "https://iasoforest.com/beophyeon-customer-ux/",
-  uxui: "https://iasoforest.com/beophyeon-ux-ui-review/",
-  engine: "https://iasoforest.com/beophyeon-ai-engine/",
-  mkt: "https://iasoforest.com/beophyeon-marketing-3c4p/",
-  web: "https://iasoforest.com/beophyeon-web-aeo-plan/",
-  poc: "https://iasoforest.com/beophyeon-poc-readiness/",
-  action: "https://iasoforest.com/beophyeon-action-summary/"
+  plan: "https://iasoforest.com/beophyeon-business-plan/?v=2026122807",
+  ux: "https://iasoforest.com/beophyeon-customer-ux/?v=2026122807",
+  uxui: "https://iasoforest.com/beophyeon-ux-ui-review/?v=2026122807",
+  engine: "https://iasoforest.com/beophyeon-ai-engine/?v=2026122807",
+  mkt: "https://iasoforest.com/beophyeon-marketing-3c4p/?v=2026122807",
+  web: "https://iasoforest.com/beophyeon-web-aeo-plan/?v=2026122807",
+  poc: "https://iasoforest.com/beophyeon-poc-readiness/?v=2026122807",
+  action: "https://iasoforest.com/beophyeon-action-summary/?v=2026122807"
 };
 
 let activeKey = "home";
@@ -586,6 +586,11 @@ document.querySelectorAll("[data-switch]").forEach((el) => {
 openCurrentBtn.addEventListener("click", () => {
   const targetUrl = BOARD_URLS[activeKey] || BOARD_URLS.home;
   window.open(targetUrl, "_blank", "noopener,noreferrer");
+});
+
+window.addEventListener("hashchange", () => {
+  const h = (window.location.hash || "").replace("#", "");
+  switchTab(BOARD_URLS[h] ? h : "home");
 });
 
 const initialHash = (window.location.hash || "").replace("#", "");
