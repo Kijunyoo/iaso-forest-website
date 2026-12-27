@@ -730,6 +730,7 @@ function loadState() {
 
 const state = loadState();
 if (!state.decisions) state.decisions = {};
+if (typeof state.current !== "number" || state.current < 0 || state.current >= DECK_CONFIG.slides.length) { state.current = 0; saveState(); }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
