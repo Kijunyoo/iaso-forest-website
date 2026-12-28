@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+  /* kjyoo-tokens.css Light 기본 토큰 인라인 정본 */
+  :root {
+    --kj-accent:         #E5002B;
+    --kj-accent-hover:   #C70025;
+    --kj-accent-press:   #A8001F;
+    --kj-accent-text:    #FAFAFA;
+
+    --kj-bg:             #FAFAFA;
+    --kj-surface:        #FFFFFF;
+    --kj-surface-alt:    #FFFFFF;
+    --kj-bg-inverse:     #121212;
+
+    --kj-text:           #383838;
+    --kj-text-2:         #737373;
+    --kj-text-3:         #787878;
+    --kj-text-muted:     #DAD9D9;
+    --kj-text-on-accent: #FAFAFA;
+
+    --kj-border:         rgba(0, 0, 0, 0.08);
+    --kj-divider:        rgba(0, 0, 0, 0.06);
+
+    --kj-shadow-button:  0 2px 8px rgba(0, 0, 0, 0.16);
+    --kj-shadow-card:    0 4px 16px rgba(0, 0, 0, 0.16);
+
+    --kj-success:        #2BA84A;
+    --kj-warning:        #F5A623;
+    --kj-error:          #E5002B;
+    --kj-info:           #4A90E2;
+
+    --kj-radius:         17px;
+    --kj-radius-sm:      8px;
+    --kj-radius-pill:    999px;
+
+    --kj-font: "Nanum Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-family: var(--kj-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 상단 글로벌 바 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark { flex-shrink: 0; display: grid; place-items: center; }
+  .title-wrap h1 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--kj-text); }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--kj-text-2); }
+
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text);
+    border-radius: var(--kj-radius-sm);
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    min-height: 36px;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .btn-primary {
+    background: var(--kj-accent);
+    border-color: var(--kj-accent);
+    color: var(--kj-accent-text);
+  }
+  .btn-primary:hover { background: var(--kj-accent-hover); border-color: var(--kj-accent-hover); color: var(--kj-accent-text); }
+  .btn-audio.playing { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--kj-text-2); cursor: pointer; }
+
+  /* 슬라이드 탭 네비게이션 */
+  .tabs {
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-divider);
+    padding: 6px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .tab {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text-2);
+    border-radius: var(--kj-radius-pill);
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+
+  /* 대본 보기 드로어 (WCAG 1.2.1) */
+  .transcript-drawer {
+    display: none;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 12px 20px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .transcript-drawer.open { display: block; }
+  .transcript-head { font-size: 12px; font-weight: 700; color: var(--kj-text-2); margin-bottom: 8px; }
+  .transcript-cues { display: flex; flex-direction: column; gap: 6px; }
+  .cue-line {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--kj-text-2);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .cue-line.active {
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-weight: 700;
+    border-left-color: var(--kj-accent);
+  }
+
+  /* 메인 3/4 : 1/4 레이아웃 */
+  .layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 0;
+    width: 100%;
+    min-height: calc(100dvh - 102px);
+    align-items: stretch;
+  }
+
+  /* 좌측 3/4 캔버스 영역 (레터박스 배경 var(--kj-bg)) */
+  .stage-viewport {
+    background: var(--kj-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 460px;
+  }
+  .stage-scale-box {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .slide-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: top left;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    box-shadow: var(--kj-shadow-card);
+    overflow: hidden;
+    cursor: crosshair;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 스테이지 내부 헤더 / 바디 / 푸터 */
+  .stage-header {
+    height: 180px;
+    padding: 36px 80px 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .stage-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--kj-accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .stage-action-title {
+    margin: 0 0 18px 0;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--kj-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .stage-divider {
+    height: 1px;
+    background: var(--kj-divider);
+    width: 100%;
+  }
+  .stage-body {
+    width: 1920px;
+    height: 840px;
+    padding: 40px 80px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stage-body.is-full {
+    width: 1920px;
+    height: 1080px;
+    padding: 0;
+  }
+  .stage-footer {
+    height: 60px;
+    padding: 0 80px;
+    border-top: 1px solid var(--kj-divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--kj-surface);
+  }
+  .ft-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .ft-source { font-size: 24px; color: var(--kj-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 1400px; }
+  .ft-page { font-size: 24px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; }
+
+  /* 핀 마커 (스테이지 기준 % 좌표) */
+  .pin-marker {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--kj-accent);
+    color: var(--kj-accent-text);
+    font-size: 24px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--kj-shadow-button);
+    border: 3px solid var(--kj-surface);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  /* ============================================================
+     아키타입 공통 & 전용 스타일 (1760x760 안전 영역 / 최소 24px)
+     ============================================================ */
+  .arch-svg-full { width: 1760px; height: 720px; display: flex; align-items: center; justify-content: center; }
+  .kj-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* Cover / Closing */
+  .arch-cover, .arch-closing { width: 1920px; height: 1080px; background: var(--kj-surface); position: relative; display: flex; flex-direction: column; }
+  .cov-accent-bar { width: 100%; height: 12px; background: var(--kj-accent); flex-shrink: 0; }
+  .cov-grid, .cls-grid { flex: 1; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 72px; padding: 90px 100px; align-items: center; }
+  .cov-kicker { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; margin-bottom: 24px; }
+  .cov-title { margin: 0 0 28px 0; font-size: 72px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; color: var(--kj-text); }
+  .cov-subtitle { margin: 0 0 64px 0; font-size: 30px; line-height: 1.5; color: var(--kj-text-2); max-width: 960px; }
+  .cov-lockup { display: flex; align-items: center; gap: 18px; }
+  .cov-brand-stack { display: flex; flex-direction: column; gap: 2px; }
+  .cov-brand { font-size: 34px; font-weight: 700; color: var(--kj-text); letter-spacing: -0.01em; line-height: 1.1; }
+  .cov-brand-sub { font-size: 24px; font-weight: 400; color: var(--kj-text-2); line-height: 1.1; }
+  .cov-summary-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .cov-card-label { font-size: 36px; font-weight: 700; color: var(--kj-accent); border-bottom: 1px solid var(--kj-divider); padding-bottom: 14px; }
+  .cov-hl-list { display: flex; flex-direction: column; gap: 18px; }
+  .cov-hl-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .cov-hl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--kj-accent); margin-top: 13px; flex-shrink: 0; }
+  .cov-meta-list { border-top: 1px solid var(--kj-divider); padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cov-meta-row { display: flex; justify-content: space-between; gap: 16px; font-size: 24px; }
+  .cov-meta-k { color: var(--kj-text-3); }
+  .cov-meta-v { color: var(--kj-text); font-weight: 700; }
+
+  .cls-title { margin: 0 0 20px 0; font-size: 62px; font-weight: 700; line-height: 1.2; color: var(--kj-text); }
+  .cls-subtitle { margin: 0 0 40px 0; font-size: 28px; line-height: 1.45; color: var(--kj-text-2); }
+  .cls-points { display: flex; flex-direction: column; gap: 22px; margin-bottom: 48px; }
+  .cls-point { display: flex; align-items: flex-start; gap: 22px; }
+  .cls-num { font-size: 30px; font-weight: 700; color: var(--kj-accent); min-width: 48px; }
+  .cls-pt-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 4px; }
+  .cls-pt-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .cls-send-card { background: var(--kj-bg); border: 2px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 56px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .cls-send-title { font-size: 34px; font-weight: 700; color: var(--kj-text); }
+  .cls-send-desc { font-size: 26px; line-height: 1.5; color: var(--kj-text-2); }
+  .cls-recipient { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 18px; width: 100%; }
+
+  /* A1 Multi Ring Donut (Interactive v3.1) */
+  .arch-mrd { width: 1760px; height: 740px; display: grid; grid-template-columns: 56% 44%; gap: 36px; align-items: center; }
+  .mrd-svg-col { height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .mrd-svg-col svg { width: 100%; height: 660px; }
+  .mrd-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .mrd-seg-arc { cursor: pointer; outline: none; transition: opacity 160ms ease, filter 160ms ease, stroke-width 160ms ease; }
+  #slideStage svg, #slideStage svg *, #slideStage [data-interactive="true"], #slideStage [data-interactive="true"]:focus, #slideStage [data-interactive="true"]:focus-visible { outline: none !important; -webkit-tap-highlight-color: transparent; }
+  .mrd-seg-arc:focus, .siw-slice:focus, [data-interactive="true"]:focus { outline: none; }
+  .mrd-seg-arc:hover { opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2)); }
+  .mrd-seg-arc.is-active { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.25)); }
+  .mrd-legend-col { display: flex; flex-direction: column; gap: 18px; height: 710px; min-width: 0; }
+  .donut-dynamic-detail {
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    border-left: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .donut-dynamic-detail.is-updating { opacity: 0.35; transform: translateY(4px); }
+  .donut-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .donut-detail-ring { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.02em; }
+  .donut-detail-metric { font-size: 32px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .donut-detail-bullets { margin: 4px 0 0 0; padding-left: 24px; font-size: 24px; color: var(--kj-text); line-height: 1.4; }
+  .mrd-rings-scroll { display: flex; flex-direction: column; gap: 14px; flex: 1; overflow-y: auto; padding-right: 4px; }
+  .mrd-ring-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 16px 22px; }
+  .mrd-ring-head { font-size: 24px; font-weight: 700; color: var(--kj-text); margin-bottom: 10px; border-bottom: 1px solid var(--kj-divider); padding-bottom: 6px; }
+  .mrd-seg-list { display: flex; flex-direction: column; gap: 8px; }
+  .mrd-seg-row {
+    display: flex; align-items: center; gap: 12px; font-size: 24px;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .mrd-seg-row:hover { background: var(--kj-bg); }
+  .mrd-seg-row.is-active { background: var(--kj-bg); border-color: var(--kj-accent); font-weight: 700; }
+  .mrd-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+  .mrd-seg-label { flex: 1; color: var(--kj-text); }
+  .mrd-seg-val { font-weight: 700; color: var(--kj-text); }
+
+  /* A3 Radial Arc Grid */
+  .arch-rag-grid { width: 1760px; height: 700px; display: grid; gap: 28px; align-items: center; }
+  .rag-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .rag-label { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .rag-sub { font-size: 24px; color: var(--kj-text-2); }
+
+  /* A6 Center Hub 3x2 (Infographic v3.1) */
+  .arch-center-hub { position: relative; width: 1760px; height: 720px; display: grid; grid-template-columns: 596px 1fr 596px; gap: 0; align-items: center; }
+  .ch-flow-svg { position: absolute; inset: 0; width: 1760px; height: 720px; pointer-events: none; z-index: 1; }
+  .ch-col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; height: 690px; }
+  .ch-card {
+    background: var(--kj-surface); border: 1px solid var(--kj-border); border-top: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius); padding: 18px 24px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .ch-card:hover { transform: translateY(-3px); box-shadow: var(--kj-shadow-card); }
+  .ch-card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .ch-step-badge { font-size: 24px; font-weight: 700; color: var(--kj-surface); padding: 2px 12px; border-radius: var(--kj-radius-pill); line-height: 1.2; }
+  .ch-more-hint { font-size: 24px; color: var(--kj-text-3); }
+  .ch-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .ch-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .ch-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ch-center-wrap { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 110px; }
+  .ch-center-card {
+    width: 348px; background: var(--kj-bg); border: 4px solid var(--kj-accent); border-radius: var(--kj-radius);
+    padding: 40px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: var(--kj-shadow-card); cursor: pointer; transition: transform 140ms ease;
+  }
+  .ch-center-card:hover { transform: scale(1.03); }
+  .ch-center-label { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; }
+  .ch-center-title { font-size: 36px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .ch-center-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .ch-center-hint { font-size: 24px; color: var(--kj-accent); font-weight: 700; margin-top: 6px; }
+
+  /* A7 Circular Orbit */
+  .arch-orbit { position: relative; width: 1760px; height: 720px; }
+  .orb-svg { position: absolute; inset: 0; }
+  .orb-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 290px; height: 290px; border-radius: 50%; background: var(--kj-surface); border: 6px solid var(--kj-accent); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 8px; box-shadow: var(--kj-shadow-card); }
+  .orb-core-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .orb-core-sub { font-size: 24px; color: var(--kj-text-2); }
+  .orb-node { position: absolute; transform: translate(-50%, -50%); width: 350px; background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .orb-node-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .orb-num { font-size: 24px; font-weight: 700; }
+  .orb-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .orb-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; }
+
+  /* A8 Segmented Icon Wheel (Interactive Popup v3.1) */
+  .arch-siw { width: 1760px; height: 730px; display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 40px; align-items: center; }
+  .siw-wheel-col { height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .siw-wheel-col svg { height: 640px; }
+  .siw-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .siw-slice { cursor: pointer; transition: opacity 150ms ease, filter 150ms ease; }
+  .siw-slice:hover, .siw-slice.is-active { opacity: 0.9; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25)); }
+  .siw-cards-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .siw-card {
+    background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius);
+    padding: 22px; display: flex; align-items: flex-start; gap: 18px; cursor: pointer;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  }
+  .siw-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .siw-card.is-active { border-color: var(--kj-accent); background: var(--kj-bg); box-shadow: var(--kj-shadow-card); }
+  .siw-badge { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .siw-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 6px; }
+  .siw-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.38; }
+  .siw-more { font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-top: 8px; }
+
+  /* A9 Executive KPI Cards */
+  .arch-kpi { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .kpi-grid { display: grid; gap: 28px; }
+  .kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 36px 30px; display: flex; flex-direction: column; gap: 12px; }
+  .kpi-card--interactive { cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+  .kpi-card--interactive:hover { border-color: var(--kj-accent); box-shadow: var(--kj-shadow-md); transform: translateY(-2px); }
+  .kpi-more { font-size: 21px; font-weight: 700; color: var(--kj-accent); margin-top: auto; padding-top: 8px; }
+  .kpi-label { font-size: 26px; font-weight: 700; color: var(--kj-text-2); }
+  .kpi-value { font-size: 98px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+  .kpi-unit { font-size: 24px; color: var(--kj-text-3); }
+  .kpi-delta { align-self: flex-start; font-size: 24px; font-weight: 700; padding: 6px 14px; border-radius: var(--kj-radius-pill); border: 2px solid; }
+  .kpi-note { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; margin-top: 8px; }
+  .kpi-takeaway { background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius-sm); padding: 20px 26px; font-size: 26px; font-weight: 700; color: var(--kj-text); display: flex; align-items: center; gap: 14px; }
+
+  /* A12 Process Chevron */
+  .arch-chevron { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 8px; gap: 18px; }
+  .chv-grid { display: grid; gap: 18px; flex: 1; }
+  .chv-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 310px; }
+  .chv-card--dual { padding: 22px 18px; gap: 14px; }
+  .chv-title { font-size: 26px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .chv-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.45; flex: 1; }
+  .chv-tier { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .chv-tier--action { border-left: 4px solid var(--kj-accent); }
+  .chv-tier-label { font-size: 19px; font-weight: 700; color: var(--kj-text-3); }
+  .chv-tier-label--accent { color: var(--kj-accent); }
+  .chv-tier-body { font-size: 21px; color: var(--kj-text); line-height: 1.38; }
+  .chv-out { font-size: 21px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 10px; }
+
+  /* A13 Harvey Table */
+  .arch-harvey { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .hv-table { width: 100%; border-collapse: collapse; background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); overflow: hidden; }
+  .hv-table th { background: var(--kj-bg); font-size: 25px; font-weight: 700; color: var(--kj-text); padding: 18px 18px; border-bottom: 2px solid var(--kj-divider); text-align: center; }
+  .hv-table th:first-child { text-align: left; padding-left: 28px; }
+  .hv-table--text th { text-align: left; }
+  .hv-th-inner { display: inline-flex; align-items: center; gap: 8px; }
+  .hv-table td { padding: 15px 18px; border-bottom: 1px solid var(--kj-divider); font-size: 23px; color: var(--kj-text); }
+  .hv-row-label { font-weight: 700; padding-left: 28px !important; }
+  .hv-cell { text-align: center; }
+  .hv-cell--text { text-align: left; font-size: 21px; line-height: 1.42; vertical-align: top; word-break: keep-all; }
+  .hv-pct { display: inline-block; margin-left: 10px; font-size: 22px; color: var(--kj-text-2); vertical-align: middle; }
+  .hv-legend { display: flex; justify-content: flex-end; gap: 18px; font-size: 15px; color: var(--kj-text-3); align-items: center; margin-top: 8px; padding-right: 4px; }
+  .hv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .hv-legend svg { width: 18px; height: 18px; }
+
+  /* A14 Before / After */
+  .arch-ba { width: 1760px; height: 680px; display: grid; grid-template-columns: 1fr 112px 1fr; gap: 28px; align-items: center; }
+  .ba-card { height: 600px; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 42px; display: flex; flex-direction: column; gap: 24px; }
+  .ba-after { background: var(--kj-surface); border: 3px solid var(--kj-accent); }
+  .ba-badge { align-self: flex-start; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .ba-badge-after { background: var(--kj-accent); color: var(--kj-accent-text); }
+  .ba-title { font-size: 38px; font-weight: 700; color: var(--kj-text); }
+  .ba-list { display: flex; flex-direction: column; gap: 20px; }
+  .ba-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .ba-arrow { display: flex; align-items: center; justify-content: center; }
+
+  /* A15 Decision Gate (Full Safe Area v3.1) */
+  .arch-dg { width: 1760px; height: 760px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .dg-question { font-size: 30px; font-weight: 700; color: var(--kj-text); background: var(--kj-bg); border-left: 8px solid var(--kj-accent); padding: 18px 26px; border-radius: var(--kj-radius-sm); display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .dg-grid { display: grid; gap: 28px; flex: 1; min-height: 0; }
+  .dg-card { background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .dg-rec { border-color: var(--kj-accent); background: var(--kj-bg); }
+  .dg-rec-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent-text); background: var(--kj-accent); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-opt-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-title { font-size: 34px; font-weight: 700; color: var(--kj-text); margin: 4px 0; }
+  .dg-section-label { font-size: 24px; font-weight: 700; color: var(--kj-text-3); margin-top: 4px; }
+  .dg-list { margin: 0; padding-left: 26px; font-size: 24px; line-height: 1.45; color: var(--kj-text); }
+  .dg-choice { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--kj-text); padding-top: 14px; border-top: 1px solid var(--kj-divider); cursor: pointer; }
+  .dg-choice input { width: 28px; height: 28px; accent-color: var(--kj-accent); }
+  .dg-impact-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; flex-shrink: 0; }
+  .dg-impact-item { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .dg-impact-label { font-size: 24px; color: var(--kj-text-3); font-weight: 700; }
+  .dg-impact-val { font-size: 26px; color: var(--kj-text); font-weight: 700; }
+
+  /* A17 Interactive Simulator (Power BI Style v3.1) */
+  .arch-sim { width: 1760px; height: 750px; display: grid; grid-template-columns: 500px 1fr; gap: 28px; align-items: stretch; }
+  .sim-panel { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; }
+  .sim-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sim-panel-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .sim-reset-btn { border: 1px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text-2); border-radius: var(--kj-radius-sm); padding: 6px 14px; font-size: 24px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; }
+  .sim-reset-btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .sim-slicer-group { display: flex; flex-direction: column; gap: 8px; }
+  .sim-slicer-label { font-size: 24px; font-weight: 700; color: var(--kj-text-2); }
+  .sim-slicers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sim-slicer-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-pill); padding: 6px 16px; font-size: 24px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; }
+  .sim-slicer-btn.is-active { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .sim-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sim-preset-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-sm); padding: 8px 6px; font-size: 24px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; }
+  .sim-preset-btn.is-active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .sim-sliders { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+  .sim-control { display: flex; flex-direction: column; gap: 6px; }
+  .sim-control-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 24px; }
+  .sim-control-label { color: var(--kj-text); font-weight: 700; }
+  .sim-control-val { color: var(--kj-accent); font-weight: 700; }
+  .sim-slider { width: 100%; accent-color: var(--kj-accent); height: 10px; cursor: pointer; }
+  .sim-note { font-size: 24px; color: var(--kj-text-3); border-top: 1px solid var(--kj-divider); padding-top: 8px; }
+
+  .sim-dashboard { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .sim-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .sim-kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-top: 6px solid var(--kj-text-2); border-radius: var(--kj-radius); padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sim-kpi-accent { border-top-color: var(--kj-accent); background: var(--kj-surface); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .sim-kpi-label { font-size: 20px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sim-kpi-value { font-size: 34px; font-weight: 700; color: var(--kj-text); line-height: 1.15; white-space: nowrap; }
+  .sim-kpi-accent .sim-kpi-value { color: var(--kj-accent); }
+  .sim-kpi-sub { font-size: 18px; color: var(--kj-text-3); white-space: nowrap; }
+  .sim-bottom-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; flex: 1; min-height: 0; }
+  .sim-chart-card, .sim-table-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .sim-chart-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .sim-chart-svg { flex: 1; width: 100%; min-height: 300px; }
+  .sim-summary-table { width: 100%; border-collapse: collapse; font-size: 24px; }
+  .sim-summary-table th { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--kj-divider); color: var(--kj-text-2); font-weight: 700; }
+  .sim-summary-table th:last-child, .sim-summary-table td:last-child { text-align: right; font-weight: 700; }
+  .sim-summary-table td { padding: 10px 8px; border-bottom: 1px solid var(--kj-divider); color: var(--kj-text); }
+  .sim-summary-table .sim-cost-row td { font-size: 20px; padding: 7px 8px; color: var(--kj-text-2); }
+  .sim-summary-table .sim-op-row td { border-top: 2px solid var(--kj-text); border-bottom: none; font-weight: 700; padding-top: 10px; }
+  .sim-op-pos { color: var(--kj-success) !important; }
+  .sim-op-neg { color: var(--kj-error) !important; }
+
+  /* Detail Popup Docked Bottom-Right inside Stage (non-blocking) */
+  .deck-popup-backdrop {
+    position: absolute; inset: 0; background: transparent; pointer-events: none; z-index: 50;
+    display: none; align-items: flex-end; justify-content: flex-end; padding: 0 56px 92px 0;
+  }
+  .deck-popup-backdrop.open { display: flex; }
+  .deck-popup-card {
+    pointer-events: auto;
+    width: auto; min-width: 440px; max-width: 780px; max-height: 540px; overflow-y: auto; background: var(--kj-surface); border-radius: var(--kj-radius);
+    border: 2px solid var(--kj-border); border-left: 10px solid var(--kj-accent);
+    padding: 28px 34px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    display: flex; flex-direction: column; gap: 16px; position: relative;
+  }
+  .deck-popup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .deck-popup-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-bottom: 4px; }
+  .deck-popup-title { margin: 0; font-size: 32px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .deck-popup-close {
+    border: 2px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text);
+    border-radius: var(--kj-radius-sm); padding: 6px 16px; font-size: 24px; font-weight: 700;
+    font-family: var(--kj-font); cursor: pointer; flex-shrink: 0;
+  }
+  .deck-popup-close:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .deck-popup-metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+  .deck-popup-chip { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-pill); padding: 6px 16px; font-size: 24px; font-weight: 700; color: var(--kj-text); }
+  .deck-popup-body { font-size: 24px; line-height: 1.55; color: var(--kj-text-2); white-space: pre-line; }
+
+  /* A16 Timeline Roadmap */
+  .arch-tl { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .tl-grid { display: grid; gap: 24px; }
+  .tl-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 390px; }
+  .tl-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .tl-list { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.5; color: var(--kj-text-2); flex: 1; }
+  .tl-gate { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 12px; }
+
+  /* 우측 1/4 고정 의견 패널 */
+  .panel {
+    background: var(--kj-surface);
+    border-left: 1px solid var(--kj-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100dvh - 102px);
+    overflow-y: auto;
+    min-width: 280px;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--kj-text); }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--kj-text-2); background: var(--kj-bg); border: 1px dashed var(--kj-border); border-radius: var(--kj-radius-sm); padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px; background: var(--kj-surface); display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--kj-accent); }
+  .pin-del { border: none; background: transparent; color: var(--kj-text-2); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--kj-border); border-radius: 6px; padding: 8px; font-size: 13px; font-family: var(--kj-font); resize: vertical; min-height: 56px; color: var(--kj-text); background: var(--kj-surface); }
+  .status-badge { border-radius: var(--kj-radius-sm); padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text-2); }
+  .status-badge.ok { border-color: var(--kj-success); color: var(--kj-success); font-weight: 700; }
+  .status-badge.warn { border-color: var(--kj-warning); color: var(--kj-text); font-weight: 700; }
+  .status-badge.err { border-color: var(--kj-error); color: var(--kj-error); font-weight: 700; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--kj-divider); padding-top: 10px; margin-top: auto; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--kj-text); color: var(--kj-surface); padding: 10px 16px; border-radius: var(--kj-radius-sm); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; min-height: auto; }
+    .stage-viewport { padding: 8px; min-height: 220px; }
+    .panel { border-left: none; border-top: 1px solid var(--kj-border); max-height: none; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span style="font-size:18px;font-weight:700;color:var(--kj-text);letter-spacing:0.04em;">IASO</span>
+      </div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <button id="transcriptToggle" class="btn" type="button" aria-expanded="false" aria-controls="transcriptDrawer">대본 보기</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <section id="transcriptDrawer" class="transcript-drawer" aria-label="음성 브리핑 대본">
+    <div class="transcript-head">음성 브리핑 대본 (클릭하면 해당 시점으로 이동합니다)</div>
+    <div id="transcriptCues" class="transcript-cues"></div>
+  </section>
+
+  <main class="layout">
+    <section class="stage-viewport" id="stageViewport" aria-label="16:9 슬라이드 스테이지 영역">
+      <div class="stage-scale-box" id="stageScaleBox">
+        <div class="slide-stage" id="slideStage" aria-label="슬라이드 비주얼 캔버스">
+          <header class="stage-header" id="stageHeader">
+            <span class="stage-badge" id="stageBadge"></span>
+            <h2 class="stage-action-title" id="stageActionTitle"></h2>
+            <div class="stage-divider"></div>
+          </header>
+          <div class="stage-body" id="slideBody"></div>
+          <footer class="stage-footer" id="stageFooter">
+            <div class="ft-left">
+              <span style="font-size:24px;font-weight:700;color:var(--kj-text);letter-spacing:0.02em;">IASO</span>
+              <span class="ft-source" id="stageSource"></span>
+            </div>
+            <span class="ft-page" id="stagePage"></span>
+          </footer>
+          <div class="deck-popup-backdrop" id="deckPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="deckPopupTitle">
+            <div class="deck-popup-card" id="deckPopupCard">
+              <div class="deck-popup-head">
+                <div>
+                  <span class="deck-popup-badge" id="deckPopupBadge"></span>
+                  <h3 class="deck-popup-title" id="deckPopupTitle"></h3>
+                </div>
+                <button type="button" class="deck-popup-close" id="deckPopupClose">닫기</button>
+              </div>
+              <div class="deck-popup-metrics" id="deckPopupMetrics"></div>
+              <div class="deck-popup-body" id="deckPopupBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--kj-text-2);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--kj-text-2);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "feedoo-doori-hq-test-ko", "title": "피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서", "subtitle": "전사 기능 소개, 1차 ADB QA 개선 결과, 본사 및 진재희 담당자 2차 교차 테스트 안내", "badge": "본사 2차 테스트 요청서", "recipient_email": "kjyoo@aksys.co.kr", "slides": [{"id": "slide-0", "badge": "표지", "short_title": "표지", "action_title": "피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서", "archetype": "cover", "data": {"kicker": "FEEDOO DOORI STAGE 2 QA", "title": "피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서", "subtitle": "실운영 15개 경로 오픈 현황, 1차 ADB 실기기 결함 수정 결과, 본사 교차 테스트(S2-01~S2-14) 실행 가이드", "brand_text": "FEEDOO KOREA", "highlights": ["실운영 15개 서비스 경로 HTTP 200 정상 가동 및 5종 간편 로그인 지원", "1차 ADB 실기기 QA 결함 15건(Blocker 7, Major 4, Minor 4) 조치 완료", "iOS Safari, 카카오 인앱, PC 웹 3환경 교차 검증 체크리스트(S2-01~S2-14)", "텔레그램 피두 지원 그룹 제보 루프 및 체험단 25명 오픈 전 최종 게이트"], "meta": [{"label": "작성 기준일", "value": "2026-12-29"}, {"label": "문서 버전", "value": "v1.0"}, {"label": "테스트 대상", "value": "본사 인원 및 진재희"}]}, "source_note": "피두 코리아 AI 펫케어 정본 목록 및 3단계 테스트 기획서(2026-12-28) 기준", "voice_script": "피두 두리 서비스 전체 공유 및 본사 2차 테스트 요청서 브리핑을 시작합니다. 이번 자료는 실운영 중인 피두 두리의 15개 서비스 경로와 6대 핵심 모듈, 1차 안드로이드 실기기 검증에서 조치한 15건의 개선 내역, 그리고 본사 인원과 진재희 담당자가 수행할 2차 교차 테스트 14개 항목을 정리했습니다. 화면의 모듈 카드와 지표 카드를 클릭해 상세 내용을 확인하고, 우측 의견 패널에 피드백을 남겨 주시기 바랍니다.", "body_html": "\u003cdiv class=\"arch-cover\"\u003e\n  \u003cdiv class=\"cov-accent-bar\"\u003e\u003c/div\u003e\n  \u003cdiv class=\"cov-grid\"\u003e\n    \u003cdiv class=\"cov-left\"\u003e\n      \u003cdiv class=\"cov-kicker\"\u003eFEEDOO DOORI STAGE 2 QA\u003c/div\u003e\n      \u003ch1 class=\"cov-title\"\u003e피두 두리(Feedoo DooRi) 서비스 전체 공유 및 본사 2차 테스트 요청서\u003c/h1\u003e\n      \u003cp class=\"cov-subtitle\"\u003e실운영 15개 경로 오픈 현황, 1차 ADB 실기기 결함 수정 결과, 본사 교차 테스트(S2-01~S2-14) 실행 가이드\u003c/p\u003e\n      \u003cdiv class=\"cov-lockup\"\u003e\n        \u003cdiv class=\"cov-brand-stack\"\u003e\n          \u003cspan class=\"cov-brand\"\u003eFEEDOO KOREA\u003c/span\u003e\n          \n        \u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"cov-right\"\u003e\n      \u003cdiv class=\"cov-summary-card\"\u003e\n        \u003cdiv class=\"cov-card-label\"\u003e검토 요약\u003c/div\u003e\n        \u003cdiv class=\"cov-hl-list\"\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e실운영 15개 서비스 경로 HTTP 200 정상 가동 및 5종 간편 로그인 지원\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e1차 ADB 실기기 QA 결함 15건(Blocker 7, Major 4, Minor 4) 조치 완료\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003eiOS Safari, 카카오 인앱, PC 웹 3환경 교차 검증 체크리스트(S2-01~S2-14)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e텔레그램 피두 지원 그룹 제보 루프 및 체험단 25명 오픈 전 최종 게이트\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv class=\"cov-meta-list\"\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e작성 기준일\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e2026-12-29\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e문서 버전\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003ev1.0\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e테스트 대상\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e본사 인원 및 진재희\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 6.02, "text": "피두 두리 서비스 전체 공유 및 본사 2차 테스트 요청서 브리핑을 시작합니다."}, {"start": 6.02, "end": 23.66, "text": "이번 자료는 실운영 중인 피두 두리의 15개 서비스 경로와 6대 핵심 모듈, 1차 안드로이드 실기기 검증에서 조치한 15건의 개선 내역, 그리고 본사 인원과 진재희 담당자가 수행할 2차 교차 테스트 14개 항목을 정리했습니다."}, {"start": 23.66, "end": 32.34, "text": "화면의 모듈 카드와 지표 카드를 클릭해 상세 내용을 확인하고, 우측 의견 패널에 피드백을 남겨 주시기 바랍니다."}]}, {"id": "slide-1", "badge": "서비스 지표", "short_title": "현황 KPI", "action_title": "15개 실운영 페이지와 검증 데이터 기반으로 1차 QA 결함 15건을 조치 완료했습니다", "archetype": "executive_kpi_cards", "data": {"items": [{"label": "실운영 서비스 경로", "value": "15", "unit": "개 경로 (HTTP 200)", "delta": "전 경로 정상", "delta_type": "success", "note": "/care/about/, /care/, 계산기, 약관 포함", "highlight": true, "subtitle": "Phase A 실운영 스냅샷", "detail": "피두 두리의 공개 소개 페이지(/care/about/)부터 식생활 점검, 성장 앨범, 두리 AI 상담, 4단계 식기 계산기, 친구 초대, 약관 및 개인정보처리방침까지 15개 경로가 모두 HTTP 200으로 응답합니다.", "metrics": [{"label": "소개/안내", "value": "/care/about/, /photo-guide/"}, {"label": "핵심 기능", "value": "/care/, /history/, /gallery/"}, {"label": "상담/도구", "value": "/chat/, /clinics/, /tools/*"}]}, {"label": "음식 카탈로그 DB", "value": "50", "unit": "종 (5카테고리 x 10종)", "delta": "초성 검색 지원", "delta_type": "info", "note": "사료/간식/생식 등 1글자 검색 및 최근 Top 5", "subtitle": "식사 기록 빠른 선택", "detail": "/api/v1/care/meals/foods-catalog API를 통해 5개 카테고리별 10종씩 총 50종의 기본 음식 목록을 제공하며, 보호자가 초성 또는 한 글자만 입력해도 빠르게 선택할 수 있습니다.", "metrics": [{"label": "구성", "value": "5개 카테고리 x 10종"}, {"label": "검색", "value": "초성/1글자/최근 Top 5"}]}, {"label": "식재료 안전 DB", "value": "900", "unit": "행 규모 정제 기준", "delta": "독성 경고 연동", "delta_type": "warning", "note": "006 정제본(실측 834행) 오기입 24행 및 중복 6종 정리", "subtitle": "안전 가드레일 정본", "detail": "반려동물 식재료 안전 DB를 전수 정제하여 생난백 효소 오기입 24행과 중복 6종을 정리한 정본 데이터로 음식 안전 스캐너와 AI 상담의 독성 경고를 구동합니다.", "metrics": [{"label": "정제 적용", "value": "006 마이그레이션"}, {"label": "연계 병원", "value": "27,041건 (Read-Only)"}]}, {"label": "1차 ADB QA 수정", "value": "15", "unit": "건 조치 완료", "delta": "2차 테스트 준비", "delta_type": "success", "note": "Blocker 7건, Major 4건, Minor 4건 전수 점검", "subtitle": "Galaxy S9+ 실기기 검증", "detail": "1단계 안드로이드 실기기(Galaxy S9+) 검증에서 확인된 구글/이메일 로그인, 비회원 데이터 병합, 의료 한계 고지, AI 일일 한도, 500원 동전 보정 등 15건의 결함을 전수 수정했습니다.", "metrics": [{"label": "Blocker", "value": "7건 수정"}, {"label": "Major / Minor", "value": "4건 / 4건 수정"}]}], "takeaway": "기초 데이터 정제와 1차 실기기 결함 조치를 마쳤으며, 이제 본사 3환경(iOS, 카카오 인앱, PC) 교차 검증으로 최종 품질을 확정합니다."}, "source_note": "출처: 피두 두리 실운영 스냅샷 및 1단계_ADB_5페르소나 이슈로그(2026-12-28)", "voice_script": "현재 서비스 현황 지표입니다. 공개 소개 페이지와 핵심 기능, 약관을 포함한 15개 실운영 경로가 모두 정상 응답하고 있습니다. 50종 기본 음식 카탈로그와 오기입을 정리한 식재료 안전 DB를 기반으로 동작하며, 1차 안드로이드 실기기 테스트에서 발견된 Blocker 7건, Major 4건, Minor 4건 등 총 15건의 결함 조치를 완료했습니다.", "body_html": "\u003cdiv class=\"arch-kpi\"\u003e\n  \u003cdiv class=\"kpi-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"실운영 서비스 경로\" data-popup-subtitle=\"Phase A 실운영 스냅샷\" data-popup-body=\"피두 두리의 공개 소개 페이지(/care/about/)부터 식생활 점검, 성장 앨범, 두리 AI 상담, 4단계 식기 계산기, 친구 초대, 약관 및 개인정보처리방침까지 15개 경로가 모두 HTTP 200으로 응답합니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;소개/안내&quot;, &quot;value&quot;: &quot;/care/about/, /photo-guide/&quot;}, {&quot;label&quot;: &quot;핵심 기능&quot;, &quot;value&quot;: &quot;/care/, /history/, /gallery/&quot;}, {&quot;label&quot;: &quot;상담/도구&quot;, &quot;value&quot;: &quot;/chat/, /clinics/, /tools/*&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e실운영 서비스 경로\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-accent)\"\u003e15\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e개 경로 (HTTP 200)\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-success);border-color:var(--kj-success)\"\u003e전 경로 정상\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e/care/about/, /care/, 계산기, 약관 포함\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"음식 카탈로그 DB\" data-popup-subtitle=\"식사 기록 빠른 선택\" data-popup-body=\"/api/v1/care/meals/foods-catalog API를 통해 5개 카테고리별 10종씩 총 50종의 기본 음식 목록을 제공하며, 보호자가 초성 또는 한 글자만 입력해도 빠르게 선택할 수 있습니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;구성&quot;, &quot;value&quot;: &quot;5개 카테고리 x 10종&quot;}, {&quot;label&quot;: &quot;검색&quot;, &quot;value&quot;: &quot;초성/1글자/최근 Top 5&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e음식 카탈로그 DB\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e50\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e종 (5카테고리 x 10종)\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-info);border-color:var(--kj-info)\"\u003e초성 검색 지원\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e사료/간식/생식 등 1글자 검색 및 최근 Top 5\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"식재료 안전 DB\" data-popup-subtitle=\"안전 가드레일 정본\" data-popup-body=\"반려동물 식재료 안전 DB를 전수 정제하여 생난백 효소 오기입 24행과 중복 6종을 정리한 정본 데이터로 음식 안전 스캐너와 AI 상담의 독성 경고를 구동합니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;정제 적용&quot;, &quot;value&quot;: &quot;006 마이그레이션&quot;}, {&quot;label&quot;: &quot;연계 병원&quot;, &quot;value&quot;: &quot;27,041건 (Read-Only)&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e식재료 안전 DB\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e900\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e행 규모 정제 기준\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-warning);border-color:var(--kj-warning)\"\u003e독성 경고 연동\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e006 정제본(실측 834행) 오기입 24행 및 중복 6종 정리\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"1차 ADB QA 수정\" data-popup-subtitle=\"Galaxy S9+ 실기기 검증\" data-popup-body=\"1단계 안드로이드 실기기(Galaxy S9+) 검증에서 확인된 구글/이메일 로그인, 비회원 데이터 병합, 의료 한계 고지, AI 일일 한도, 500원 동전 보정 등 15건의 결함을 전수 수정했습니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;Blocker&quot;, &quot;value&quot;: &quot;7건 수정&quot;}, {&quot;label&quot;: &quot;Major / Minor&quot;, &quot;value&quot;: &quot;4건 / 4건 수정&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e1차 ADB QA 수정\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e15\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e건 조치 완료\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-success);border-color:var(--kj-success)\"\u003e2차 테스트 준비\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003eBlocker 7건, Major 4건, Minor 4건 전수 점검\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"kpi-takeaway\"\u003e\u003csvg class=\"kj-ico\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M9 18h6\"/\u003e\u003cpath d=\"M10 21h4\"/\u003e\u003cpath d=\"M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.4 1.3 2.3h4.4c.1-.9.6-1.8 1.3-2.3A6 6 0 0 0 12 3z\"/\u003e\u003c/svg\u003e\u003cspan\u003e기초 데이터 정제와 1차 실기기 결함 조치를 마쳤으며, 이제 본사 3환경(iOS, 카카오 인앱, PC) 교차 검증으로 최종 품질을 확정합니다.\u003c/span\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 2.24, "text": "현재 서비스 현황 지표입니다."}, {"start": 2.24, "end": 9.8, "text": "공개 소개 페이지와 핵심 기능, 약관을 포함한 15개 실운영 경로가 모두 정상 응답하고 있습니다."}, {"start": 9.8, "end": 27.16, "text": "50종 기본 음식 카탈로그와 오기입을 정리한 식재료 안전 DB를 기반으로 동작하며, 1차 안드로이드 실기기 테스트에서 발견된 Blocker 7건, Major 4건, Minor 4건 등 총 15건의 결함 조치를 완료했습니다."}]}, {"id": "slide-2", "badge": "고객 여정", "short_title": "6단계 여정", "action_title": "피두 두리 고객 여정은 첫 만남부터 친구 초대와 식기 추천까지 6단계로 이어집니다", "archetype": "process_chevron", "data": {"customer_label": "보호자 경험", "action_label": "핵심 가치", "steps": [{"step": "01", "title": "처음 만나기", "customer_stage": "/care/about/ 소개 확인 및 첫 체험", "conversion_action": "로그인 없이 핵심 가치 즉시 경험", "output": "진입 장벽 최소화", "color": "accent"}, {"step": "02", "title": "처음 한 번 준비", "customer_stage": "5종 간편 로그인 및 아이 등록", "conversion_action": "비회원 로컬 기록 자동 병합", "output": "맞춤 기준 세팅", "color": "info"}, {"step": "03", "title": "가벼운 식사 기록", "customer_stage": "사진, EXIF, 타이머, 50종 음식", "conversion_action": "7일 추이 그래프 자동 생성", "output": "습관 형성", "color": "text"}, {"step": "04", "title": "성장 앨범", "customer_stage": "100장 영구 사진첩 저장 및 공유", "conversion_action": "캡션 편집과 공유 링크 제어", "output": "체류 및 회상 강화", "color": "success"}, {"step": "05", "title": "두리 상담/응급", "customer_stage": "식생활 AI 상담 및 안전 스캐너", "conversion_action": "독성 경고와 인근 병원 연결", "output": "신뢰 및 안전 확보", "color": "warning"}, {"step": "06", "title": "친구 초대/추천", "customer_stage": "3명 초대 스탬프 및 식기 계산기", "conversion_action": "리워드 원장 및 FD-16 대기자", "output": "자발적 확산/전환", "color": "text2"}]}, "source_note": "출처: 피두 두리 Phase A UX/UI 상세기획서 및 고객 여정 6단계", "voice_script": "피두 두리의 전체 고객 여정 6단계입니다. 보호자는 처음 만나기 단계에서 로그인 없이 서비스 소개와 핵심 기능을 체험합니다. 이어서 처음 한 번 준비 단계에서 5종 간편 로그인과 반려동물 등록을 마치고, 가벼운 식사 기록과 100장 성장 앨범을 쌓습니다. 이후 두리 AI 건강상담과 응급 병원 연결로 신뢰를 얻고, 마지막으로 친구 초대 리워드와 맞춤 식기 추천으로 이어집니다.", "body_html": "\u003cdiv class=\"arch-chevron\"\u003e\n  \u003csvg viewBox=\"0 0 1760 124\" width=\"100%\" height=\"120\" aria-label=\"프로세스 쉐브론\"\u003e\n    \u003cpolygon points=\"20.0,12.0 270.7,12.0 296.7,60.0 270.7,108.0 20.0,108.0\" fill=\"var(--kj-accent)\"/\u003e\u003ctext x=\"158.3\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e01\u003c/text\u003e\u003cpolygon points=\"308.7,12.0 559.3,12.0 585.3,60.0 559.3,108.0 308.7,108.0 334.7,60.0\" fill=\"var(--kj-info)\"/\u003e\u003ctext x=\"455.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e02\u003c/text\u003e\u003cpolygon points=\"597.3,12.0 848.0,12.0 874.0,60.0 848.0,108.0 597.3,108.0 623.3,60.0\" fill=\"var(--kj-text)\"/\u003e\u003ctext x=\"743.7\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e03\u003c/text\u003e\u003cpolygon points=\"886.0,12.0 1136.7,12.0 1162.7,60.0 1136.7,108.0 886.0,108.0 912.0,60.0\" fill=\"var(--kj-success)\"/\u003e\u003ctext x=\"1032.3\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e04\u003c/text\u003e\u003cpolygon points=\"1174.7,12.0 1425.3,12.0 1451.3,60.0 1425.3,108.0 1174.7,108.0 1200.7,60.0\" fill=\"var(--kj-warning)\"/\u003e\u003ctext x=\"1321.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e05\u003c/text\u003e\u003cpolygon points=\"1463.3,12.0 1714.0,12.0 1740.0,60.0 1714.0,108.0 1463.3,108.0 1489.3,60.0\" fill=\"var(--kj-text-2)\"/\u003e\u003ctext x=\"1609.7\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e06\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"chv-grid\" style=\"grid-template-columns:repeat(6,1fr);\"\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e처음 만나기\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e/care/about/ 소개 확인 및 첫 체험\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e로그인 없이 핵심 가치 즉시 경험\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e진입 장벽 최소화\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e처음 한 번 준비\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e5종 간편 로그인 및 아이 등록\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e비회원 로컬 기록 자동 병합\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e맞춤 기준 세팅\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-text)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e가벼운 식사 기록\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e사진, EXIF, 타이머, 50종 음식\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e7일 추이 그래프 자동 생성\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e습관 형성\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e성장 앨범\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e100장 영구 사진첩 저장 및 공유\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e캡션 편집과 공유 링크 제어\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e체류 및 회상 강화\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-warning)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e두리 상담/응급\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e식생활 AI 상담 및 안전 스캐너\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e독성 경고와 인근 병원 연결\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e신뢰 및 안전 확보\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-text-2)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e친구 초대/추천\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e보호자 경험\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e3명 초대 스탬프 및 식기 계산기\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e핵심 가치\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e리워드 원장 및 FD-16 대기자\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e자발적 확산/전환\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 3.22, "text": "피두 두리의 전체 고객 여정 6단계입니다."}, {"start": 3.22, "end": 9.52, "text": "보호자는 처음 만나기 단계에서 로그인 없이 서비스 소개와 핵심 기능을 체험합니다."}, {"start": 9.52, "end": 19.6, "text": "이어서 처음 한 번 준비 단계에서 5종 간편 로그인과 반려동물 등록을 마치고, 가벼운 식사 기록과 100장 성장 앨범을 쌓습니다."}, {"start": 19.6, "end": 28.98, "text": "이후 두리 AI 건강상담과 응급 병원 연결로 신뢰를 얻고, 마지막으로 친구 초대 리워드와 맞춤 식기 추천으로 이어집니다."}]}, {"id": "slide-3", "badge": "핵심 모듈", "short_title": "6대 모듈", "action_title": "실운영 6대 모듈이 인증, 기록, 앨범, 상담, 추천, 카카오를 연결합니다", "archetype": "center_hub_3x2", "data": {"center": {"badge": "FEEDOO DOORI", "title": "피두 두리 플랫폼", "desc": "단일 정본 기반 펫케어 허브", "icon": "layers", "body": "피두 두리는 19개 템플릿, 15개 JS 모듈, 20개 앱 DB 테이블이 통합된 단일 플랫폼으로 웹과 카카오톡 인앱(@feedoocare)에서 동일한 보호자 경험을 제공합니다.", "metrics": [{"label": "앱 DB", "value": "20개 테이블"}, {"label": "실운영 경로", "value": "15개 HTTP 200"}, {"label": "보안 경계", "value": "권한 격리 적용"}]}, "left": [{"title": "5종 간편인증", "desc": "카카오/네이버/구글/Apple/이메일", "icon": "shield", "color": "accent", "subtitle": "/care/register/", "detail": "카카오, 네이버, 구글, 이메일 6자리 코드 인증이 실운영 중이며 Apple 미설정 시 한글 폴백 안내를 제공합니다. 로그인 시 비회원 로컬 기록을 자동 병합합니다.", "metrics": [{"label": "실동작", "value": "4종 (Apple 폴백)"}, {"label": "인증코드", "value": "시도 횟수 잠금"}]}, {"title": "식사 기록", "desc": "EXIF/타이머/50종/7일 그래프", "icon": "chart", "color": "info", "subtitle": "/care/, /care/history/", "detail": "식사 전후 사진(12MB 한도) 업로드, EXIF 촬영 시각 자동 추출, 스톱워치 타이머, 50종 음식 초성 검색, 500원 동전 식기 보정 및 7일 추이 그래프를 지원합니다.", "metrics": [{"label": "음식 목록", "value": "50종 기본 제공"}, {"label": "사진 한도", "value": "12MB 초과 안내"}]}, {"title": "영구 사진첩", "desc": "100장/WebP/공유 및 삭제", "icon": "layers", "color": "success", "subtitle": "/care/gallery/", "detail": "반려동물별 최대 100장(단일 10MB, 총 500MB)까지 WebP로 최적화해 영구 보관하며, 캡션 편집, 공유 링크(/care/s/{code}) 생성 및 해제, 삭제를 지원합니다.", "metrics": [{"label": "보관 한도", "value": "100장 / 500MB"}, {"label": "격리", "value": "타인 접근 403/404"}]}], "right": [{"title": "두리 AI 상담", "desc": "안전 가드레일 및 병원 연결", "icon": "bulb", "color": "warning", "subtitle": "/care/chat/, /food-scanner/", "detail": "일반 식생활 상담과 식재료 독성 경고, 약물 처방 차단, 의료 한계 고지 상시 노출을 수행하며 응급 상황 시 27,041건 DB 기반 인근 동물병원과 연결합니다.", "metrics": [{"label": "병원 DB", "value": "27,041건"}, {"label": "안전 기준", "value": "약물 처방 차단"}]}, {"title": "식기 계산기", "desc": "4단계 추천 및 FD-16 대기자", "icon": "target", "color": "text", "subtitle": "/care/tools/portion/, /size-calc/", "detail": "체중, 활동량, 식습관 기준 4단계 정순 식기/급여량 계산기와 고양이 전용 제품 출시 대기자(FD-16) 등록 흐름을 제공합니다.", "metrics": [{"label": "추천 흐름", "value": "4단계 정순"}, {"label": "고양이", "value": "FD-16 대기자 등록"}]}, {"title": "카카오 허브", "desc": "@feedoocare 1+3 고정 메뉴", "icon": "users", "color": "text2", "subtitle": "식생활 점검 | 성장 앨범 | 고객 센터", "detail": "AI 전용 @feedoocare 채널의 1+3 고정 메뉴로 인앱 웹뷰에 즉시 진입하고 우하단 '채팅방으로' 버튼으로 1탭 복귀할 수 있습니다.", "metrics": [{"label": "AI 채널", "value": "@feedoocare"}, {"label": "1:1 상담", "value": "@feedookorea"}]}]}, "source_note": "출처: 피두 두리 통합 기술설계서 및 실운영 경로 맵(2026-12-28)", "voice_script": "핵심 6대 모듈 구조입니다. 왼쪽 세 모듈은 5종 간편인증, EXIF와 타이머를 갖춘 식사 기록, 그리고 최대 100장까지 영구 보관하는 성장 사진첩입니다. 오른쪽 세 모듈은 안전 가드레일이 적용된 두리 AI 상담, 4단계 식기 계산기와 고양이 대기자 등록, 그리고 카카오톡 1+3 고정 메뉴 허브입니다. 각 모듈 카드를 클릭하시면 경로와 세부 기준을 바로 확인하실 수 있습니다.", "body_html": "\u003cdiv class=\"arch-center-hub\"\u003e\n  \u003csvg class=\"ch-flow-svg\" viewBox=\"0 0 1760 720\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"\u003e\u003cdefs\u003e\u003cmarker id=\"chArrowAccent\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"var(--kj-accent)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"chArrowNeutral\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"var(--kj-text-2)\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\u003cpath d=\"M 596 122 C 655 122, 655 300, 706 300\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"122\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003cpath d=\"M 596 360 C 655 360, 655 360, 706 360\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"360\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003cpath d=\"M 596 598 C 655 598, 655 420, 706 420\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"598\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003cpath d=\"M 1054 300 C 1105 300, 1105 122, 1164 122\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"300\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003cpath d=\"M 1054 360 C 1105 360, 1105 360, 1164 360\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"360\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003cpath d=\"M 1054 420 C 1105 420, 1105 598, 1164 598\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"420\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003c/svg\u003e\n  \u003cdiv class=\"ch-col\"\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-accent)\"\n             data-interactive=\"true\"\n             data-popup-title=\"5종 간편인증\"\n             data-popup-subtitle=\"/care/register/\"\n             data-popup-body=\"카카오, 네이버, 구글, 이메일 6자리 코드 인증이 실운영 중이며 Apple 미설정 시 한글 폴백 안내를 제공합니다. 로그인 시 비회원 로컬 기록을 자동 병합합니다.\"\n             data-popup-metrics=\"실동작:4종 (Apple 폴백)||인증코드:시도 횟수 잠금\"\n             data-popup-color=\"var(--kj-accent)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-accent)\"\u003e01\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z\"/\u003e\u003cpath d=\"M9 12l2 2 4-4\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e5종 간편인증\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e카카오/네이버/구글/Apple/이메일\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-info)\"\n             data-interactive=\"true\"\n             data-popup-title=\"식사 기록\"\n             data-popup-subtitle=\"/care/, /care/history/\"\n             data-popup-body=\"식사 전후 사진(12MB 한도) 업로드, EXIF 촬영 시각 자동 추출, 스톱워치 타이머, 50종 음식 초성 검색, 500원 동전 식기 보정 및 7일 추이 그래프를 지원합니다.\"\n             data-popup-metrics=\"음식 목록:50종 기본 제공||사진 한도:12MB 초과 안내\"\n             data-popup-color=\"var(--kj-info)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-info)\"\u003e02\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-info)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M4 20h16\"/\u003e\u003crect x=\"6\" y=\"12\" width=\"3\" height=\"6\" rx=\"0.5\"/\u003e\u003crect x=\"11\" y=\"8\" width=\"3\" height=\"10\" rx=\"0.5\"/\u003e\u003crect x=\"16\" y=\"5\" width=\"3\" height=\"13\" rx=\"0.5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e식사 기록\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003eEXIF/타이머/50종/7일 그래프\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-success)\"\n             data-interactive=\"true\"\n             data-popup-title=\"영구 사진첩\"\n             data-popup-subtitle=\"/care/gallery/\"\n             data-popup-body=\"반려동물별 최대 100장(단일 10MB, 총 500MB)까지 WebP로 최적화해 영구 보관하며, 캡션 편집, 공유 링크(/care/s/{code}) 생성 및 해제, 삭제를 지원합니다.\"\n             data-popup-metrics=\"보관 한도:100장 / 500MB||격리:타인 접근 403/404\"\n             data-popup-color=\"var(--kj-success)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-success)\"\u003e03\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-success)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9 5-9 5-9-5 9-5z\"/\u003e\u003cpath d=\"M3 12l9 5 9-5\"/\u003e\u003cpath d=\"M3 16.5l9 5 9-5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e영구 사진첩\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e100장/WebP/공유 및 삭제\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"ch-center-wrap\"\u003e\n    \u003cdiv class=\"ch-center-card\"\n         data-interactive=\"true\"\n         data-popup-title=\"피두 두리 플랫폼\"\n         data-popup-subtitle=\"FEEDOO DOORI\"\n         data-popup-body=\"피두 두리는 19개 템플릿, 15개 JS 모듈, 20개 앱 DB 테이블이 통합된 단일 플랫폼으로 웹과 카카오톡 인앱(@feedoocare)에서 동일한 보호자 경험을 제공합니다.\"\n         data-popup-metrics=\"앱 DB:20개 테이블||실운영 경로:15개 HTTP 200||보안 경계:권한 격리 적용\"\n         data-popup-color=\"var(--kj-accent)\"\n         role=\"button\" tabindex=\"0\"\u003e\n      \u003cdiv class=\"ch-center-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9 5-9 5-9-5 9-5z\"/\u003e\u003cpath d=\"M3 12l9 5 9-5\"/\u003e\u003cpath d=\"M3 16.5l9 5 9-5\"/\u003e\u003c/svg\u003e\u003c/div\u003e\n      \u003cdiv class=\"ch-center-label\"\u003eFEEDOO DOORI\u003c/div\u003e\n      \u003cdiv class=\"ch-center-title\"\u003e피두 두리 플랫폼\u003c/div\u003e\n      \u003cdiv class=\"ch-center-desc\"\u003e단일 정본 기반 펫케어 허브\u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ch-col\"\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-warning)\"\n             data-interactive=\"true\"\n             data-popup-title=\"두리 AI 상담\"\n             data-popup-subtitle=\"/care/chat/, /food-scanner/\"\n             data-popup-body=\"일반 식생활 상담과 식재료 독성 경고, 약물 처방 차단, 의료 한계 고지 상시 노출을 수행하며 응급 상황 시 27,041건 DB 기반 인근 동물병원과 연결합니다.\"\n             data-popup-metrics=\"병원 DB:27,041건||안전 기준:약물 처방 차단\"\n             data-popup-color=\"var(--kj-warning)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-warning)\"\u003e04\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-warning)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M9 18h6\"/\u003e\u003cpath d=\"M10 21h4\"/\u003e\u003cpath d=\"M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.4 1.3 2.3h4.4c.1-.9.6-1.8 1.3-2.3A6 6 0 0 0 12 3z\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e두리 AI 상담\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e안전 가드레일 및 병원 연결\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-text)\"\n             data-interactive=\"true\"\n             data-popup-title=\"식기 계산기\"\n             data-popup-subtitle=\"/care/tools/portion/, /size-calc/\"\n             data-popup-body=\"체중, 활동량, 식습관 기준 4단계 정순 식기/급여량 계산기와 고양이 전용 제품 출시 대기자(FD-16) 등록 흐름을 제공합니다.\"\n             data-popup-metrics=\"추천 흐름:4단계 정순||고양이:FD-16 대기자 등록\"\n             data-popup-color=\"var(--kj-text)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-text)\"\u003e05\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"5\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e식기 계산기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e4단계 추천 및 FD-16 대기자\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-text-2)\"\n             data-interactive=\"true\"\n             data-popup-title=\"카카오 허브\"\n             data-popup-subtitle=\"식생활 점검 | 성장 앨범 | 고객 센터\"\n             data-popup-body=\"AI 전용 @feedoocare 채널의 1+3 고정 메뉴로 인앱 웹뷰에 즉시 진입하고 우하단 &#x27;채팅방으로&#x27; 버튼으로 1탭 복귀할 수 있습니다.\"\n             data-popup-metrics=\"AI 채널:@feedoocare||1:1 상담:@feedookorea\"\n             data-popup-color=\"var(--kj-text-2)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-text-2)\"\u003e06\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"9\" cy=\"8\" r=\"3\"/\u003e\u003cpath d=\"M3 19c0-3 2.7-5 6-5s6 2 6 5\"/\u003e\u003ccircle cx=\"17\" cy=\"9\" r=\"2.2\"/\u003e\u003cpath d=\"M16 14c2.8.2 5 2 5 4.8\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e카카오 허브\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e@feedoocare 1+3 고정 메뉴\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 2.1, "text": "핵심 6대 모듈 구조입니다."}, {"start": 2.1, "end": 12.04, "text": "왼쪽 세 모듈은 5종 간편인증, EXIF와 타이머를 갖춘 식사 기록, 그리고 최대 100장까지 영구 보관하는 성장 사진첩입니다."}, {"start": 12.04, "end": 23.52, "text": "오른쪽 세 모듈은 안전 가드레일이 적용된 두리 AI 상담, 4단계 식기 계산기와 고양이 대기자 등록, 그리고 카카오톡 1+3 고정 메뉴 허브입니다."}, {"start": 23.52, "end": 29.26, "text": "각 모듈 카드를 클릭하시면 경로와 세부 기준을 바로 확인하실 수 있습니다."}]}, {"id": "slide-4", "badge": "1차 QA 개선", "short_title": "전/후 비교", "action_title": "1차 ADB 실기기 검증에서 확인된 결함 15건과 사용성 이슈를 전수 수정했습니다", "archetype": "before_after", "data": {"before": {"badge": "1차 QA 발견 (BEFORE)", "title": "실기기 검증 초기 주요 결함", "items": ["구글 OAuth URI 불일치 및 이메일 발송 502, 시도 횟수 잠금 누락", "비회원 로컬 기록 미병합 및 로그인 회원 아이 등록 귀속 오류", "성분 스캐너 의료 한계 고지 누락, AI 일일 한도 원장 0행", "13MB 사진 무안내 누락 저장, 연속 탭 중복 기록, 500원 보정 화면 부재", "초대 코드 불일치, 캡션 편집 부재, 카카오 동의 앱명 및 버튼 겹침"]}, "after": {"badge": "수정 반영 완료 (AFTER)", "title": "2차 테스트 착수 가능 상태", "items": ["구글/이메일 인증 정상화 및 인증번호 시도 횟수 저장과 잠금 적용", "쿠키 세션 연동 및 로그인 직후 비회원 급여 기록 자동 병합", "전 상담/스캐너 화면 의료 한계 고지 상시 노출 및 AI 일일 한도 적재", "용량 초과 안내, 저장 중복 방지, 500원 동전 1회 보정 가이드 추가", "계정 초대 코드 일치화, 캡션 수정 지원, 버튼 겹침 해소 및 명칭 정비"]}}, "source_note": "출처: feedoo_doori_test_master.xlsx 이슈로그 QA1-001~QA1-015(Blocker 7, Major 4, Minor 4)", "voice_script": "1차 안드로이드 실기기 검증 전과 후 비교입니다. 초기에는 구글 로그인 설정 불일치, 이메일 발송 오류, 비회원 데이터 미병합, 의료 한계 고지 누락 등 Blocker 7건과 Major 4건, Minor 4건이 확인되었습니다. 모든 항목을 수정해 로그인 세션, 한도 원장, 사진 용량 안내, 500원 동전 보정 화면, 그리고 모바일 하단 버튼 겹침까지 전수 정리했습니다.", "body_html": "\u003cdiv class=\"arch-ba\"\u003e\n  \u003cdiv class=\"ba-card ba-before\"\u003e\n    \u003cdiv class=\"ba-badge\"\u003e1차 QA 발견 (BEFORE)\u003c/div\u003e\n    \u003cdiv class=\"ba-title\"\u003e실기기 검증 초기 주요 결함\u003c/div\u003e\n    \u003cdiv class=\"ba-list\"\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e구글 OAuth URI 불일치 및 이메일 발송 502, 시도 횟수 잠금 누락\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e비회원 로컬 기록 미병합 및 로그인 회원 아이 등록 귀속 오류\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e성분 스캐너 의료 한계 고지 누락, AI 일일 한도 원장 0행\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e13MB 사진 무안내 누락 저장, 연속 탭 중복 기록, 500원 보정 화면 부재\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e초대 코드 불일치, 캡션 편집 부재, 카카오 동의 앱명 및 버튼 겹침\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ba-arrow\"\u003e\n    \u003csvg viewBox=\"0 0 88 88\" width=\"88\" height=\"88\" aria-hidden=\"true\"\u003e\n      \u003ccircle cx=\"44\" cy=\"44\" r=\"40\" fill=\"var(--kj-accent)\"/\u003e\n      \u003cpath d=\"M26 44h36M48 30l14 14-14 14\" stroke=\"var(--kj-surface)\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ba-card ba-after\"\u003e\n    \u003cdiv class=\"ba-badge ba-badge-after\"\u003e수정 반영 완료 (AFTER)\u003c/div\u003e\n    \u003cdiv class=\"ba-title\"\u003e2차 테스트 착수 가능 상태\u003c/div\u003e\n    \u003cdiv class=\"ba-list\"\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e구글/이메일 인증 정상화 및 인증번호 시도 횟수 저장과 잠금 적용\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e쿠키 세션 연동 및 로그인 직후 비회원 급여 기록 자동 병합\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e전 상담/스캐너 화면 의료 한계 고지 상시 노출 및 AI 일일 한도 적재\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e용량 초과 안내, 저장 중복 방지, 500원 동전 1회 보정 가이드 추가\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e계정 초대 코드 일치화, 캡션 수정 지원, 버튼 겹침 해소 및 명칭 정비\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 3.78, "text": "1차 안드로이드 실기기 검증 전과 후 비교입니다."}, {"start": 3.78, "end": 17.5, "text": "초기에는 구글 로그인 설정 불일치, 이메일 발송 오류, 비회원 데이터 미병합, 의료 한계 고지 누락 등 Blocker 7건과 Major 4건, Minor 4건이 확인되었습니다."}, {"start": 17.5, "end": 28.7, "text": "모든 항목을 수정해 로그인 세션, 한도 원장, 사진 용량 안내, 500원 동전 보정 화면, 그리고 모바일 하단 버튼 겹침까지 전수 정리했습니다."}]}, {"id": "slide-5", "badge": "2차 검증 영역", "short_title": "핵심 6축", "action_title": "2차 본사 교차 테스트는 3환경 화면, 핵심 기능, 보안 경계, 카피 6축을 점검합니다", "archetype": "harvey_table", "data": {"row_header": "테스트 영역", "columns": ["관련 TC", "주요 환경", "심각도", "합격 기준"], "hide_legend": true, "rows": [{"label": "iOS Safari 실기기", "values": ["S2-01", "iPhone Safari", "Blocker", "키보드 가림/잘림 0, HEIC 정상"]}, {"label": "카카오 인앱 웹뷰", "values": ["S2-02", "@feedoocare", "Blocker", "1+3 진입 및 채팅방 1탭 복귀"]}, {"label": "PC 웹 반응형", "values": ["S2-03, S2-07", "Chrome/Edge", "Major", "1440px 가로 넘침 0, 네이버 확인"]}, {"label": "식사/앨범/AI/다두", "values": ["S2-04, 05, 08, 09", "모바일/PC 공통", "Major", "실사진 2회, AI 3건, 다두 분리"]}, {"label": "권한 격리 및 보안", "values": ["S2-10, S2-13", "API/외부망", "Blocker", "타인 접근 403, 공개망 KPI 404"]}, {"label": "카피/금지어/제보", "values": ["S2-06, 11, 12, 14", "전 화면/텔레그램", "Major", "금지어/CDN 0, 지원 그룹 적재"]}]}, "source_note": "출처: feedoo_doori_test_master.xlsx 2단계_내부팀체크 시트(S2-01~S2-14)", "voice_script": "이번 2차 본사 교차 테스트의 6대 핵심 검증 영역입니다. iOS Safari 실기기 화면, 카카오톡 인앱 1+3 동선, 그리고 권한 격리와 관리자 KPI 공개망 차단 항목이 Blocker 등급으로 지정되어 있습니다. 이 밖에 PC 웹 반응형, 실사진 식사 기록과 AI 상담, 다두 전환, 금지어 점검 및 텔레그램 제보 루프를 모두 확인합니다.", "body_html": "\u003cdiv class=\"arch-harvey\"\u003e\n  \u003ctable class=\"hv-table hv-table--text\"\u003e\n    \u003cthead\u003e\u003ctr\u003e\u003cth\u003e\u003cspan class=\"hv-th-inner\"\u003e\u003csvg class=\"kj-ico\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"5\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/\u003e\u003c/svg\u003e 테스트 영역\u003c/span\u003e\u003c/th\u003e\u003cth\u003e관련 TC\u003c/th\u003e\u003cth\u003e주요 환경\u003c/th\u003e\u003cth\u003e심각도\u003c/th\u003e\u003cth\u003e합격 기준\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\n    \u003ctbody\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003eiOS Safari 실기기\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-01\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eiPhone Safari\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eBlocker\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e키보드 가림/잘림 0, HEIC 정상\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e카카오 인앱 웹뷰\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-02\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e@feedoocare\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eBlocker\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e1+3 진입 및 채팅방 1탭 복귀\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003ePC 웹 반응형\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-03, S2-07\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eChrome/Edge\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eMajor\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e1440px 가로 넘침 0, 네이버 확인\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e식사/앨범/AI/다두\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-04, 05, 08, 09\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e모바일/PC 공통\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eMajor\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e실사진 2회, AI 3건, 다두 분리\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e권한 격리 및 보안\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-10, S2-13\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eAPI/외부망\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eBlocker\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e타인 접근 403, 공개망 KPI 404\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e카피/금지어/제보\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eS2-06, 11, 12, 14\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e전 화면/텔레그램\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003eMajor\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e금지어/CDN 0, 지원 그룹 적재\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\n  \u003c/table\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 4.48, "text": "이번 2차 본사 교차 테스트의 6대 핵심 검증 영역입니다."}, {"start": 4.48, "end": 16.8, "text": "iOS Safari 실기기 화면, 카카오톡 인앱 1+3 동선, 그리고 권한 격리와 관리자 KPI 공개망 차단 항목이 Blocker 등급으로 지정되어 있습니다."}, {"start": 16.8, "end": 26.6, "text": "이 밖에 PC 웹 반응형, 실사진 식사 기록과 AI 상담, 다두 전환, 금지어 점검 및 텔레그램 제보 루프를 모두 확인합니다."}]}, {"id": "slide-6", "badge": "테스트 절차", "short_title": "진행 5단계", "action_title": "본사 및 진재희 담당자는 아래 5단계 순서로 2차 교차 테스트를 진행합니다", "archetype": "process_chevron", "data": {"steps": [{"step": "01", "title": "계정 및 접두어", "desc": "사전 지정 이메일/카카오 계정 사용, 이름과 메모에 [QA_T2] 표기", "output": "데이터 오염 방지", "color": "accent"}, {"step": "02", "title": "3환경 접속", "desc": "iOS Safari, 카카오 인앱 @feedoocare, PC Chrome/Edge 순차 열기", "output": "크로스 브라우징", "color": "info"}, {"step": "03", "title": "체크리스트 실행", "desc": "S2-01~S2-14 항목별 PASS, FAIL, BLOCKED 판정 및 메모 기록", "output": "14개 전수 확인", "color": "text"}, {"step": "04", "title": "이슈 즉시 제보", "desc": "텔레그램 피두 지원 그룹에 [TC번호 / 기기 / 증상 / 스크린샷] 등록", "output": "실시간 추적", "color": "warning"}, {"step": "05", "title": "재확인 및 보고", "desc": "수정 완료 안내 후 재검증하고 결과 복사로 최종 취합 완료", "output": "체험단 진입 확정", "color": "success"}]}, "source_note": "출처: 10_피두두리_실사용자_3단계_테스트_기획서.md 4.2절, 6절, 7절", "voice_script": "테스트 진행 방법은 5단계입니다. 먼저 테스트 계정을 준비하고 반려동물 이름과 식사 메모, 앨범 캡션에 [QA_T2] 접두어를 붙여 실운영 통계와 구분합니다. 다음으로 모바일 사파리, 카카오톡 인앱, PC 브라우저 3개 환경에 접속해 S2-01부터 S2-14까지 체크리스트를 수행합니다. 발견된 오류는 텔레그램 피두 지원 그룹에 TC 번호와 기기, 증상, 스크린샷을 함께 제보해 주시고, 수정 후 재검증과 결과 보고로 마무리합니다.", "body_html": "\u003cdiv class=\"arch-chevron\"\u003e\n  \u003csvg viewBox=\"0 0 1760 124\" width=\"100%\" height=\"120\" aria-label=\"프로세스 쉐브론\"\u003e\n    \u003cpolygon points=\"20.0,12.0 328.4,12.0 354.4,60.0 328.4,108.0 20.0,108.0\" fill=\"var(--kj-accent)\"/\u003e\u003ctext x=\"187.2\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e01\u003c/text\u003e\u003cpolygon points=\"366.4,12.0 674.8,12.0 700.8,60.0 674.8,108.0 366.4,108.0 392.4,60.0\" fill=\"var(--kj-info)\"/\u003e\u003ctext x=\"541.6\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e02\u003c/text\u003e\u003cpolygon points=\"712.8,12.0 1021.2,12.0 1047.2,60.0 1021.2,108.0 712.8,108.0 738.8,60.0\" fill=\"var(--kj-text)\"/\u003e\u003ctext x=\"888.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e03\u003c/text\u003e\u003cpolygon points=\"1059.2,12.0 1367.6,12.0 1393.6,60.0 1367.6,108.0 1059.2,108.0 1085.2,60.0\" fill=\"var(--kj-warning)\"/\u003e\u003ctext x=\"1234.4\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e04\u003c/text\u003e\u003cpolygon points=\"1405.6,12.0 1714.0,12.0 1740.0,60.0 1714.0,108.0 1405.6,108.0 1431.6,60.0\" fill=\"var(--kj-success)\"/\u003e\u003ctext x=\"1580.8\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e05\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"chv-grid\" style=\"grid-template-columns:repeat(5,1fr);\"\u003e\n        \u003cdiv class=\"chv-card\" style=\"border-top:5px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e계정 및 접두어\u003c/div\u003e\n          \u003cdiv class=\"chv-desc\"\u003e사전 지정 이메일/카카오 계정 사용, 이름과 메모에 [QA_T2] 표기\u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e데이터 오염 방지\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card\" style=\"border-top:5px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e3환경 접속\u003c/div\u003e\n          \u003cdiv class=\"chv-desc\"\u003eiOS Safari, 카카오 인앱 @feedoocare, PC Chrome/Edge 순차 열기\u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e크로스 브라우징\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card\" style=\"border-top:5px solid var(--kj-text)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e체크리스트 실행\u003c/div\u003e\n          \u003cdiv class=\"chv-desc\"\u003eS2-01~S2-14 항목별 PASS, FAIL, BLOCKED 판정 및 메모 기록\u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e14개 전수 확인\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card\" style=\"border-top:5px solid var(--kj-warning)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e이슈 즉시 제보\u003c/div\u003e\n          \u003cdiv class=\"chv-desc\"\u003e텔레그램 피두 지원 그룹에 [TC번호 / 기기 / 증상 / 스크린샷] 등록\u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e실시간 추적\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card\" style=\"border-top:5px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e재확인 및 보고\u003c/div\u003e\n          \u003cdiv class=\"chv-desc\"\u003e수정 완료 안내 후 재검증하고 결과 복사로 최종 취합 완료\u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e체험단 진입 확정\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 2.52, "text": "테스트 진행 방법은 5단계입니다."}, {"start": 2.52, "end": 12.18, "text": "먼저 테스트 계정을 준비하고 반려동물 이름과 식사 메모, 앨범 캡션에 [QA_T2] 접두어를 붙여 실운영 통계와 구분합니다."}, {"start": 12.18, "end": 22.12, "text": "다음으로 모바일 사파리, 카카오톡 인앱, PC 브라우저 3개 환경에 접속해 S2-01부터 S2-14까지 체크리스트를 수행합니다."}, {"start": 22.12, "end": 33.32, "text": "발견된 오류는 텔레그램 피두 지원 그룹에 TC 번호와 기기, 증상, 스크린샷을 함께 제보해 주시고, 수정 후 재검증과 결과 보고로 마무리합니다."}]}, {"id": "slide-7", "badge": "추진 일정", "short_title": "3단계 로드맵", "action_title": "2차 본사 테스트 통과 직후 와디즈 체험단 25명 검증을 거쳐 본펀딩을 오픈합니다", "archetype": "timeline_roadmap", "data": {"phases": [{"period": "1단계 (완료)", "title": "ADB 실기기 검증", "items": ["Galaxy S9+ 5대 페르소나 실측", "Blocker 7건 포함 15건 결함 식별", "핵심 수정 및 실운영 반영 완료"], "gate": "Gate: 핵심 결함 조치 완료", "color": "success"}, {"period": "2단계 (1일 집중)", "title": "본사/진재희 교차 검증", "items": ["iOS, 카카오 인앱, PC 3환경 점검", "S2-01~S2-14 체크리스트 전수 실행", "텔레그램 피두 지원 그룹 제보/수정"], "gate": "Gate: Blocker 0건 및 안내 승인", "color": "accent"}, {"period": "3단계 (3~5일)", "title": "와디즈 체험단 25명", "items": ["PC 웹 중심 5~10분 미션 3종 수행", "공식 카카오 채널 [테스트] 1:1 접수", "25명 중 20명 이상 핵심 여정 완료"], "gate": "Gate: 24시간 내 1차 대응 100%", "color": "info"}, {"period": "오픈 (본펀딩)", "title": "대고객 정식 공개", "items": ["와디즈 본펀딩 오픈 연계 트래픽 수용", "실운영 KPI 및 CS 상시 관제 가동", "피두 두리 Phase B 고도화 순차 착수"], "gate": "Gate: 최종 GO 승인", "color": "text"}]}, "source_note": "출처: 피두 두리 실사용자 3단계 테스트 기획서(2026-12-28) 및 와디즈 오픈 일정", "voice_script": "전체 3단계 테스트 및 오픈 일정입니다. 1단계 안드로이드 실기기 검증과 15건 결함 조치는 완료되었습니다. 이제 2단계 본사 및 진재희 담당자 교차 테스트를 하루 동안 집중 수행해 Blocker 0건을 확인합니다. 통과 직후 와디즈 체험단 25명 실사용 테스트를 3일에서 5일간 진행하고, 최종 승인을 거쳐 본펀딩과 함께 정식 공개합니다.", "body_html": "\u003cdiv class=\"arch-tl\"\u003e\n  \u003csvg viewBox=\"0 0 1760 210\" width=\"100%\" height=\"200\" aria-label=\"단계별 로드맵\"\u003e\n    \u003cline x1=\"80\" y1=\"140.0\" x2=\"1680\" y2=\"140.0\" stroke=\"var(--kj-border)\" stroke-width=\"8\" stroke-linecap=\"round\"/\u003e\u003ccircle cx=\"280.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-success)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"280.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e1\u003c/text\u003e\u003ctext x=\"280.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-success)\"\u003e1단계 (완료)\u003c/text\u003e\u003ccircle cx=\"680.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"680.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e2\u003c/text\u003e\u003ctext x=\"680.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e2단계 (1일 집중)\u003c/text\u003e\u003ccircle cx=\"1080.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-info)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1080.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e3\u003c/text\u003e\u003ctext x=\"1080.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-info)\"\u003e3단계 (3~5일)\u003c/text\u003e\u003ccircle cx=\"1480.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-text)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1480.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e4\u003c/text\u003e\u003ctext x=\"1480.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-text)\"\u003e오픈 (본펀딩)\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"tl-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003eADB 실기기 검증\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003eGalaxy S9+ 5대 페르소나 실측\u003c/li\u003e\u003cli\u003eBlocker 7건 포함 15건 결함 식별\u003c/li\u003e\u003cli\u003e핵심 수정 및 실운영 반영 완료\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003eGate: 핵심 결함 조치 완료\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e본사/진재희 교차 검증\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003eiOS, 카카오 인앱, PC 3환경 점검\u003c/li\u003e\u003cli\u003eS2-01~S2-14 체크리스트 전수 실행\u003c/li\u003e\u003cli\u003e텔레그램 피두 지원 그룹 제보/수정\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003eGate: Blocker 0건 및 안내 승인\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e와디즈 체험단 25명\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003ePC 웹 중심 5~10분 미션 3종 수행\u003c/li\u003e\u003cli\u003e공식 카카오 채널 [테스트] 1:1 접수\u003c/li\u003e\u003cli\u003e25명 중 20명 이상 핵심 여정 완료\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003eGate: 24시간 내 1차 대응 100%\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-text)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e대고객 정식 공개\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e와디즈 본펀딩 오픈 연계 트래픽 수용\u003c/li\u003e\u003cli\u003e실운영 KPI 및 CS 상시 관제 가동\u003c/li\u003e\u003cli\u003e피두 두리 Phase B 고도화 순차 착수\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003eGate: 최종 GO 승인\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 3.08, "text": "전체 3단계 테스트 및 오픈 일정입니다."}, {"start": 3.08, "end": 8.26, "text": "1단계 안드로이드 실기기 검증과 15건 결함 조치는 완료되었습니다."}, {"start": 8.26, "end": 16.52, "text": "이제 2단계 본사 및 진재희 담당자 교차 테스트를 하루 동안 집중 수행해 Blocker 0건을 확인합니다."}, {"start": 16.52, "end": 26.18, "text": "통과 직후 와디즈 체험단 25명 실사용 테스트를 3일에서 5일간 진행하고, 최종 승인을 거쳐 본펀딩과 함께 정식 공개합니다."}]}, {"id": "slide-8", "badge": "착수 및 제출", "short_title": "피드백 안내", "action_title": "2차 테스트 착수 후 오류는 지원 그룹으로, 개선 의견은 본 대시보드 패널로 제출합니다", "archetype": "decision_gate", "data": {"question": "본사 2차 교차 테스트(S2-01~S2-14) 완료 후 다음 단계 진입 기준을 확인합니다.", "options": [{"title": "즉시 착수: 2차 교차 테스트 진행", "recommended": true, "pros": ["대시보드 내 체크리스트와 실운영 바로가기로 즉시 실행 가능", "실시간 오류는 텔레그램 피두 지원 그룹으로 빠르게 수정 루프 가동", "우측 의견 패널 핀 등록 및 일괄 전송으로 UX 피드백 구조화"], "cons": ["네이버 로그인 외부 심사 지연 시 해당 항목만 BLOCKED 분리 필요"]}, {"title": "조건부 분리: 외부 심사 항목 제외 진행", "recommended": false, "pros": ["카카오, 구글, 이메일 인증만으로 3단계 체험단 일정 준수 가능", "Blocker가 없는 핵심 여정(식사/앨범/AI/계산기) 검증 지연 방지"], "cons": ["네이버 로그인 승인 완료 후 별도 단건 재확인 절차 필요"]}], "impact_summary": [{"label": "테스트 기간", "value": "1일 집중", "note": "S2-01~S2-14 완료"}, {"label": "필수 접두어", "value": "[QA_T2]", "note": "이름/메모/캡션 표기"}, {"label": "오류 제보", "value": "피두 지원 그룹", "note": "TC/기기/증상/스크린샷"}, {"label": "의견 제출", "value": "우측 패널 전송", "note": "일괄 복사 및 메일 발송"}]}, "source_note": "텔레그램 피두 지원 그룹(-1005696998181) 및 본 대시보드 일괄 제출 기능 연동", "voice_script": "마지막으로 2차 테스트 착수 및 피드백 제출 안내입니다. 상단 탭의 2차 테스트 진행 방법 메뉴에서 S2-01부터 S2-14까지 항목별 결과를 체크하고 저장하실 수 있습니다. 기능 오류나 화면 깨짐은 텔레그램 피두 지원 그룹에 제보해 주시고, 서비스 전반에 대한 의견이나 개선 제안은 이 화면 우측 의견 패널에 남겨 마지막에 일괄 전송해 주십시오. 감사합니다.", "body_html": "\u003cdiv class=\"arch-dg\"\u003e\n  \u003cdiv class=\"dg-question\"\u003e\u003csvg class=\"kj-ico\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z\"/\u003e\u003cpath d=\"M9 12l2 2 4-4\"/\u003e\u003c/svg\u003e\u003cspan\u003e본사 2차 교차 테스트(S2-01~S2-14) 완료 후 다음 단계 진입 기준을 확인합니다.\u003c/span\u003e\u003c/div\u003e\n  \u003cdiv class=\"dg-grid\" style=\"grid-template-columns:repeat(2,1fr);\"\u003e\n        \u003cdiv class=\"dg-card dg-rec\"\u003e\n          \u003cdiv class=\"dg-card-top\"\u003e\u003cspan class=\"dg-rec-badge\"\u003e권고안\u003c/span\u003e\u003c/div\u003e\n          \u003cdiv class=\"dg-title\"\u003e즉시 착수: 2차 교차 테스트 진행\u003c/div\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e장점\u003c/div\u003e\n          \u003cul class=\"dg-list dg-pros\"\u003e\u003cli\u003e대시보드 내 체크리스트와 실운영 바로가기로 즉시 실행 가능\u003c/li\u003e\u003cli\u003e실시간 오류는 텔레그램 피두 지원 그룹으로 빠르게 수정 루프 가동\u003c/li\u003e\u003cli\u003e우측 의견 패널 핀 등록 및 일괄 전송으로 UX 피드백 구조화\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e유의 사항\u003c/div\u003e\n          \u003cul class=\"dg-list dg-cons\"\u003e\u003cli\u003e네이버 로그인 외부 심사 지연 시 해당 항목만 BLOCKED 분리 필요\u003c/li\u003e\u003c/ul\u003e\n          \u003clabel class=\"dg-choice\" data-interactive=\"true\"\u003e\n            \u003cinput type=\"checkbox\" data-decision-opt=\"0\"\u003e 이 안으로 결정\n          \u003c/label\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"dg-card\"\u003e\n          \u003cdiv class=\"dg-card-top\"\u003e\u003cspan class=\"dg-opt-badge\"\u003e선택 2\u003c/span\u003e\u003c/div\u003e\n          \u003cdiv class=\"dg-title\"\u003e조건부 분리: 외부 심사 항목 제외 진행\u003c/div\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e장점\u003c/div\u003e\n          \u003cul class=\"dg-list dg-pros\"\u003e\u003cli\u003e카카오, 구글, 이메일 인증만으로 3단계 체험단 일정 준수 가능\u003c/li\u003e\u003cli\u003eBlocker가 없는 핵심 여정(식사/앨범/AI/계산기) 검증 지연 방지\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e유의 사항\u003c/div\u003e\n          \u003cul class=\"dg-list dg-cons\"\u003e\u003cli\u003e네이버 로그인 승인 완료 후 별도 단건 재확인 절차 필요\u003c/li\u003e\u003c/ul\u003e\n          \u003clabel class=\"dg-choice\" data-interactive=\"true\"\u003e\n            \u003cinput type=\"checkbox\" data-decision-opt=\"1\"\u003e 이 안으로 결정\n          \u003c/label\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"dg-impact-bar\"\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e테스트 기간\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e1일 집중\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e필수 접두어\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e[QA_T2]\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e오류 제보\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e피두 지원 그룹\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e의견 제출\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e우측 패널 전송\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.0, "end": 4.34, "text": "마지막으로 2차 테스트 착수 및 피드백 제출 안내입니다."}, {"start": 4.34, "end": 13.44, "text": "상단 탭의 2차 테스트 진행 방법 메뉴에서 S2-01부터 S2-14까지 항목별 결과를 체크하고 저장하실 수 있습니다."}, {"start": 13.44, "end": 26.88, "text": "기능 오류나 화면 깨짐은 텔레그램 피두 지원 그룹에 제보해 주시고, 서비스 전반에 대한 의견이나 개선 제안은 이 화면 우측 의견 패널에 남겨 마지막에 일괄 전송해 주십시오."}, {"start": 26.88, "end": 28.08, "text": "감사합니다."}]}]};
+const STORAGE_KEY = "aksys_review_deck_v3_" + (DECK_CONFIG.slug || "default");
+const STAGE_W = 1920;
+const STAGE_H = 1080;
+const maxScale = 1.0;
+let submitLockUntil = 0;
+let cueRafId = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, decisions: {}, lastSubmit: null };
+}
+
+const state = loadState();
+if (!state.decisions) state.decisions = {};
+if (typeof state.current !== "number" || !Number.isFinite(state.current) || state.current < 0 || state.current >= DECK_CONFIG.slides.length) {
+  state.current = 0;
+  saveState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* 1920x1080 고정 스테이지 자동 스케일링 (maxScale = 1.0) */
+function resizeStage() {
+  const vp = document.getElementById("stageViewport");
+  const box = document.getElementById("stageScaleBox");
+  const stage = document.getElementById("slideStage");
+  if (!vp || !box || !stage) return;
+  const padX = window.innerWidth <= 960 ? 16 : 32;
+  const padY = window.innerWidth <= 960 ? 16 : 32;
+  const availW = Math.max(200, vp.clientWidth - padX);
+  const availH = Math.max(120, (window.innerWidth <= 960 ? window.innerWidth * 0.6 : vp.clientHeight - padY));
+  const scale = Math.min(maxScale, availW / STAGE_W, availH / STAGE_H);
+  box.style.width = Math.round(STAGE_W * scale) + "px";
+  box.style.height = Math.round(STAGE_H * scale) + "px";
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener("resize", resizeStage);
+
+/* 음성 브리핑 + requestAnimationFrame 큐 하이라이트 */
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+const transcriptToggle = document.getElementById("transcriptToggle");
+const transcriptDrawer = document.getElementById("transcriptDrawer");
+
+function stopCueLoop() {
+  if (cueRafId !== null) {
+    cancelAnimationFrame(cueRafId);
+    cueRafId = null;
+  }
+}
+
+function updateCueHighlight() {
+  const cur = audioEl.currentTime || 0;
+  const lines = document.querySelectorAll("#transcriptCues .cue-line");
+  lines.forEach((el) => {
+    const st = parseFloat(el.dataset.start || "0");
+    const ed = parseFloat(el.dataset.end || "9999");
+    el.classList.toggle("active", cur >= st && cur < ed);
+  });
+  if (!audioEl.paused && !audioEl.ended) {
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  } else {
+    cueRafId = null;
+  }
+}
+
+function renderTranscript(slide) {
+  const wrap = document.getElementById("transcriptCues");
+  wrap.innerHTML = "";
+  const cues = slide.cues && slide.cues.length
+    ? slide.cues
+    : (slide.voice_script ? [{ start: 0, end: 999, text: slide.voice_script }] : []);
+  if (!cues.length) {
+    const empty = document.createElement("div");
+    empty.className = "cue-line";
+    empty.textContent = "등록된 대본이 없습니다.";
+    wrap.appendChild(empty);
+    return;
+  }
+  cues.forEach((c) => {
+    const div = document.createElement("div");
+    div.className = "cue-line";
+    div.dataset.start = String(c.start || 0);
+    div.dataset.end = String(c.end || 999);
+    div.textContent = c.text || "";
+    div.addEventListener("click", () => {
+      if (isFinite(c.start)) {
+        audioEl.currentTime = c.start;
+        if (audioEl.paused) playSlideAudio(state.current, false);
+      }
+    });
+    wrap.appendChild(div);
+  });
+}
+
+transcriptToggle.addEventListener("click", () => {
+  const open = transcriptDrawer.classList.toggle("open");
+  transcriptToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  transcriptToggle.textContent = open ? "대본 닫기" : "대본 보기";
+  requestAnimationFrame(resizeStage);
+});
+
+function stopAudio() {
+  stopCueLoop();
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx, resetSrc = true) {
+  const target = `slide${idx}.mp3`;
+  if (resetSrc || !audioEl.src.endsWith(target)) {
+    audioEl.src = target;
+  }
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+    stopCueLoop();
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  stopCueLoop();
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[협의덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    const dec = state.decisions[idx];
+    lines.push(`=== ${idx + 1}. ${s.action_title || s.title} (${checked}) ===`);
+    if (dec && dec.length) {
+      lines.push(`  [선택한 결정안]: ${dec.map(d => "옵션 " + (d + 1)).join(", ")}`);
+    }
+    if (pins.length === 0 && !note && !(dec && dec.length)) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+  const isFull = slide.archetype === "cover" || slide.archetype === "closing";
+
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+
+  const hdr = document.getElementById("stageHeader");
+  const ftr = document.getElementById("stageFooter");
+  const body = document.getElementById("slideBody");
+
+  hdr.style.display = isFull ? "none" : "flex";
+  ftr.style.display = isFull ? "none" : "flex";
+  body.classList.toggle("is-full", isFull);
+
+  document.getElementById("stageBadge").textContent = slide.badge || `SECTION ${String(idx + 1).padStart(2, "0")}`;
+  document.getElementById("stageActionTitle").textContent = slide.action_title || slide.title || "";
+  document.getElementById("stageSource").textContent = slide.source_note || DECK_CONFIG.default_source || "";
+  document.getElementById("stagePage").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  body.innerHTML = slide.body_html || "";
+
+  // 의사결정 체크박스 복원
+  const savedDec = state.decisions[idx] || [];
+  body.querySelectorAll("input[data-decision-opt]").forEach((cb) => {
+    const oi = parseInt(cb.dataset.decisionOpt, 10);
+    cb.checked = savedDec.includes(oi);
+    cb.addEventListener("change", () => {
+      const cur = new Set(state.decisions[idx] || []);
+      if (cb.checked) cur.add(oi); else cur.delete(oi);
+      state.decisions[idx] = Array.from(cur).sort();
+      saveState();
+    });
+  });
+
+  renderTranscript(slide);
+
+  // 탭
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.badge || s.action_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // 스테이지 위 핀 (% 좌표)
+  const stage = document.getElementById("slideStage");
+  stage.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    stage.appendChild(mk);
+  });
+
+  // 우측 패널 핀 목록
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 슬라이드에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  closeDetailPopup();
+  initDonutInteractive(body);
+  initPopupInteractive(body);
+  initSimulatorInteractive(body);
+  renderStatusBadge();
+  resizeStage();
+}
+
+/* ============================================================
+   인터랙티브 엔진 3종 (v3.1)
+   1) Donut Dynamic Highlight
+   2) Detail Popup Modal (+ Wheel Slice/Card 동시 강조)
+   3) Power BI Live Simulator (Slicer + Preset + Slider + SVG Chart + 요약표)
+   ============================================================ */
+function initDonutInteractive(root) {
+  const targets = root.querySelectorAll("[data-donut-target]");
+  if (!targets.length) return;
+  const detailBox = root.querySelector(".donut-dynamic-detail");
+  const activate = (el) => {
+    const tid = el.dataset.donutTarget;
+    targets.forEach((t) => t.classList.toggle("is-active", t.dataset.donutTarget === tid));
+    if (!detailBox) return;
+    detailBox.classList.add("is-updating");
+    setTimeout(() => {
+      const col = el.dataset.detailColor || "var(--kj-accent)";
+      detailBox.style.borderLeftColor = col;
+      const ringEl = detailBox.querySelector(".donut-detail-ring");
+      const metricEl = detailBox.querySelector(".donut-detail-metric");
+      const titleEl = detailBox.querySelector(".donut-detail-title");
+      const descEl = detailBox.querySelector(".donut-detail-desc");
+      if (ringEl) ringEl.textContent = el.dataset.detailRing || "선택 항목";
+      if (metricEl) metricEl.textContent = el.dataset.detailMetric || "";
+      if (titleEl) titleEl.textContent = el.dataset.detailTitle || "";
+      if (descEl) descEl.textContent = el.dataset.detailDesc || "";
+      let ul = detailBox.querySelector(".donut-detail-bullets");
+      const rawBullets = (el.dataset.detailBullets || "").split("||").map((s) => s.trim()).filter(Boolean);
+      if (rawBullets.length) {
+        if (!ul) {
+          ul = document.createElement("ul");
+          ul.className = "donut-detail-bullets";
+          detailBox.appendChild(ul);
+        }
+        ul.innerHTML = "";
+        rawBullets.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          ul.appendChild(li);
+        });
+      } else if (ul) {
+        ul.remove();
+      }
+      detailBox.classList.remove("is-updating");
+    }, 90);
+  };
+  targets.forEach((el) => {
+    el.addEventListener("click", (ev) => { ev.stopPropagation(); activate(el); });
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); activate(el); }
+    });
+  });
+}
+
+function openDetailPopup(el) {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const card = document.getElementById("deckPopupCard");
+  if (!backdrop || !card) return;
+  card.style.borderTopColor = el.dataset.popupColor || "var(--kj-accent)";
+  document.getElementById("deckPopupBadge").textContent = el.dataset.popupSubtitle || "상세 정보";
+  document.getElementById("deckPopupTitle").textContent = el.dataset.popupTitle || "";
+  document.getElementById("deckPopupBody").textContent = el.dataset.popupBody || "";
+  const metricsWrap = document.getElementById("deckPopupMetrics");
+  metricsWrap.innerHTML = "";
+  const rawMetrics = (el.dataset.popupMetrics || "").split("||").map((s) => s.trim()).filter(Boolean);
+  rawMetrics.forEach((m) => {
+    const chip = document.createElement("span");
+    chip.className = "deck-popup-chip";
+    chip.textContent = m;
+    metricsWrap.appendChild(chip);
+  });
+  backdrop.classList.add("open");
+}
+
+function closeDetailPopup() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  if (backdrop) backdrop.classList.remove("open");
+}
+
+function initPopupInteractive(root) {
+  const triggers = root.querySelectorAll("[data-popup-title]");
+  if (!triggers.length) return;
+  const wheelEls = root.querySelectorAll("[data-wheel-idx]");
+  triggers.forEach((el) => {
+    const handle = (ev) => {
+      ev.stopPropagation();
+      if (el.dataset.wheelIdx !== undefined) {
+        const widx = el.dataset.wheelIdx;
+        wheelEls.forEach((w) => w.classList.toggle("is-active", w.dataset.wheelIdx === widx));
+      }
+      openDetailPopup(el);
+    };
+    el.addEventListener("click", handle);
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); handle(ev); }
+    });
+  });
+}
+
+(function bindPopupClose() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const closeBtn = document.getElementById("deckPopupClose");
+  if (closeBtn) closeBtn.addEventListener("click", (ev) => { ev.stopPropagation(); closeDetailPopup(); });
+  if (backdrop) backdrop.addEventListener("click", (ev) => {
+    if (ev.target === backdrop) { ev.stopPropagation(); closeDetailPopup(); }
+  });
+})();
+
+function fmtKrw(num) {
+  if (Math.abs(num) >= 100000000) return (num / 100000000).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "억원";
+  if (Math.abs(num) >= 10000) return Math.round(num / 10000).toLocaleString("ko-KR") + "만원";
+  return Math.round(num).toLocaleString("ko-KR") + "원";
+}
+
+function initSimulatorInteractive(root) {
+  const sims = root.querySelectorAll(".sim-root");
+  sims.forEach((sim) => {
+    let cfg = {};
+    try { cfg = JSON.parse(sim.dataset.simConfig || "{}"); } catch (e) {}
+    const sliders = Array.from(sim.querySelectorAll(".sim-slider"));
+    const slicerBtns = Array.from(sim.querySelectorAll("[data-sim-slicer]"));
+    const presetBtns = Array.from(sim.querySelectorAll("[data-sim-preset]"));
+    const resetBtn = sim.querySelector("[data-sim-reset]");
+    const slicers = Array.isArray(cfg.slicers) ? cfg.slicers : [];
+    const presets = cfg.presets || {};
+    let currentSlicer = slicers[0] || { key: "all", label: "전체", values: cfg.defaults || {}, target_revenue: cfg.target_revenue || 6000000 };
+    let currentPresetKey = "base";
+
+    const getVals = () => {
+      const v = Object.assign({ impression: 120000, ctr: 2.5, cpc: 450, cvr: 3.0, aov: 65000, margin: 60 }, cfg.defaults || {}, currentSlicer.values || {});
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        if (k) v[k] = parseFloat(sl.value || "0");
+      });
+      return v;
+    };
+
+    const syncSliderLabels = () => {
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        const unit = sl.dataset.simUnit || "";
+        const step = parseFloat(sl.step || "1");
+        const val = parseFloat(sl.value || "0");
+        const disp = step < 1 ? val.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(val).toLocaleString("ko-KR");
+        const valEl = sim.querySelector(`[data-sim-val="${k}"]`);
+        if (valEl) valEl.textContent = disp + unit;
+      });
+    };
+
+    const recalc = () => {
+      syncSliderLabels();
+      const v = getVals();
+      const margin = parseFloat(v.margin !== undefined ? v.margin : (cfg.margin || 60));
+      const targetRev = parseFloat(currentSlicer.target_revenue || cfg.target_revenue || 6000000);
+      const clicks = v.impression * (v.ctr / 100);
+      const ad_spend = clicks * v.cpc;
+      const orders = clicks * (v.cvr / 100);
+      const revenue = orders * v.aov;
+      const profit = revenue * (margin / 100) - ad_spend;
+      const roas = ad_spend > 0 ? (revenue / ad_spend) * 100 : 0;
+      const achieve = targetRev > 0 ? (revenue / targetRev) * 100 : 0;
+
+      const setTxt = (sel, txt) => { const el = sim.querySelector(sel); if (el) el.textContent = txt; };
+      setTxt('[data-sim-kpi="orders_main"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-kpi="orders"]', "전환 " + Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="achieve"]', "목표 대비 " + Math.round(achieve).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-kpi="clicks"]', "클릭 " + Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-kpi="ad_spend"]', fmtKrw(ad_spend));
+
+      setTxt('[data-sim-tbl="channel"]', currentSlicer.label || "전체");
+      setTxt('[data-sim-tbl="clicks"]', Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-tbl="orders"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-tbl="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-tbl="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-tbl="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-tbl="ad_spend"]', fmtKrw(ad_spend));
+      if (Array.isArray(cfg.cost_breakdown) && cfg.cost_breakdown.length > 0) {
+        const fixedTotal = cfg.cost_breakdown.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
+        const opProfit = revenue - ad_spend - fixedTotal;
+        const opEl = sim.querySelector('[data-sim-tbl="operating_profit"]');
+        if (opEl) {
+          opEl.textContent = fmtKrw(opProfit);
+          opEl.classList.toggle("sim-op-pos", opProfit >= 0);
+          opEl.classList.toggle("sim-op-neg", opProfit < 0);
+        }
+      }
+
+      const maxBar = Math.max(1, ad_spend, revenue, Math.abs(profit));
+      const baseY = 250;
+      const barMaxH = 190;
+      const updateBar = (key, val, col) => {
+        const rect = sim.querySelector(`[data-sim-bar="${key}"]`);
+        const txt = sim.querySelector(`[data-sim-bar-val="${key}"]`);
+        const h = Math.max(10, (Math.abs(val) / maxBar) * barMaxH);
+        const y = baseY - h;
+        if (rect) {
+          rect.setAttribute("y", y.toFixed(1));
+          rect.setAttribute("height", h.toFixed(1));
+          rect.setAttribute("fill", col);
+        }
+        if (txt) {
+          txt.setAttribute("y", (y - 14).toFixed(1));
+          txt.setAttribute("fill", col);
+          txt.textContent = fmtKrw(val);
+        }
+      };
+      updateBar("ad_spend", ad_spend, "var(--kj-text-2)");
+      updateBar("revenue", revenue, "var(--kj-accent)");
+      updateBar("profit", profit, profit >= 0 ? "var(--kj-success)" : "var(--kj-error)");
+    };
+
+    const applySlicerAndPreset = (slicerObj, presetKey) => {
+      currentSlicer = slicerObj;
+      currentPresetKey = presetKey;
+      slicerBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simSlicer === slicerObj.key));
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simPreset === presetKey));
+      const baseVals = Object.assign({}, cfg.defaults || {}, slicerObj.values || {});
+      const pInfo = presets[presetKey] || {};
+      const mult = pInfo.mult || null;
+      const pVals = pInfo.values || null;
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        let nextVal = baseVals[k] !== undefined ? parseFloat(baseVals[k]) : parseFloat(sl.dataset.simDefault || sl.value);
+        if (mult && mult[k] !== undefined) nextVal = nextVal * parseFloat(mult[k]);
+        else if (pVals && pVals[k] !== undefined && slicerObj.key === "all") nextVal = parseFloat(pVals[k]);
+        const mn = parseFloat(sl.min || "0");
+        const mx = parseFloat(sl.max || "99999999");
+        nextVal = Math.max(mn, Math.min(mx, nextVal));
+        sl.value = String(nextVal);
+      });
+      recalc();
+    };
+
+    sliders.forEach((sl) => sl.addEventListener("input", () => {
+      presetBtns.forEach((b) => b.classList.remove("is-active"));
+      recalc();
+    }));
+
+    slicerBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const found = slicers.find((s) => s.key === btn.dataset.simSlicer);
+        if (found) applySlicerAndPreset(found, currentPresetKey);
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        applySlicerAndPreset(currentSlicer, btn.dataset.simPreset || "base");
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const first = slicers[0] || currentSlicer;
+        applySlicerAndPreset(first, "base");
+      });
+    }
+
+    recalc();
+  });
+}
+
+/* 스테이지 클릭 -> % 좌표 핀 생성 */
+document.getElementById("slideStage").addEventListener("click", (ev) => {
+  if (ev.target.closest('[data-interactive="true"], a, button, input, textarea, select, label, .pin-marker, .deck-popup-backdrop')) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(1, Math.min(99, Math.round(((ev.clientX - rect.left) / rect.width) * 1000) / 10));
+  const y = Math.max(1, Math.min(99, Math.round(((ev.clientY - rect.top) / rect.height) * 1000) / 10));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+/* 키보드 좌/우 화살표 이동 + ESC 팝업 닫기 */
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    closeDetailPopup();
+    return;
+  }
+  const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (ev.key === "ArrowLeft" && state.current > 0) {
+    stopAudio();
+    state.current -= 1;
+    saveState();
+    render();
+  } else if (ev.key === "ArrowRight" && state.current < DECK_CONFIG.slides.length - 1) {
+    stopAudio();
+    state.current += 1;
+    saveState();
+    render();
+  }
+});
+
+/* 전체 의견 복사 */
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+/* 일괄 전송 (4초 중복 잠금 + formsubmit.co + 상태 배지) */
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins, decisions: state.decisions })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
