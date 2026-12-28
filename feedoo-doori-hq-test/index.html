@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>피두 두리 본사 2차 테스트 대시보드 | Feedoo DooRi Stage 2 QA</title>
+<title>피두 두리 본사 2차 테스트 안내서 | Feedoo DooRi Test Guide</title>
 <style>
   :root {
     --bg: #FCF7EF;
@@ -15,15 +15,10 @@
     --navy: #274186;
     --navy-dark: #1C3168;
     --gold: #F5B448;
-    --pass: #1F7A3E;
-    --pass-bg: #EBF7EE;
-    --fail: #B42318;
-    --fail-bg: #FDECEA;
-    --block: #9A6700;
-    --block-bg: #FFF5E0;
-    --blocker-tag: #B42318;
-    --major-tag: #9A6700;
-    --minor-tag: #274186;
+    --ok: #1F7A3E;
+    --ok-bg: #EBF7EE;
+    --issue: #B42318;
+    --issue-bg: #FDECEA;
   }
   * {
     box-sizing: border-box;
@@ -96,7 +91,7 @@
     background: transparent;
     color: #F3ECDF;
     border-radius: 999px;
-    padding: 7px 13px;
+    padding: 7px 14px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -178,7 +173,7 @@
     background: #FFFFFF;
   }
   .content-wrap {
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 24px 18px 48px;
   }
@@ -222,38 +217,109 @@
     border-radius: 12px;
     padding: 12px 15px;
     font-size: 12.5px;
-    line-height: 1.6;
-    max-width: 380px;
+    line-height: 1.65;
+    max-width: 390px;
     width: 100%;
   }
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .step-card {
+  .qr-card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 4px solid var(--navy);
-    border-radius: 12px;
-    padding: 14px;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: center;
   }
-  .step-num {
+  .qr-box {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .qr-box svg {
+    width: 188px;
+    height: 188px;
+    display: block;
+  }
+  .qr-handle {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .qr-info h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .qr-info p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .qr-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .qr-step {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .qr-step-num {
     font-size: 11px;
     font-weight: 800;
     color: var(--navy);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
-  .step-title {
-    font-size: 14px;
+  .qr-step-title {
+    font-size: 13.5px;
     font-weight: 800;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
-  .step-desc {
+  .qr-step-desc {
     font-size: 12.5px;
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--muted);
+  }
+  .qr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .focus-strip {
+    background: #FFF9EB;
+    border: 1px solid #F0D290;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .focus-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .focus-pill {
+    background: #FFFFFF;
+    border: 1px solid #E8C984;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
   }
   .progress-card {
     background: var(--surface);
@@ -285,20 +351,15 @@
     border: 1px solid var(--line);
     font-size: 12px;
   }
-  .stat-pill.pass {
-    background: var(--pass-bg);
-    color: var(--pass);
+  .stat-pill.ok {
+    background: var(--ok-bg);
+    color: var(--ok);
     border-color: #B7DEC2;
   }
-  .stat-pill.fail {
-    background: var(--fail-bg);
-    color: var(--fail);
+  .stat-pill.issue {
+    background: var(--issue-bg);
+    color: var(--issue);
     border-color: #F2B8B5;
-  }
-  .stat-pill.block {
-    background: var(--block-bg);
-    color: var(--block);
-    border-color: #F0D290;
   }
   .progress-bar-bg {
     width: 100%;
@@ -328,6 +389,10 @@
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     white-space: nowrap;
   }
   .btn-primary:hover {
@@ -354,7 +419,7 @@
   .toast-msg {
     font-size: 12px;
     font-weight: 700;
-    color: var(--pass);
+    color: var(--ok);
     margin-left: 4px;
   }
   .checklist-grid {
@@ -362,7 +427,7 @@
     flex-direction: column;
     gap: 12px;
   }
-  .tc-card {
+  .step-card {
     background: var(--surface);
     border: 1.5px solid var(--line);
     border-radius: 14px;
@@ -371,78 +436,58 @@
     flex-direction: column;
     gap: 10px;
   }
-  .tc-card.status-PASS {
-    border-left: 5px solid var(--pass);
+  .step-card.status-OK {
+    border-left: 5px solid var(--ok);
   }
-  .tc-card.status-FAIL {
-    border-left: 5px solid var(--fail);
+  .step-card.status-ISSUE {
+    border-left: 5px solid var(--issue);
   }
-  .tc-card.status-BLOCKED {
-    border-left: 5px solid var(--block);
-  }
-  .tc-head {
+  .step-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
-  .tc-title-row {
+  .step-title-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     min-width: 0;
   }
-  .tc-id {
+  .step-badge {
     font-weight: 800;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--navy);
     background: var(--soft);
-    padding: 3px 9px;
-    border-radius: 6px;
-  }
-  .sev-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
+    padding: 3px 10px;
     border-radius: 999px;
-    color: #FFFFFF;
   }
-  .sev-Blocker {
-    background: var(--blocker-tag);
-  }
-  .sev-Major {
-    background: var(--major-tag);
-  }
-  .sev-Minor {
-    background: var(--minor-tag);
-  }
-  .tc-area {
+  .step-name {
     font-weight: 800;
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
-  .tc-body {
+  .step-body {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
     gap: 12px;
     font-size: 13px;
     line-height: 1.55;
   }
-  .tc-box {
+  .step-box {
     background: var(--bg);
     border: 1px solid var(--soft);
     border-radius: 8px;
     padding: 10px 12px;
   }
-  .tc-box-label {
+  .step-box-label {
     font-size: 11px;
     font-weight: 800;
     color: var(--muted);
     margin-bottom: 4px;
-    text-transform: uppercase;
   }
-  .tc-controls {
+  .step-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -458,27 +503,22 @@
     background: var(--surface);
     color: var(--ink);
     border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 6px 13px;
+    font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
   }
-  .st-btn.active-PASS {
-    background: var(--pass);
-    border-color: var(--pass);
+  .st-btn.active-OK {
+    background: var(--ok);
+    border-color: var(--ok);
     color: #FFFFFF;
   }
-  .st-btn.active-FAIL {
-    background: var(--fail);
-    border-color: var(--fail);
+  .st-btn.active-ISSUE {
+    background: var(--issue);
+    border-color: var(--issue);
     color: #FFFFFF;
   }
-  .st-btn.active-BLOCKED {
-    background: var(--block);
-    border-color: var(--block);
-    color: #FFFFFF;
-  }
-  .tc-memo {
+  .step-memo {
     flex: 1;
     min-width: 220px;
     border: 1px solid var(--line);
@@ -488,22 +528,10 @@
     color: var(--ink);
     background: var(--surface);
   }
-  .info-banner {
-    background: #FFF9EB;
-    border: 1px solid #F0D290;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    line-height: 1.6;
-  }
   .section-heading {
     font-size: 16px;
     font-weight: 800;
     margin: 22px 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .routes-grid {
     display: grid;
@@ -541,68 +569,6 @@
     color: var(--muted);
     margin: 0;
   }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .filter-btn {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .filter-btn.active {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #FFFFFF;
-  }
-  .table-wrap {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow-x: auto;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    min-width: 720px;
-  }
-  thead {
-    background: var(--soft);
-  }
-  th, td {
-    text-align: left;
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--soft);
-    vertical-align: top;
-    line-height: 1.5;
-  }
-  th {
-    font-weight: 800;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .fixed-pill {
-    display: inline-block;
-    background: var(--pass-bg);
-    color: var(--pass);
-    border: 1px solid #B7DEC2;
-    border-radius: 999px;
-    padding: 2px 9px;
-    font-size: 11.5px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
   .footer-bar {
     margin-top: 28px;
     padding-top: 14px;
@@ -615,8 +581,11 @@
     color: var(--muted);
   }
   @media (max-width: 1024px) {
-    .steps-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .qr-card {
+      grid-template-columns: 196px 1fr;
+    }
+    .qr-steps {
+      grid-template-columns: 1fr;
     }
     .routes-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -634,7 +603,13 @@
     .deck-panel, .deck-frame {
       height: calc(100vh - 96px);
     }
-    .steps-grid, .routes-grid, .tc-body {
+    .qr-card {
+      grid-template-columns: 1fr;
+    }
+    .qr-box {
+      width: 100%;
+    }
+    .routes-grid, .step-body {
       grid-template-columns: 1fr;
     }
     .hero-box h1 {
@@ -654,12 +629,11 @@
     <div class="nav-left" role="tablist" aria-label="Main Navigation">
       <div class="brand-mark">
         <span class="brand-dot">FD</span>
-        <span id="brandTitle">피두 두리 2차 QA</span>
+        <span id="brandTitle">피두 두리 테스트 안내</span>
       </div>
-      <button type="button" class="nav-tab active" data-tab="deck" id="tabDeck" role="tab" aria-selected="true">서비스 전체 브리핑</button>
-      <button type="button" class="nav-tab" data-tab="guide" id="tabGuide" role="tab" aria-selected="false">2차 테스트 진행 방법</button>
-      <button type="button" class="nav-tab" data-tab="routes" id="tabRoutes" role="tab" aria-selected="false">실운영 서비스 바로가기</button>
-      <button type="button" class="nav-tab" data-tab="qa1" id="tabQa1" role="tab" aria-selected="false">1차 QA 수정 현황</button>
+      <button type="button" class="nav-tab active" data-tab="deck" id="tabDeck" role="tab" aria-selected="true">서비스 소개 & 테스트 안내</button>
+      <button type="button" class="nav-tab" data-tab="start" id="tabStart" role="tab" aria-selected="false">테스트 시작(QR) & 체크리스트</button>
+      <button type="button" class="nav-tab" data-tab="routes" id="tabRoutes" role="tab" aria-selected="false">실운영 서비스 바로 열기</button>
     </div>
     <div class="nav-right">
       <div class="lang-toggle" role="group" aria-label="Language toggle">
@@ -671,28 +645,48 @@
   </header>
 
   <main class="main-wrap">
-    <section id="panel-deck" class="panel deck-panel active" aria-label="Service Overview Deck">
-      <iframe id="deckFrame" class="deck-frame" title="Feedoo DooRi Interactive Briefing Deck"></iframe>
+    <section id="panel-deck" class="panel deck-panel active" aria-label="Service and Test Guide Deck">
+      <iframe id="deckFrame" class="deck-frame" title="Feedoo DooRi Test Guide Deck"></iframe>
     </section>
 
-    <section id="panel-guide" class="panel" aria-label="Stage 2 Test Guide and Checklist">
+    <section id="panel-start" class="panel" aria-label="Start via QR and Checklist">
       <div class="content-wrap">
         <div class="hero-box">
           <div>
-            <span class="hero-tag" id="guideTag">본사 및 진재희 담당자 전용</span>
-            <h1 id="guideTitle">2차 교차 테스트 진행 방법 및 체크리스트</h1>
-            <p id="guideSub">아래 5단계 절차에 따라 iOS Safari, 카카오 인앱, PC 브라우저 3환경에서 S2-01~S2-14 항목을 점검합니다.</p>
+            <span class="hero-tag" id="startTag">본사 및 진재희 담당자용</span>
+            <h1 id="startTitle">실사용자처럼 시작하고 6단계만 따라 해 보세요</h1>
+            <p id="startSub">스마트폰 카메라로 아래 QR 코드를 스캔해 카카오톡 채널로 입장한 뒤, 보호자 순서대로 불편한 점만 체크하시면 됩니다.</p>
           </div>
-          <div class="hero-meta" id="guideMeta"></div>
+          <div class="hero-meta" id="startMeta"></div>
         </div>
 
-        <div class="steps-grid" id="stepsGrid"></div>
+        <section class="qr-card" aria-label="KakaoTalk @feedoocare QR Code">
+          <div class="qr-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="KakaoTalk @feedoocare QR Code" id="kakaoQrSvg"><rect width="37" height="37" fill="#FFFFFF"/><path d="M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM23,7h1v1h-1zM24,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM19,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM22,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM16,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM12,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM32,13h1v1h-1zM5,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM22,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM4,15h1v1h-1zM6,15h1v1h-1zM8,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM29,15h1v1h-1zM31,15h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM14,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM13,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM32,17h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM21,18h1v1h-1zM24,18h1v1h-1zM25,18h1v1h-1zM26,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM8,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM18,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM31,19h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM20,20h1v1h-1zM23,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM15,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM28,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM30,22h1v1h-1zM4,23h1v1h-1zM6,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM17,23h1v1h-1zM19,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM31,23h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM19,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM32,24h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM13,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM31,27h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM20,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM24,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM12,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM21,31h1v1h-1zM22,31h1v1h-1zM24,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM31,31h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM12,32h1v1h-1zM15,32h1v1h-1zM17,32h1v1h-1zM18,32h1v1h-1zM19,32h1v1h-1zM26,32h1v1h-1zM28,32h1v1h-1zM29,32h1v1h-1zM30,32h1v1h-1z" fill="#000000"/></svg>
+            <span class="qr-handle">@feedoocare</span>
+          </div>
+          <div class="qr-info">
+            <h2 id="qrHeading">카카오톡 채널 @feedoocare 바로 추가하기</h2>
+            <p id="qrSub">스마트폰 기본 카메라로 왼쪽 QR 코드를 비추면 피두 두리 카카오톡 채널이 열립니다. PC에서 보신다면 아래 버튼으로 웹 화면을 바로 여실 수 있습니다.</p>
+            <div class="qr-steps" id="qrSteps"></div>
+            <div class="qr-actions">
+              <a class="btn-primary" id="qrKakaoLink" href="https://pf.kakao.com/_ZHxfDX" target="_blank" rel="noopener noreferrer">카카오톡 채널 열기</a>
+              <a class="btn-secondary" id="qrWebLink" href="https://feedookorea.com/care/about/" target="_blank" rel="noopener noreferrer">PC/모바일 웹 열기</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="focus-strip">
+          <strong id="focusTitle">중점적으로 봐 주실 4가지</strong>
+          <div class="focus-pills" id="focusPills"></div>
+        </div>
 
         <div class="progress-card">
           <div class="progress-top">
             <div class="progress-stats" id="progressStats"></div>
             <div class="toolbar-btns">
               <button type="button" class="btn-primary" id="copyReportBtn">테스트 결과 전체 복사</button>
+              <button type="button" class="btn-secondary" id="copyTgTemplateBtn">텔레그램 제보 양식 복사</button>
               <button type="button" class="btn-secondary" id="resetChecklistBtn">초기화</button>
               <span class="toast-msg" id="copyToast" aria-live="polite"></span>
             </div>
@@ -704,49 +698,24 @@
 
         <div class="checklist-grid" id="checklistGrid"></div>
 
-        <footer class="footer-bar" id="footerGuide"></footer>
+        <footer class="footer-bar" id="footerStart"></footer>
       </div>
     </section>
 
-    <section id="panel-routes" class="panel" aria-label="Live Service Explorer">
+    <section id="panel-routes" class="panel" aria-label="Open Live Service">
       <div class="content-wrap">
         <div class="hero-box">
           <div>
-            <span class="hero-tag" id="routesTag">실운영 15개 경로</span>
-            <h1 id="routesTitle">피두 두리 실운영 서비스 바로가기</h1>
-            <p id="routesSub">모든 카드는 새 탭으로 열리며 HTTP 200 실운영 경로(https://feedookorea.com)에 직접 연결됩니다.</p>
+            <span class="hero-tag" id="routesTag">실운영 바로가기</span>
+            <h1 id="routesTitle">피두 두리 주요 화면 바로 열기</h1>
+            <p id="routesSub">아래 카드를 누르면 새 탭에서 실제 운영 중인 피두 두리 화면(https://feedookorea.com)이 바로 열립니다.</p>
           </div>
           <div class="hero-meta" id="routesMeta"></div>
         </div>
 
-        <div class="info-banner" id="kakaoBanner"></div>
         <div id="routesContainer"></div>
 
         <footer class="footer-bar" id="footerRoutes"></footer>
-      </div>
-    </section>
-
-    <section id="panel-qa1" class="panel" aria-label="Stage 1 QA Fixes">
-      <div class="content-wrap">
-        <div class="hero-box">
-          <div>
-            <span class="hero-tag" id="qa1Tag">1단계 ADB 조치 완료</span>
-            <h1 id="qa1Title">1차 QA 결함 15건 수정 현황</h1>
-            <p id="qa1Sub">Galaxy S9+ 실기기 검증에서 확인된 QA1-001~QA1-015(Blocker 7건, Major 4건, Minor 4건)의 조치 결과입니다.</p>
-          </div>
-          <div class="hero-meta" id="qa1Meta"></div>
-        </div>
-
-        <div class="filter-bar" id="qa1FilterBar"></div>
-
-        <div class="table-wrap">
-          <table>
-            <thead id="qa1Thead"></thead>
-            <tbody id="qa1Tbody"></tbody>
-          </table>
-        </div>
-
-        <footer class="footer-bar" id="footerQa1"></footer>
       </div>
     </section>
   </main>
@@ -757,262 +726,192 @@ const DECK_URLS = {
   en: "https://iasoforest.com/feedoo-doori-hq-test-en/"
 };
 
-const STORAGE_LANG = "feedoo_hq_test_lang_v1";
-const STORAGE_STATE = "feedoo_hq_test_s2_state_v1";
+const STORAGE_LANG = "feedoo_hq_test_lang_v2";
+const STORAGE_STATE = "feedoo_hq_test_steps_state_v2";
 
 const I18N = {
   ko: {
-    brand: "피두 두리 2차 QA",
+    brand: "피두 두리 테스트 안내",
     tabs: {
-      deck: "서비스 전체 브리핑",
-      guide: "2차 테스트 진행 방법",
-      routes: "실운영 서비스 바로가기",
-      qa1: "1차 QA 수정 현황"
+      deck: "서비스 소개 & 테스트 안내",
+      start: "테스트 시작(QR) & 체크리스트",
+      routes: "실운영 서비스 바로 열기"
     },
     openNew: "새 창 열기",
-    guideTag: "본사 및 진재희 담당자 전용",
-    guideTitle: "2차 교차 테스트 진행 방법 및 체크리스트",
-    guideSub: "아래 5단계 절차에 따라 iOS Safari, 카카오 인앱, PC 브라우저 3환경에서 S2-01~S2-14 항목을 점검합니다.",
-    guideMetaLines: [
-      "필수 접두어: 반려동물 이름 / 메모 / 앨범 캡션에 [QA_T2] 표기",
-      "제보 채널: 텔레그램 피두 지원 그룹 (-1005696998181)",
-      "제보 양식: [TC번호 / 기기 / 증상 / 스크린샷]"
+    startTag: "본사 및 진재희 담당자용",
+    startTitle: "실사용자처럼 시작하고 6단계만 따라 해 보세요",
+    startSub: "스마트폰 카메라로 아래 QR 코드를 스캔해 카카오톡 채널로 입장한 뒤, 보호자 순서대로 불편한 점만 체크하시면 됩니다.",
+    startMetaLines: [
+      "기록 표기: 반려동물 이름, 메모, 캡션에 [QA_T2] 입력",
+      "제보 채널: 텔레그램 피두 지원 그룹",
+      "제보 형식: [화면명 / 기기 / 증상 + 캡처]"
     ],
+    qrHeading: "카카오톡 채널 @feedoocare 바로 추가하기",
+    qrSub: "스마트폰 기본 카메라로 왼쪽 QR 코드를 비추면 피두 두리 카카오톡 채널이 열립니다. PC에서 보신다면 아래 버튼으로 웹 화면을 바로 여실 수 있습니다.",
+    qrKakaoBtn: "카카오톡 채널 열기",
+    qrWebBtn: "PC/모바일 웹 열기",
+    qrSteps: [
+      { n: "1단계", t: "QR 스캔 후 채널 추가", d: "스마트폰 카메라로 스캔하고 @feedoocare 채널을 추가합니다." },
+      { n: "2단계", t: "하단 메뉴로 입장", d: "하단 [식생활 점검 | 성장 앨범 | 고객 센터] 메뉴를 눌러 들어갑니다." },
+      { n: "3단계", t: "간편 로그인 후 시작", d: "카카오, 구글, 이메일 중 편한 방법으로 로그인하고 [QA_T2]를 붙입니다." }
+    ],
+    focusTitle: "중점적으로 봐 주실 4가지",
+    focusItems: ["막히는 구간", "버튼 겹침/잘림", "어색한 문구", "저장 오류"],
     copyBtn: "테스트 결과 전체 복사",
+    copyTgBtn: "텔레그램 제보 양식 복사",
     copied: "클립보드에 복사되었습니다.",
-    copyFail: "복사에 실패했습니다. 브라우저 권한을 확인하세요.",
+    copiedTg: "텔레그램 제보 양식이 복사되었습니다.",
+    copyFail: "복사에 실패했습니다. 브라우저 권한을 확인해 주세요.",
     resetBtn: "초기화",
     resetConfirm: "한 번 더 클릭하면 초기화됩니다",
     resetDone: "체크리스트를 초기화했습니다.",
-    doneLabel: "완료",
-    stepsLabel: "수행 절차",
-    expectedLabel: "합격 기준",
-    openUrlBtn: "테스트 열기",
-    memoPlaceholder: "관찰 내용, 기기 모델, 스크린샷 메모 입력...",
-    routesTag: "실운영 15개 경로",
-    routesTitle: "피두 두리 실운영 서비스 바로가기",
-    routesSub: "모든 카드는 새 탭으로 열리며 HTTP 200 실운영 경로(https://feedookorea.com)에 직접 연결됩니다.",
+    doneLabel: "진행",
+    okLabel: "정상",
+    issueLabel: "문제 발견",
+    doLabel: "따라 하기",
+    checkLabel: "확인 포인트",
+    openUrlBtn: "화면 열기",
+    memoPlaceholder: "사용 기기, 막힌 부분, 어색한 문구 등 자유롭게 메모...",
+    routesTag: "실운영 바로가기",
+    routesTitle: "피두 두리 주요 화면 바로 열기",
+    routesSub: "아래 카드를 누르면 새 탭에서 실제 운영 중인 피두 두리 화면(https://feedookorea.com)이 바로 열립니다.",
     routesMetaLines: [
-      "기준일: 2026-12-28 실운영 스냅샷",
-      "간편 로그인: 카카오 / 네이버 / 구글 / 이메일 (Apple 폴백)",
-      "주의: 테스트 기록에는 [QA_T2] 접두어 사용"
+      "작성 기준일: 2026-12-29",
+      "간편 로그인: 카카오 / 네이버 / 구글 / 이메일",
+      "테스트 기록에는 [QA_T2]를 붙여 주세요."
     ],
-    kakaoBannerTitle: "@feedoocare 카카오 1+3 고정 메뉴 점검 안내",
-    kakaoBannerBody: "카카오톡에서 @feedoocare 채널을 검색해 하단 1+3 고정 메뉴(식생활 점검 | 성장 앨범 | 고객 센터)로 인앱 웹뷰에 진입한 뒤, 우하단 '채팅방으로' 버튼 1탭 복귀가 정상 동작하는지 확인합니다.",
-    qa1Tag: "1단계 ADB 조치 완료",
-    qa1Title: "1차 QA 결함 15건 수정 현황",
-    qa1Sub: "Galaxy S9+ 실기기 검증에서 확인된 QA1-001~QA1-015(Blocker 7건, Major 4건, Minor 4건)의 조치 결과입니다.",
-    qa1MetaLines: [
-      "Blocker (S0): 7건 수정 완료",
-      "Major (S1): 4건 수정 완료",
-      "Minor (S2): 4건 수정 완료"
-    ],
-    qa1Headers: ["이슈 ID", "TC", "심각도", "화면", "초기 증상", "수정 결과", "상태"],
-    fixedText: "수정 완료",
-    allFilter: "전체 (15)",
-    footerLeft: "피두 두리 본사 2차 교차 테스트 통합 대시보드",
-    footerRight: "Feedoo Korea | 체크 상태는 현재 브라우저에 자동 저장됩니다.",
-    steps: [
-      { n: "STEP 01", t: "테스트 계정 및 접두어", d: "사전 지정 이메일/카카오 계정 사용. 반려동물 이름, 메모, 캡션에 [QA_T2] 접두어를 표기합니다." },
-      { n: "STEP 02", t: "3환경 순차 접속", d: "iOS Safari 실기기, 카카오 인앱(@feedoocare), PC Chrome/Edge 순서로 접속합니다." },
-      { n: "STEP 03", t: "체크리스트 14건 실행", d: "S2-01~S2-14 항목별 PASS, FAIL, BLOCKED 버튼을 선택하고 메모를 입력합니다." },
-      { n: "STEP 04", t: "텔레그램 지원 그룹 제보", d: "오류 발견 시 [TC번호 / 기기 / 증상 / 스크린샷] 형식으로 피두 지원 그룹에 올립니다." },
-      { n: "STEP 05", t: "수정 재확인 및 복사 보고", d: "조치 안내 후 재검증하고 상단 '테스트 결과 전체 복사' 버튼으로 결과를 제출합니다." }
-    ],
-    reportHeader: "[피두 두리 2차 교차 테스트 결과 보고]"
+    footerLeft: "피두 두리 본사 2차 테스트 안내서",
+    footerRight: "Feedoo Korea | 체크한 내용은 현재 브라우저에 자동 저장됩니다.",
+    reportHeader: "[피두 두리 2차 테스트 결과 공유]",
+    tgTemplate: "[화면명 / 기기 / 증상]\n- 화면명: \n- 사용 기기/브라우저: (예: 아이폰 Safari / 카톡 인앱 / PC Chrome)\n- 증상: \n- 스크린샷 첨부 여부: 첨부"
   },
   en: {
-    brand: "DooRi Stage 2 QA",
+    brand: "DooRi Test Guide",
     tabs: {
-      deck: "Service Overview Deck",
-      guide: "Stage 2 Test Guide & Checklist",
-      routes: "Live Service Explorer",
-      qa1: "Stage 1 QA Fixes"
+      deck: "Service & Test Guide Deck",
+      start: "Start via QR & Checklist",
+      routes: "Open Live Service"
     },
     openNew: "Open in New Tab",
-    guideTag: "For HQ Team & Jaehee Jin",
-    guideTitle: "Stage 2 Cross-Test Guide & Interactive Checklist",
-    guideSub: "Follow the 5 steps below to verify S2-01 to S2-14 across iOS Safari, Kakao in-app webview, and PC browsers.",
-    guideMetaLines: [
-      "Required prefix: Add [QA_T2] to pet name, notes, and captions",
-      "Bug channel: Telegram Feedoo Support Group (-1005696998181)",
-      "Report format: [TC ID / Device / Symptom / Screenshot]"
+    startTag: "For HQ Team & Jaehee Jin",
+    startTitle: "Start like a real owner and follow 6 simple steps",
+    startSub: "Scan the QR code below with your phone camera to add the KakaoTalk channel, then walk through the service like an everyday pet owner.",
+    startMetaLines: [
+      "Test tag: Add [QA_T2] to pet name, notes, and captions",
+      "Report channel: Telegram Feedoo Support Group",
+      "Format: [Screen / Device / Issue + Screenshot]"
     ],
+    qrHeading: "Add the @feedoocare KakaoTalk Channel",
+    qrSub: "Point your smartphone camera at the QR code on the left to open the Feedoo DooRi KakaoTalk channel. On PC, use the buttons below to open the live web page directly.",
+    qrKakaoBtn: "Open KakaoTalk Channel",
+    qrWebBtn: "Open Web Page",
+    qrSteps: [
+      { n: "STEP 1", t: "Scan QR & Add", d: "Scan with your phone camera and add the @feedoocare channel." },
+      { n: "STEP 2", t: "Tap Bottom Menu", d: "Open via [Meal Check | Growth Album | Support] at the bottom." },
+      { n: "STEP 3", t: "Sign In & Tag", d: "Log in with Kakao, Google, or email and add [QA_T2] to test entries." }
+    ],
+    focusTitle: "4 Things to Focus On",
+    focusItems: ["Stuck moments", "Button overlap or clipping", "Awkward wording", "Save errors"],
     copyBtn: "Copy Test Report",
+    copyTgBtn: "Copy Telegram Template",
     copied: "Test report copied to clipboard.",
+    copiedTg: "Telegram report template copied.",
     copyFail: "Copy failed. Please check browser clipboard permissions.",
     resetBtn: "Reset",
     resetConfirm: "Click again to confirm reset",
     resetDone: "Checklist has been reset.",
-    doneLabel: "Done",
-    stepsLabel: "Steps",
-    expectedLabel: "Pass Criteria",
-    openUrlBtn: "Open Test URL",
-    memoPlaceholder: "Enter device model, observations, screenshot note...",
-    routesTag: "15 Live Routes",
-    routesTitle: "Live Service Explorer",
-    routesSub: "Every card opens in a new tab pointing directly to HTTP 200 live routes on https://feedookorea.com.",
+    doneLabel: "Progress",
+    okLabel: "OK",
+    issueLabel: "Issue Found",
+    doLabel: "What to Do",
+    checkLabel: "What to Check",
+    openUrlBtn: "Open Page",
+    memoPlaceholder: "Device model, where you got stuck, awkward wording...",
+    routesTag: "Live Shortcuts",
+    routesTitle: "Open Live Feedoo DooRi Pages",
+    routesSub: "Every card opens the live Feedoo DooRi service (https://feedookorea.com) directly in a new tab.",
     routesMetaLines: [
-      "Snapshot date: 2026-12-28 live server",
-      "Sign-in: Kakao / Naver / Google / Email (Apple fallback)",
-      "Note: Use [QA_T2] prefix on all test entries"
+      "Updated: 2026-12-29",
+      "Sign-in: Kakao / Naver / Google / Email",
+      "Please tag test records with [QA_T2]."
     ],
-    kakaoBannerTitle: "@feedoocare Kakao 1+3 Fixed Menu Check",
-    kakaoBannerBody: "Open @feedoocare in KakaoTalk, tap the bottom 1+3 fixed menu (Meal Check | Growth Album | Support) to enter the in-app webview, and confirm the bottom-right return button brings you back to the chat room in one tap.",
-    qa1Tag: "Stage 1 ADB Complete",
-    qa1Title: "Stage 1 QA Fixes (15 Resolved Items)",
-    qa1Sub: "Resolution summary for QA1-001 through QA1-015 identified during Galaxy S9+ real-device testing (7 Blocker, 4 Major, 4 Minor).",
-    qa1MetaLines: [
-      "Blocker (S0): 7 resolved",
-      "Major (S1): 4 resolved",
-      "Minor (S2): 4 resolved"
-    ],
-    qa1Headers: ["Issue ID", "TC", "Severity", "Screen", "Initial Symptom", "Fix Summary", "Status"],
-    fixedText: "Fixed",
-    allFilter: "All (15)",
-    footerLeft: "Feedoo DooRi HQ Stage 2 Cross-Test Dashboard",
-    footerRight: "Feedoo Korea | Checklist progress is auto-saved in this browser.",
-    steps: [
-      { n: "STEP 01", t: "Account & Prefix", d: "Use your assigned test account and tag every pet name, note, and caption with [QA_T2]." },
-      { n: "STEP 02", t: "Open 3 Environments", d: "Test sequentially on iOS Safari, Kakao in-app (@feedoocare), and PC Chrome or Edge." },
-      { n: "STEP 03", t: "Run 14 Checklist Items", d: "Mark each S2-01 to S2-14 item as PASS, FAIL, or BLOCKED with brief notes." },
-      { n: "STEP 04", t: "Report in Telegram", d: "Post bugs to the Feedoo support group using [TC ID / Device / Symptom / Screenshot]." },
-      { n: "STEP 05", t: "Retest & Copy Report", d: "Verify fixes, then click 'Copy Test Report' above to share your full results." }
-    ],
-    reportHeader: "[Feedoo DooRi Stage 2 Cross-Test Report]"
+    footerLeft: "Feedoo DooRi HQ Stage 2 Test Guide",
+    footerRight: "Feedoo Korea | Your checklist progress is saved in this browser.",
+    reportHeader: "[Feedoo DooRi Stage 2 Test Results]",
+    tgTemplate: "[Screen / Device / Issue]\n- Screen: \n- Device / Browser: (e.g., iPhone Safari / Kakao In-App / PC Chrome)\n- Issue: \n- Screenshot attached: Yes"
   }
 };
 
-const S2_ITEMS = [
+const TEST_STEPS = [
   {
-    id: "S2-01", sev: "Blocker", url: "https://feedookorea.com/care/about/",
-    ko: { area: "iOS Safari 실기기 E2E", steps: "iOS Safari 실기기에서 로그인 -> 식사기록 -> 앨범 -> AI상담 -> 계산기 E2E 수행 (HEIC/JPG 업로드 및 100dvh 하단 버튼 점검)", exp: "전 화면 키보드 가림/버튼 잘림 0건, 사진 업로드 정상" },
-    en: { area: "iOS Safari Real-Device E2E", steps: "Run login -> meal log -> gallery -> AI chat -> calculator on iPhone Safari (check HEIC/JPG upload and 100dvh bottom buttons)", exp: "Zero keyboard overlap or clipped buttons, smooth upload" }
+    id: "step-1", num: "01", url: "https://feedookorea.com/care/about/",
+    ko: { name: "첫 입장 및 간편 로그인", do: "소개 화면을 살펴보고, 카카오/구글/이메일 중 편한 방법으로 로그인해 봅니다.", chk: "설명이 한눈에 이해되는지, 버튼이 눌리고 로그인 화면으로 매끄럽게 넘어가는지 확인합니다." },
+    en: { name: "First Visit & Easy Login", do: "Read the intro page and sign in using Kakao, Google, or email.", chk: "Check if the intro is clear and login buttons move smoothly to the next screen." }
   },
   {
-    id: "S2-02", sev: "Blocker", url: "https://feedookorea.com/care/",
-    ko: { area: "카카오 인앱 (@feedoocare)", steps: "@feedoocare 1+3 메뉴 진입 -> 인앱 웹뷰 화면 이동 -> 우하단 '채팅방으로' 1탭 복귀 확인", exp: "1+3 동선 정상 연결, 인앱 웹뷰 렌더링 및 채팅방 복귀 정상" },
-    en: { area: "Kakao In-App (@feedoocare)", steps: "Enter via @feedoocare 1+3 menu -> navigate in-app webview -> tap bottom-right return-to-chat button", exp: "Smooth 1+3 navigation and 1-tap return to chat room" }
+    id: "step-2", num: "02", url: "https://feedookorea.com/care/",
+    ko: { name: "내 아이 등록 및 식사 기록", do: "반려동물 이름 앞에 [QA_T2]를 붙여 등록하고, 사진이나 타이머로 식사 기록을 1~2회 저장합니다.", chk: "저장 오류가 나지 않는지, 저장 후 7일 그래프와 기록 목록에 바로 보이는지 확인합니다." },
+    en: { name: "Add Pet & Log a Meal", do: "Register a pet prefixed with [QA_T2] and save 1 to 2 meal logs using a photo or timer.", chk: "Confirm there are no save errors and logs show up in the 7-day chart right away." }
   },
   {
-    id: "S2-03", sev: "Major", url: "https://feedookorea.com/care/about/",
-    ko: { area: "PC Chrome/Edge 반응형", steps: "PC 1440px 환경에서 /care/about/, /care/, /care/history/, /care/gallery/, /care/chat/, /care/tools/portion/ 순차 점검", exp: "반응형 정렬 정상, 가로 넘침 0건, 폰트 가독성 양호" },
-    en: { area: "PC Chrome/Edge Responsive", steps: "Check /care/about/, /care/, /care/history/, /care/gallery/, /care/chat/, /care/tools/portion/ at 1440px width", exp: "Clean alignment, zero horizontal overflow, readable type" }
+    id: "step-3", num: "03", url: "https://feedookorea.com/care/gallery/",
+    ko: { name: "성장 앨범 사진 올리기/수정/공유", do: "사진을 앨범에 올리고 한 줄 캡션을 고친 뒤, 공유 링크를 열어 봅니다.", chk: "사진 업로드가 잘 되는지, 캡션 수정과 공유 화면에서 어색하거나 잘린 부분이 없는지 봅니다." },
+    en: { name: "Growth Album Upload, Edit & Share", do: "Upload a photo to the album, edit its caption, and preview the share link.", chk: "Verify upload works smoothly and captions or buttons display cleanly." }
   },
   {
-    id: "S2-04", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { area: "실사진 식사 기록 2회", steps: "실제 반려견 식사 전/후 사진으로 식사 기록 2회 저장 후 7일 그래프 반영 확인", exp: "실사진 2회 정상 저장, 그래프 수치/날짜 일치" },
-    en: { area: "Real-Photo Meal Log (x2)", steps: "Save 2 real before/after meal photo logs and confirm both appear on the 7-day trend chart", exp: "Both logs saved properly with matching dates and values" }
+    id: "step-4", num: "04", url: "https://feedookorea.com/care/chat/",
+    ko: { name: "두리 AI 질문 및 음식 안전 확인", do: "평소 궁금한 급여 질문을 해 보고, 음식 안전 화면에서 포도나 초콜릿을 검색해 봅니다.", chk: "답변이 이해하기 쉬운지, 위험한 음식에 경고가 잘 나오는지, 어색한 문구가 없는지 봅니다." },
+    en: { name: "DooRi AI Chat & Food Safety", do: "Ask a daily feeding question and search grapes or chocolate in the food safety scanner.", chk: "Check that answers read naturally and toxic food warnings are clear." }
   },
   {
-    id: "S2-05", sev: "Major", url: "https://feedookorea.com/care/chat/",
-    ko: { area: "앨범 + AI 상담 3건", steps: "앨범 업로드/공유 1건 + 실제 보호자 질문 3건(일반/식재료/건강고민) AI 상담 수행", exp: "앨범 정상 및 AI 상담 3건 자연스러운 응답, 안전 가드레일 유지" },
-    en: { area: "Gallery + AI Chat (x3)", steps: "Upload and share 1 album photo, then ask 3 owner questions (general, ingredient, concern) in AI chat", exp: "Gallery works and AI replies safely with disclaimers active" }
+    id: "step-5", num: "05", url: "https://feedookorea.com/care/tools/portion/",
+    ko: { name: "급여량 및 식기 계산기", do: "체중과 식습관 정보를 입력해 적정 급여량과 추천 식기 결과를 확인합니다.", chk: "입력이 쉬운지, 결과가 막히지 않고 바로 나오며 이해하기 쉬운지 확인합니다." },
+    en: { name: "Portion & Bowl Calculator", do: "Enter pet weight and eating habits to see daily portion and bowl recommendations.", chk: "Make sure inputs feel smooth and results are easy to read." }
   },
   {
-    id: "S2-06", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { area: "카피/금지어/외부CDN 점검", steps: "전 화면에서 피두 코리아 표기, 괄호 병기 금지, 금지어 및 외부 CDN/innerHTML 0건, 3단 메뉴명 일치 확인", exp: "금지어/오탈자/외부 CDN 0건, 3단 메뉴(식생활 점검 | 성장 앨범 | 고객 센터) 일치" },
-    en: { area: "Copy, Banned Terms & CDN", steps: "Check Feedoo Korea naming, zero banned/old terms, zero external CDN or innerHTML issues, and 3-tab labels", exp: "Zero banned terms or typos, 3-tab navigation matches spec" }
-  },
-  {
-    id: "S2-07", sev: "Major", url: "https://feedookorea.com/care/register/",
-    ko: { area: "관리자 네이버 로그인", steps: "관리자 계정으로 네이버 로그인 연동 및 검수 상태 확인 (심사 지연 시 BLOCKED 분리 기록)", exp: "네이버 로그인 정상 또는 심사 지연 시 BLOCKED(외부심사) 분리" },
-    en: { area: "Admin Naver OAuth Check", steps: "Verify Naver sign-in status with admin account (if external review is pending, mark BLOCKED separately)", exp: "Naver OAuth works or marked BLOCKED (external review)" }
-  },
-  {
-    id: "S2-08", sev: "Major", url: "https://feedookorea.com/care/history/",
-    ko: { area: "다두 전환 분리", steps: "테스트 계정 1개에 반려견 2마리 등록 후 각각 기록/앨범 저장 및 상단 칩 전환 확인", exp: "반려견별 기록/앨범/그래프 완전 분리 표시" },
-    en: { area: "Multi-Pet Separation", steps: "Register 2 pets under 1 account, save logs/photos for each, and switch using top pet chips", exp: "Logs, gallery photos, and charts stay strictly separated" }
-  },
-  {
-    id: "S2-09", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { area: "네트워크 복구", steps: "업로드/상담 중 저속 또는 일시 끊김 유발 후 재시도 확인", exp: "무한 로딩 고착 없이 재시도 안내 표시, 복구 후 정상 저장" },
-    en: { area: "Network Recovery", steps: "Throttle or briefly drop connection during upload or chat, then retry", exp: "Shows retry message instead of infinite spinner; saves after recovery" }
-  },
-  {
-    id: "S2-10", sev: "Blocker", url: "https://feedookorea.com/care/gallery/",
-    ko: { area: "타인 권한 격리", steps: "팀원 A의 사진/식사기록 API URL을 팀원 B 세션으로 직접 호출", exp: "HTTP 403/404 차단, 타인 데이터 노출 0건" },
-    en: { area: "Cross-User Access Isolation", steps: "Call member A's gallery or meal API URL using member B's session", exp: "Blocked with HTTP 403/404 and zero data leakage" }
-  },
-  {
-    id: "S2-11", sev: "Minor", url: "https://feedookorea.com/care/terms/",
-    ko: { area: "약관/개인정보처리방침", steps: "푸터 및 동의 화면에서 /care/terms/, /care/privacy/ 열람 확인", exp: "HTTP 200 정상 표시, 사업자 정보 최신 일치" },
-    en: { area: "Terms & Privacy Pages", steps: "Open /care/terms/ and /care/privacy/ from footer and consent screens", exp: "Both return HTTP 200 with up-to-date legal details" }
-  },
-  {
-    id: "S2-12", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { area: "텔레그램 제보 루프", steps: "팀원이 피두 지원 그룹(-1005696998181)에 테스트 제보 1건 작성 -> bot:피두 및 ops.db 적재 확인", exp: "권한 오류 없이 즉시 수신 및 원장 기록, 수정 -> 재검증 루프 정상" },
-    en: { area: "Telegram Bug Report Loop", steps: "Post 1 test report to Feedoo Support Group (-1005696998181) and confirm bot ingestion", exp: "Received without permission error and logged to ops.db" }
-  },
-  {
-    id: "S2-13", sev: "Blocker", url: "https://feedookorea.com/admin/care-kpi",
-    ko: { area: "관리자 KPI 공개망 차단", steps: "공개망(모바일 LTE/외부 PC)에서 /admin/care-kpi, /admin/care-kpi.json 접속 후 내부망(Tailscale) 비교", exp: "공개망 404 차단(정보 노출 0건), 내부망에서만 비식별 KPI 정상 노출" },
-    en: { area: "Admin KPI Public Block", steps: "Access /admin/care-kpi and .json on public LTE/PC, then compare on internal Tailscale network", exp: "HTTP 404 on public internet; visible only on internal network" }
-  },
-  {
-    id: "S2-14", sev: "Major", url: "https://feedookorea.com/care/about/",
-    ko: { area: "기술 규율 및 가로 넘침", steps: "전 페이지 금지어, 외부 CDN, innerHTML 0건 및 390px/1440px 가로 넘침 확인", exp: "금지어/CDN/innerHTML 0건, 모바일/PC 가로 넘침 0건" },
-    en: { area: "Tech Hygiene & Overflow", steps: "Verify zero banned words, external CDNs, innerHTML issues, and zero overflow at 390px and 1440px", exp: "Zero violations and zero horizontal overflow" }
+    id: "step-6", num: "06", url: "https://feedookorea.com/care/about/",
+    ko: { name: "카톡 인앱 / 모바일 / PC 화면 확인", do: "카카오톡 인앱(@feedoocare), 스마트폰 브라우저, PC 화면에서 각각 열어 봅니다.", chk: "화면이 옆으로 밀리거나 버튼이 겹치고 잘리는 곳, 채팅방 복귀가 불편한 곳이 없는지 봅니다." },
+    en: { name: "Kakao In-App / Phone / PC Layout", do: "Open the service in KakaoTalk in-app (@feedoocare), phone browser, and PC browser.", chk: "Look for overlapping or clipped buttons, horizontal scrolling, or awkward return navigation." }
   }
 ];
 
 const LIVE_GROUPS = [
   {
-    ko: "온보딩 및 핵심 여정 (6개)",
-    en: "Onboarding & Core Journey (6)",
+    ko: "시작 및 기록 화면",
+    en: "Start & Daily Logging",
     items: [
-      { path: "/care/about/", ko: ["피두 두리 소개 (공개 SSR)", "로그인 없이 서비스 가치와 5개 액션 버튼 확인"], en: ["About DooRi (Public SSR)", "No-login overview page with 5 quick action buttons"] },
-      { path: "/care/", ko: ["식생활 점검 메인", "핵심 식사 기록 및 일일 점검 홈"], en: ["Meal Check Home", "Primary daily check-in and meal logging hub"] },
-      { path: "/care/register/", ko: ["5종 간편 로그인 및 등록", "카카오/네이버/구글/이메일 로그인 및 반려동물 등록"], en: ["5-Method Auth & Pet Setup", "Kakao, Naver, Google, Email sign-in and pet profile"] },
-      { path: "/care/history/", ko: ["7일 그래프 및 이력", "식사 기록 추이 그래프와 다두 칩 전환"], en: ["7-Day Chart & History", "Trend graphs, meal history, and multi-pet switching"] },
-      { path: "/care/gallery/", ko: ["영구 사진첩 (100장)", "WebP 보관, 캡션 편집, 공유 링크 생성/해제"], en: ["Permanent Gallery (100)", "WebP photo album, captions, share links and delete"] },
-      { path: "/care/photo-guide/", ko: ["촬영 가이드 및 동전 보정", "500원 동전 1회 보정 및 사진 품질 안내"], en: ["Photo Guide & Calibration", "500-KRW coin bowl calibration and photo tips"] }
+      { path: "/care/about/", ko: ["피두 두리 소개", "로그인 없이 서비스 전체를 한눈에 살펴보는 화면"], en: ["About DooRi", "Public overview page without login"] },
+      { path: "/care/", ko: ["식생활 점검 홈", "오늘의 식사 기록을 남기는 메인 화면"], en: ["Meal Check Home", "Main screen for daily meal logs"] },
+      { path: "/care/register/", ko: ["간편 로그인 및 아이 등록", "카카오, 네이버, 구글, 이메일 로그인과 반려동물 등록"], en: ["Sign-In & Pet Setup", "Easy login and pet profile registration"] },
+      { path: "/care/history/", ko: ["7일 그래프 및 기록 목록", "최근 식사량과 속도 변화를 그래프로 확인"], en: ["7-Day Chart & History", "View meal trends and past records"] },
+      { path: "/care/gallery/", ko: ["성장 앨범", "사진 영구 보관, 캡션 수정 및 공유 링크 관리"], en: ["Growth Album", "Permanent photo album, captions, and sharing"] },
+      { path: "/care/photo-guide/", ko: ["촬영 가이드", "정확한 식사 사진 촬영 및 동전 보정 안내"], en: ["Photo Guide", "Simple tips for meal photos and calibration"] }
     ]
   },
   {
-    ko: "AI 상담, 도구 및 리워드 (6개)",
-    en: "AI Chat, Tools & Referral (6)",
+    ko: "AI 상담, 도구 및 선물",
+    en: "AI Chat, Tools & Rewards",
     items: [
-      { path: "/care/chat/", ko: ["두리 AI 상담", "안전 가드레일 및 의료 한계 고지 적용 식생활 상담"], en: ["DooRi AI Chat", "Guarded diet Q&A with permanent medical disclaimers"] },
-      { path: "/care/tools/food-scanner/", ko: ["음식 안전 스캐너", "식재료 독성 경고 및 정제 안전 DB 조회"], en: ["Food Safety Scanner", "Toxic ingredient warnings from cleaned safety DB"] },
-      { path: "/care/clinics/", ko: ["주변 동물병원/약국", "27,041건 DB 기반 응급/인근 병원 연결"], en: ["Nearby Vet Clinics", "Emergency clinic lookup backed by 27,041 rows"] },
-      { path: "/care/tools/portion/", ko: ["4단계 식기/급여량 계산기", "체중/식습관 기반 급여량과 고양이 대기자(FD-16)"], en: ["4-Step Portion Calculator", "Bowl and portion sizing plus cat waitlist (FD-16)"] },
-      { path: "/care/tools/wellness/", ko: ["건강/산책 지수", "반려견 일상 건강 및 산책 컨디션 도구"], en: ["Wellness & Walk Index", "Daily pet wellness and walk condition tool"] },
-      { path: "/care/referral/", ko: ["친구 초대 스탬프", "3명 초대 메가커피 리워드 원장(DOORI_MEGA_50)"], en: ["Referral Stamp Board", "3-friend Mega Coffee reward ledger (DOORI_MEGA_50)"] }
+      { path: "/care/chat/", ko: ["두리 AI 상담", "궁금한 식생활 고민을 편하게 묻는 상담 화면"], en: ["DooRi AI Chat", "Friendly Q&A for everyday feeding questions"] },
+      { path: "/care/tools/food-scanner/", ko: ["음식 안전 확인", "포도, 초콜릿 등 먹어도 되는 음식인지 바로 검색"], en: ["Food Safety Check", "Check whether foods like grapes or chocolate are safe"] },
+      { path: "/care/clinics/", ko: ["주변 동물병원/약국", "근처 병원과 응급 진료처를 찾는 화면"], en: ["Nearby Vet Clinics", "Find nearby veterinary clinics and pharmacies"] },
+      { path: "/care/tools/portion/", ko: ["급여량/식기 계산기", "체중과 식습관에 맞는 급여량 및 식기 추천"], en: ["Portion & Bowl Finder", "Recommended daily portions and slow-bowl size"] },
+      { path: "/care/tools/wellness/", ko: ["건강/산책 지수", "오늘의 컨디션과 산책 지수 확인"], en: ["Wellness & Walk Index", "Daily pet wellness and walk tips"] },
+      { path: "/care/referral/", ko: ["친구 초대 선물", "친구 3명 초대 시 메가커피 선물 스탬프 확인"], en: ["Invite Rewards", "Track 3 friend invites for a Mega Coffee reward"] }
     ]
   },
   {
-    ko: "크기 찾기 및 법정 고지 (3개)",
-    en: "Sizing & Legal Pages (3)",
+    ko: "크기 찾기 및 약관",
+    en: "Bowl Sizing & Legal",
     items: [
-      { path: "/size-calc/", ko: ["맞춤 식기 크기 찾기", "공개 진입용 식기 사이즈 추천 도구"], en: ["Bowl Size Finder", "Public-facing bowl size recommendation calculator"] },
-      { path: "/care/terms/", ko: ["서비스 이용약관", "최신 이용약관 및 운영 기준 고지"], en: ["Terms of Service", "Updated terms and usage policy page"] },
-      { path: "/care/privacy/", ko: ["개인정보처리방침", "수집 항목, 보관 기간 및 파기 안내"], en: ["Privacy Policy", "Data collection, retention, and deletion disclosures"] }
+      { path: "/size-calc/", ko: ["맞춤 식기 크기 찾기", "우리 아이에게 맞는 피두 슬로우 식기 크기 추천"], en: ["Bowl Size Finder", "Find the right Feedoo slow-bowl size"] },
+      { path: "/care/terms/", ko: ["이용약관", "서비스 이용 규칙 안내"], en: ["Terms of Service", "Service usage terms"] },
+      { path: "/care/privacy/", ko: ["개인정보처리방침", "개인정보 수집 및 보호 안내"], en: ["Privacy Policy", "Data handling and privacy policy"] }
     ]
   }
 ];
 
-const QA1_ISSUES = [
-  { id: "QA1-001", tc: "TC-01C", sev: "Blocker", scr: "/care/register/", ko: ["구글 로그인 redirect_uri_mismatch", "OAuth 리디렉션 URI 정합화 완료"], en: ["Google OAuth redirect_uri_mismatch", "Aligned OAuth redirect URI and verified live"] },
-  { id: "QA1-002", tc: "TC-01E", sev: "Blocker", scr: "/care/history/", ko: ["비회원 급여 기록이 로그인 후 계정에 미병합", "로그인 직후 merge-local 자동 병합 적용"], en: ["Guest meal logs not merged on login", "Enabled auto merge-local upon sign-in"] },
-  { id: "QA1-003", tc: "TC-04D", sev: "Blocker", scr: "/care/tools/food-scanner/", ko: ["성분 스캐너에 의료 한계 고지 없음", "상시 의료 한계 고지 문구 반영 완료"], en: ["Missing medical disclaimer on scanner", "Added permanent medical disclaimer banner"] },
-  { id: "QA1-004", tc: "TC-04G", sev: "Blocker", scr: "/care/chat/", ko: ["AI 일일 한도 미적용, 원장 0행", "일일 한도 가드 및 원장 적재 정상화"], en: ["AI daily limit inactive, ledger 0 rows", "Enforced daily cap and ledger logging"] },
-  { id: "QA1-005", tc: "TC-05C", sev: "Blocker", scr: "/care/register/", ko: ["이메일 인증 메일 발송 502 오류", "이메일 발송 파이프라인 복구 완료"], en: ["Email verification code returned 502", "Restored email delivery pipeline"] },
-  { id: "QA1-006", tc: "TC-05G", sev: "Blocker", scr: "email/verify-code", ko: ["인증번호 시도 횟수 미저장, 잠금 없음", "시도 횟수 저장 및 초과 잠금 적용"], en: ["No retry counter or lockout on code", "Added retry count tracking and lockout"] },
-  { id: "QA1-007", tc: "TC-06C", sev: "Blocker", scr: "/care/register/", ko: ["로그인 회원 아이 등록 시 새 게스트 귀속(403)", "쿠키 세션 전달 및 인증 경로 통일"], en: ["Logged-in pet creation tied to guest (403)", "Aligned cookie session with auth guard"] },
-  { id: "QA1-008", tc: "TC-02C", sev: "Major", scr: "/care/history/", ko: ["13MB 사진 무안내 누락 저장", "12MB 한도 검증 및 초과 안내 표시"], en: ["13MB photo silently dropped on save", "Added 12MB check with clear error alert"] },
-  { id: "QA1-009", tc: "TC-02E", sev: "Major", scr: "/care/history/", ko: ["저장 연속 탭 시 중복 기록", "버튼 비활성화 및 중복 저장 방지 적용"], en: ["Double-tap created duplicate records", "Added submit lock to prevent duplicates"] },
-  { id: "QA1-010", tc: "TC-02G", sev: "Major", scr: "/care/photo-guide/", ko: ["500원 동전 식기 보정 화면 없음", "타사 식기 500원 동전 1회 보정 화면 추가"], en: ["No 500-KRW coin calibration UI", "Added 1-time 500-KRW coin calibration guide"] },
-  { id: "QA1-011", tc: "TC-05E", sev: "Major", scr: "/care/referral/", ko: ["초대 화면 코드와 계정 코드 불일치", "계정 단일 초대 코드로 일치화 완료"], en: ["Invite screen code differed from account", "Unified referral code with account source"] },
-  { id: "QA1-012", tc: "TC-01A", sev: "Minor", scr: "/care/about/", ko: ["바로가기 링크 터치 영역 44px 보완", "모바일 터치 타겟 및 여백 정비"], en: ["Shortcut link height/spacing polish", "Adjusted mobile touch targets and padding"] },
-  { id: "QA1-013", tc: "TC-03B", sev: "Minor", scr: "/care/history/", ko: ["앨범 캡션 수정 버튼 없음", "캡션 인라인 수정 기능 추가 완료"], en: ["Missing album caption edit button", "Added caption edit control and API wiring"] },
-  { id: "QA1-014", tc: "TC-01B", sev: "Minor", scr: "Kakao Consent", ko: ["카카오 동의 화면 앱명 외부 표기 정비", "피두 두리 공식 브랜드 표기로 정비"], en: ["Kakao consent app label polish", "Aligned consent display with Feedoo branding"] },
-  { id: "QA1-015", tc: "TC-02H", sev: "Minor", scr: "/care/history/", ko: ["채팅방으로 버튼이 병원/약국 버튼 가림", "하단 플로팅 버튼 위치 및 간격 조정"], en: ["Return button overlapped clinic button", "Repositioned floating button to remove overlap"] }
-];
-
 let currentLang = localStorage.getItem(STORAGE_LANG) === "en" ? "en" : "ko";
-let activeTab = "deck";
-let qa1Filter = "ALL";
 let resetArmTimer = null;
 let resetArmed = false;
 
@@ -1029,11 +928,11 @@ function saveState(st) {
   try {
     localStorage.setItem(STORAGE_STATE, JSON.stringify(st));
   } catch (e) {
-    // ignore storage quota errors
+    // ignore storage errors
   }
 }
 
-let s2State = loadState();
+let stepState = loadState();
 
 function makeEl(tag, cls, text) {
   const el = document.createElement(tag);
@@ -1054,36 +953,42 @@ function renderMetaLines(container, lines) {
   });
 }
 
-function renderSteps() {
-  const grid = document.getElementById("stepsGrid");
-  clearEl(grid);
-  I18N[currentLang].steps.forEach((st) => {
-    const card = makeEl("div", "step-card");
-    card.appendChild(makeEl("div", "step-num", st.n));
-    card.appendChild(makeEl("div", "step-title", st.t));
-    card.appendChild(makeEl("div", "step-desc", st.d));
-    grid.appendChild(card);
+function renderQrSteps() {
+  const wrap = document.getElementById("qrSteps");
+  clearEl(wrap);
+  I18N[currentLang].qrSteps.forEach((st) => {
+    const box = makeEl("div", "qr-step");
+    box.appendChild(makeEl("div", "qr-step-num", st.n));
+    box.appendChild(makeEl("div", "qr-step-title", st.t));
+    box.appendChild(makeEl("div", "qr-step-desc", st.d));
+    wrap.appendChild(box);
+  });
+}
+
+function renderFocusPills() {
+  const wrap = document.getElementById("focusPills");
+  clearEl(wrap);
+  I18N[currentLang].focusItems.forEach((item) => {
+    wrap.appendChild(makeEl("span", "focus-pill", item));
   });
 }
 
 function renderProgress() {
-  let pass = 0, fail = 0, block = 0;
-  S2_ITEMS.forEach((it) => {
-    const st = (s2State[it.id] && s2State[it.id].status) || "";
-    if (st === "PASS") pass++;
-    else if (st === "FAIL") fail++;
-    else if (st === "BLOCKED") block++;
+  let ok = 0, issue = 0;
+  TEST_STEPS.forEach((st) => {
+    const val = (stepState[st.id] && stepState[st.id].status) || "";
+    if (val === "OK") ok++;
+    else if (val === "ISSUE") issue++;
   });
-  const done = pass + fail + block;
-  const pct = Math.round((done / S2_ITEMS.length) * 100);
+  const done = ok + issue;
+  const pct = Math.round((done / TEST_STEPS.length) * 100);
   const t = I18N[currentLang];
 
   const stats = document.getElementById("progressStats");
   clearEl(stats);
-  stats.appendChild(makeEl("span", "stat-pill", t.doneLabel + ": " + done + " / " + S2_ITEMS.length + " (" + pct + "%)"));
-  stats.appendChild(makeEl("span", "stat-pill pass", "PASS: " + pass));
-  stats.appendChild(makeEl("span", "stat-pill fail", "FAIL: " + fail));
-  stats.appendChild(makeEl("span", "stat-pill block", "BLOCKED: " + block));
+  stats.appendChild(makeEl("span", "stat-pill", t.doneLabel + ": " + done + " / " + TEST_STEPS.length + " (" + pct + "%)"));
+  stats.appendChild(makeEl("span", "stat-pill ok", t.okLabel + ": " + ok));
+  stats.appendChild(makeEl("span", "stat-pill issue", t.issueLabel + ": " + issue));
 
   document.getElementById("progressBarFill").style.width = pct + "%";
 }
@@ -1093,46 +998,48 @@ function renderChecklist() {
   clearEl(grid);
   const t = I18N[currentLang];
 
-  S2_ITEMS.forEach((item) => {
-    const saved = s2State[item.id] || { status: "", memo: "" };
+  TEST_STEPS.forEach((item) => {
+    const saved = stepState[item.id] || { status: "", memo: "" };
     const loc = item[currentLang];
-    const card = makeEl("article", "tc-card" + (saved.status ? " status-" + saved.status : ""));
+    const card = makeEl("article", "step-card" + (saved.status ? " status-" + saved.status : ""));
 
-    const head = makeEl("div", "tc-head");
-    const titleRow = makeEl("div", "tc-title-row");
-    titleRow.appendChild(makeEl("span", "tc-id", item.id));
-    titleRow.appendChild(makeEl("span", "sev-badge sev-" + item.sev, item.sev));
-    titleRow.appendChild(makeEl("span", "tc-area", loc.area));
+    const head = makeEl("div", "step-head");
+    const titleRow = makeEl("div", "step-title-row");
+    titleRow.appendChild(makeEl("span", "step-badge", (currentLang === "ko" ? "단계 " : "STEP ") + item.num));
+    titleRow.appendChild(makeEl("span", "step-name", loc.name));
     head.appendChild(titleRow);
 
-    const openA = makeEl("a", "btn-secondary", t.openUrlBtn);
+    const openA = makeEl("a", "btn-secondary", t.openUrlBtn + " ->");
     openA.href = item.url;
     openA.target = "_blank";
     openA.rel = "noopener noreferrer";
     head.appendChild(openA);
     card.appendChild(head);
 
-    const body = makeEl("div", "tc-body");
-    const b1 = makeEl("div", "tc-box");
-    b1.appendChild(makeEl("div", "tc-box-label", t.stepsLabel));
-    b1.appendChild(makeEl("div", "", loc.steps));
-    const b2 = makeEl("div", "tc-box");
-    b2.appendChild(makeEl("div", "tc-box-label", t.expectedLabel));
-    b2.appendChild(makeEl("div", "", loc.exp));
+    const body = makeEl("div", "step-body");
+    const b1 = makeEl("div", "step-box");
+    b1.appendChild(makeEl("div", "step-box-label", t.doLabel));
+    b1.appendChild(makeEl("div", "", loc.do));
+    const b2 = makeEl("div", "step-box");
+    b2.appendChild(makeEl("div", "step-box-label", t.checkLabel));
+    b2.appendChild(makeEl("div", "", loc.chk));
     body.appendChild(b1);
     body.appendChild(b2);
     card.appendChild(body);
 
-    const controls = makeEl("div", "tc-controls");
+    const controls = makeEl("div", "step-controls");
     const stGroup = makeEl("div", "status-group");
-    ["PASS", "FAIL", "BLOCKED"].forEach((code) => {
-      const btn = makeEl("button", "st-btn" + (saved.status === code ? " active-" + code : ""), code);
+    [
+      { code: "OK", label: t.okLabel },
+      { code: "ISSUE", label: t.issueLabel }
+    ].forEach((opt) => {
+      const btn = makeEl("button", "st-btn" + (saved.status === opt.code ? " active-" + opt.code : ""), opt.label);
       btn.type = "button";
       btn.addEventListener("click", () => {
-        const cur = s2State[item.id] || { status: "", memo: "" };
-        cur.status = cur.status === code ? "" : code;
-        s2State[item.id] = cur;
-        saveState(s2State);
+        const cur = stepState[item.id] || { status: "", memo: "" };
+        cur.status = cur.status === opt.code ? "" : opt.code;
+        stepState[item.id] = cur;
+        saveState(stepState);
         renderProgress();
         renderChecklist();
       });
@@ -1140,15 +1047,15 @@ function renderChecklist() {
     });
     controls.appendChild(stGroup);
 
-    const memo = makeEl("input", "tc-memo");
+    const memo = makeEl("input", "step-memo");
     memo.type = "text";
     memo.placeholder = t.memoPlaceholder;
     memo.value = saved.memo || "";
     memo.addEventListener("input", () => {
-      const cur = s2State[item.id] || { status: "", memo: "" };
+      const cur = stepState[item.id] || { status: "", memo: "" };
       cur.memo = memo.value;
-      s2State[item.id] = cur;
-      saveState(s2State);
+      stepState[item.id] = cur;
+      saveState(stepState);
     });
     controls.appendChild(memo);
 
@@ -1161,12 +1068,6 @@ function renderChecklist() {
 
 function renderRoutes() {
   const t = I18N[currentLang];
-  const banner = document.getElementById("kakaoBanner");
-  clearEl(banner);
-  banner.appendChild(makeEl("strong", "", t.kakaoBannerTitle));
-  banner.appendChild(document.createElement("br"));
-  banner.appendChild(document.createTextNode(t.kakaoBannerBody));
-
   const container = document.getElementById("routesContainer");
   clearEl(container);
   LIVE_GROUPS.forEach((grp) => {
@@ -1188,51 +1089,6 @@ function renderRoutes() {
       grid.appendChild(card);
     });
     container.appendChild(grid);
-  });
-}
-
-function renderQa1() {
-  const t = I18N[currentLang];
-  const fBar = document.getElementById("qa1FilterBar");
-  clearEl(fBar);
-  const filters = [
-    { k: "ALL", label: t.allFilter },
-    { k: "Blocker", label: "Blocker (7)" },
-    { k: "Major", label: "Major (4)" },
-    { k: "Minor", label: "Minor (4)" }
-  ];
-  filters.forEach((f) => {
-    const b = makeEl("button", "filter-btn" + (qa1Filter === f.k ? " active" : ""), f.label);
-    b.type = "button";
-    b.addEventListener("click", () => {
-      qa1Filter = f.k;
-      renderQa1();
-    });
-    fBar.appendChild(b);
-  });
-
-  const thead = document.getElementById("qa1Thead");
-  clearEl(thead);
-  const htr = document.createElement("tr");
-  t.qa1Headers.forEach((h) => htr.appendChild(makeEl("th", "", h)));
-  thead.appendChild(htr);
-
-  const tbody = document.getElementById("qa1Tbody");
-  clearEl(tbody);
-  QA1_ISSUES.filter((row) => qa1Filter === "ALL" || row.sev === qa1Filter).forEach((row) => {
-    const tr = document.createElement("tr");
-    tr.appendChild(makeEl("td", "", row.id));
-    tr.appendChild(makeEl("td", "", row.tc));
-    const sevTd = document.createElement("td");
-    sevTd.appendChild(makeEl("span", "sev-badge sev-" + row.sev, row.sev));
-    tr.appendChild(sevTd);
-    tr.appendChild(makeEl("td", "", row.scr));
-    tr.appendChild(makeEl("td", "", row[currentLang][0]));
-    tr.appendChild(makeEl("td", "", row[currentLang][1]));
-    const stTd = document.createElement("td");
-    stTd.appendChild(makeEl("span", "fixed-pill", t.fixedText));
-    tr.appendChild(stTd);
-    tbody.appendChild(tr);
   });
 }
 
@@ -1261,16 +1117,23 @@ function applyLang(lang) {
   document.getElementById("langEn").classList.toggle("active", currentLang === "en");
   document.getElementById("brandTitle").textContent = t.brand;
   document.getElementById("tabDeck").textContent = t.tabs.deck;
-  document.getElementById("tabGuide").textContent = t.tabs.guide;
+  document.getElementById("tabStart").textContent = t.tabs.start;
   document.getElementById("tabRoutes").textContent = t.tabs.routes;
-  document.getElementById("tabQa1").textContent = t.tabs.qa1;
   document.getElementById("openDeckNewBtn").textContent = t.openNew;
 
-  document.getElementById("guideTag").textContent = t.guideTag;
-  document.getElementById("guideTitle").textContent = t.guideTitle;
-  document.getElementById("guideSub").textContent = t.guideSub;
-  renderMetaLines(document.getElementById("guideMeta"), t.guideMetaLines);
+  document.getElementById("startTag").textContent = t.startTag;
+  document.getElementById("startTitle").textContent = t.startTitle;
+  document.getElementById("startSub").textContent = t.startSub;
+  renderMetaLines(document.getElementById("startMeta"), t.startMetaLines);
+
+  document.getElementById("qrHeading").textContent = t.qrHeading;
+  document.getElementById("qrSub").textContent = t.qrSub;
+  document.getElementById("qrKakaoLink").textContent = t.qrKakaoBtn;
+  document.getElementById("qrWebLink").textContent = t.qrWebBtn;
+  document.getElementById("focusTitle").textContent = t.focusTitle;
+
   document.getElementById("copyReportBtn").textContent = t.copyBtn;
+  document.getElementById("copyTgTemplateBtn").textContent = t.copyTgBtn;
   document.getElementById("resetChecklistBtn").textContent = t.resetBtn;
 
   document.getElementById("routesTag").textContent = t.routesTag;
@@ -1278,24 +1141,17 @@ function applyLang(lang) {
   document.getElementById("routesSub").textContent = t.routesSub;
   renderMetaLines(document.getElementById("routesMeta"), t.routesMetaLines);
 
-  document.getElementById("qa1Tag").textContent = t.qa1Tag;
-  document.getElementById("qa1Title").textContent = t.qa1Title;
-  document.getElementById("qa1Sub").textContent = t.qa1Sub;
-  renderMetaLines(document.getElementById("qa1Meta"), t.qa1MetaLines);
-
-  renderSteps();
+  renderQrSteps();
+  renderFocusPills();
   renderChecklist();
   renderRoutes();
-  renderQa1();
-  renderFooter("footerGuide");
+  renderFooter("footerStart");
   renderFooter("footerRoutes");
-  renderFooter("footerQa1");
   syncDeckIframe();
 }
 
 function switchTab(tabKey) {
-  if (!["deck", "guide", "routes", "qa1"].includes(tabKey)) tabKey = "deck";
-  activeTab = tabKey;
+  if (!["deck", "start", "routes"].includes(tabKey)) tabKey = "deck";
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     const active = btn.getAttribute("data-tab") === tabKey;
@@ -1314,25 +1170,47 @@ function switchTab(tabKey) {
 
 function buildReportText() {
   const t = I18N[currentLang];
-  let pass = 0, fail = 0, block = 0, open = 0;
+  let ok = 0, issue = 0, open = 0;
   const lines = [t.reportHeader];
   const nowStr = new Date().toISOString().slice(0, 10);
   lines.push("Date: " + nowStr);
   lines.push("");
 
-  S2_ITEMS.forEach((it) => {
-    const saved = s2State[it.id] || { status: "", memo: "" };
-    const st = saved.status || "NOT_RUN";
-    if (st === "PASS") pass++;
-    else if (st === "FAIL") fail++;
-    else if (st === "BLOCKED") block++;
-    else open++;
-    const memoStr = saved.memo ? " | Note: " + saved.memo : "";
-    lines.push("- " + it.id + " (" + it.sev + ") [" + st + "] " + it[currentLang].area + memoStr);
+  TEST_STEPS.forEach((st) => {
+    const saved = stepState[st.id] || { status: "", memo: "" };
+    const code = saved.status || "NOT_CHECKED";
+    let label = code;
+    if (code === "OK") {
+      ok++;
+      label = t.okLabel;
+    } else if (code === "ISSUE") {
+      issue++;
+      label = t.issueLabel;
+    } else {
+      open++;
+      label = currentLang === "ko" ? "미확인" : "Not checked";
+    }
+    const memoStr = saved.memo ? " | " + saved.memo : "";
+    lines.push("- " + st.num + ". " + st[currentLang].name + " [" + label + "]" + memoStr);
   });
 
-  lines.splice(2, 0, "Summary: PASS " + pass + " | FAIL " + fail + " | BLOCKED " + block + " | NOT_RUN " + open);
+  lines.splice(2, 0, t.okLabel + ": " + ok + " | " + t.issueLabel + ": " + issue + " | " + (currentLang === "ko" ? "미확인: " : "Remaining: ") + open);
   return lines.join("\n");
+}
+
+async function copyText(txt, okMsg) {
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(okMsg);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(ok ? okMsg : I18N[currentLang].copyFail);
+  }
 }
 
 function showToast(msg) {
@@ -1343,20 +1221,12 @@ function showToast(msg) {
   }, 3000);
 }
 
-document.getElementById("copyReportBtn").addEventListener("click", async () => {
-  const txt = buildReportText();
-  try {
-    await navigator.clipboard.writeText(txt);
-    showToast(I18N[currentLang].copied);
-  } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = txt;
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    showToast(ok ? I18N[currentLang].copied : I18N[currentLang].copyFail);
-  }
+document.getElementById("copyReportBtn").addEventListener("click", () => {
+  copyText(buildReportText(), I18N[currentLang].copied);
+});
+
+document.getElementById("copyTgTemplateBtn").addEventListener("click", () => {
+  copyText(I18N[currentLang].tgTemplate, I18N[currentLang].copiedTg);
 });
 
 document.getElementById("resetChecklistBtn").addEventListener("click", () => {
@@ -1374,8 +1244,8 @@ document.getElementById("resetChecklistBtn").addEventListener("click", () => {
   resetArmed = false;
   clearTimeout(resetArmTimer);
   btn.textContent = I18N[currentLang].resetBtn;
-  s2State = {};
-  saveState(s2State);
+  stepState = {};
+  saveState(stepState);
   renderChecklist();
   showToast(I18N[currentLang].resetDone);
 });
@@ -1392,7 +1262,7 @@ document.getElementById("openDeckNewBtn").addEventListener("click", () => {
 
 const initialHash = (window.location.hash || "").replace("#", "");
 applyLang(currentLang);
-if (["deck", "guide", "routes", "qa1"].includes(initialHash)) {
+if (["deck", "start", "routes"].includes(initialHash)) {
   switchTab(initialHash);
 } else {
   switchTab("deck");
