@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>피두 두리 본사 2차 테스트 안내서 | Feedoo DooRi Test Guide</title>
+<title>피두 두리(AI) 서비스 소개 및 테스트 안내 | Feedoo DooRi Guide</title>
 <style>
   :root {
     --bg: #FCF7EF;
@@ -361,11 +361,6 @@
     color: var(--issue);
     border-color: #F2B8B5;
   }
-  .stat-pill.block {
-    background: #FFF5E0;
-    color: #9A6700;
-    border-color: #F0D290;
-  }
   .info-banner {
     background: #FFF9EB;
     border: 1px solid #F0D290;
@@ -374,22 +369,6 @@
     margin-bottom: 16px;
     font-size: 13px;
     line-height: 1.65;
-  }
-  .sev-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
-    color: #FFFFFF;
-  }
-  .sev-Blocker {
-    background: #B42318;
-  }
-  .sev-Major {
-    background: #9A6700;
-  }
-  .sev-Minor {
-    background: #274186;
   }
   .progress-bar-bg {
     width: 100%;
@@ -472,9 +451,6 @@
   .step-card.status-ISSUE {
     border-left: 5px solid var(--issue);
   }
-  .step-card.status-BLOCKED {
-    border-left: 5px solid #9A6700;
-  }
   .step-head {
     display: flex;
     flex-wrap: wrap;
@@ -549,11 +525,6 @@
   .st-btn.active-ISSUE {
     background: var(--issue);
     border-color: var(--issue);
-    color: #FFFFFF;
-  }
-  .st-btn.active-BLOCKED {
-    background: #9A6700;
-    border-color: #9A6700;
     color: #FFFFFF;
   }
   .step-memo {
@@ -766,208 +737,166 @@ const DECK_URLS = {
   en: "https://iasoforest.com/feedoo-doori-hq-test-en/"
 };
 
-const STORAGE_LANG = "feedoo_hq_test_lang_v2";
-const STORAGE_STATE = "feedoo_hq_test_s2_state_v2";
+const STORAGE_LANG = "feedoo_hq_test_lang_v22";
+const STORAGE_STATE = "feedoo_hq_test_missions_v22";
 
 const I18N = {
   ko: {
-    brand: "피두 두리 2차 QA",
+    brand: "피두 두리 안내서",
     tabs: {
-      deck: "서비스 소개 & 테스트 안내",
-      start: "테스트 시작(QR) & 체크리스트",
+      deck: "서비스 소개 & 안내서",
+      start: "시작하기(QR) & 쉬운 체험",
       routes: "실운영 서비스 바로 열기"
     },
     openNew: "새 창 열기",
-    startTag: "본사 팀 및 진재희 담당자 전용 | v2.1 (62 TC)",
-    startTitle: "QR로 시작하고 S2-01~S2-14를 점검합니다",
-    startSub: "총 62 TC(1단계 38 / 2단계 14 / 3단계 10) 중 2차 교차 점검 항목을 확인합니다.",
+    startTag: "본사 팀 및 진재희 담당자 안내 | v2.2",
+    startTitle: "QR로 입장해 6가지 기능을 편하게 체험해 보세요",
+    startSub: "스마트폰 카메라로 @feedoocare (피두 두리) 채널을 추가하거나 웹으로 입장해 자유롭게 이용해 보세요.",
     startMetaLines: [
-      "필수 조건: 화이트리스트 계정 + [QA_T2] 표기",
-      "제보 채널: 텔레그램 피두 지원 그룹 (-1005696998181)",
-      "봇/호출어: @aksys_ops_hub_bot (이아소 / Iaso)"
+      "텔레그램 봇: @aksys_ops_hub_bot (피두 지원 그룹)",
+      "이메일: kjyoo@aksys.co.kr",
+      "카카오톡 대화창: @feedoocare (피두 두리)"
     ],
-    supportBannerTitle: "텔레그램 지원 그룹 제보, 보안 주의 및 3단계 채널 분리",
+    supportBannerTitle: "의견 보내는 3가지 창구 (모르는 내용도 편하게 물어보세요)",
     supportBannerLines: [
-      "명령어: /질문 /장애 /개선 /현황 (관리자 전용: /승인, /반려)",
-      "스크린샷 양식: 캡션에 [화면명 / 기기-브라우저 / 증상] 한 줄 기재",
-      "보안 주의: 비밀번호, 인증코드, API 키, 고객 개인정보 게시 금지",
-      "3단계 외부 분리: 와디즈 체험단 25명은 공식 카카오 채널(https://pf.kakao.com/_YthDX/chat)에서 [테스트] 말머리로 별도 운영"
+      "1. 텔레그램 봇: @aksys_ops_hub_bot 이 있는 피두 지원 그룹에 캡처와 한 줄 설명을 올려 주세요.",
+      "2. 이메일: kjyoo@aksys.co.kr (또는 첫 번째 탭 오른쪽 아래 메모란)",
+      "3. 카카오톡 대화창: @feedoocare (피두 두리) 대화창으로 편하게 메시지 보내기",
+      "이 문서에 대해서 혹시 모르는 것이 있으면 아래에 작성해서 보내 주세요."
     ],
-    qrHeading: "카카오톡 채널 @feedoocare 바로 추가하기",
+    qrHeading: "카카오톡 채널 @feedoocare (피두 두리) 추가하기",
     qrSub: "스마트폰 기본 카메라로 왼쪽 QR 코드를 비추면 피두 두리 카카오톡 채널이 열립니다. PC에서는 아래 버튼으로 웹 화면을 열 수 있습니다.",
     qrKakaoBtn: "카카오톡 채널 열기",
     qrWebBtn: "PC/모바일 웹 열기",
     qrSteps: [
-      { n: "1단계", t: "QR 스캔 후 채널 추가", d: "스마트폰 카메라로 스캔하고 @feedoocare 채널을 추가합니다." },
-      { n: "2단계", t: "하단 메뉴로 입장", d: "하단 [식생활 점검 | 성장 앨범 | 고객 센터] 메뉴로 입장합니다." },
-      { n: "3단계", t: "화이트리스트 로그인", d: "5종 간편 로그인 후 테스트 기록에 [QA_T2]를 붙입니다." }
+      { n: "1단계", t: "QR 스캔 후 채널 추가", d: "스마트폰 카메라로 스캔하고 @feedoocare (피두 두리)를 추가합니다." },
+      { n: "2단계", t: "하단 메뉴로 입장", d: "하단 [식생활 점검 | 성장 앨범 | 고객 센터] 메뉴로 들어갑니다." },
+      { n: "3단계", t: "간편 가입 후 체험", d: "Apple 로그인은 준비 중이니 이메일/비밀번호나 카카오로 가입해 주세요." }
     ],
-    focusTitle: "중점 확인 4가지",
-    focusItems: ["막히는 구간", "버튼 겹침/잘림", "금지어 5종 0건", "저장/보안 오류"],
-    copyBtn: "테스트 결과 전체 복사",
-    copyTgBtn: "텔레그램 제보 양식 복사",
+    focusTitle: "써 보실 때 편하게 봐 주실 점",
+    focusItems: ["막히는 구간", "기능 연결 흐름", "어색한 문구", "좋았던 점"],
+    copyBtn: "체험 결과 전체 복사",
+    copyTgBtn: "지원 그룹 공유 양식 복사",
     copied: "클립보드에 복사되었습니다.",
-    copiedTg: "텔레그램 제보 양식이 복사되었습니다.",
+    copiedTg: "지원 그룹 공유 양식이 복사되었습니다.",
     copyFail: "복사에 실패했습니다. 브라우저 권한을 확인해 주세요.",
     resetBtn: "초기화",
     resetConfirm: "한 번 더 클릭하면 초기화됩니다",
-    resetDone: "체크리스트를 초기화했습니다.",
+    resetDone: "기록을 초기화했습니다.",
     doneLabel: "진행",
-    okLabel: "PASS",
-    issueLabel: "FAIL",
-    blockLabel: "BLOCKED",
-    doLabel: "수행 절차",
-    checkLabel: "합격 기준",
+    okLabel: "해봤어요",
+    issueLabel: "의견 있어요",
+    doLabel: "따라 하기",
+    checkLabel: "함께 확인해 주세요",
     openUrlBtn: "화면 열기",
-    memoPlaceholder: "사용 기기, 관찰 내용, 스크린샷 메모...",
+    memoPlaceholder: "좋았던 점, 불편했던 점, 궁금한 점을 편하게 적어 주세요...",
     routesTag: "실운영 바로가기",
     routesTitle: "피두 두리 주요 화면 바로 열기",
-    routesSub: "실운영 피두 두리 화면(https://feedookorea.com)을 새 탭에서 엽니다.",
+    routesSub: "실운영 피두 두리 화면(https://feedookorea.com)을 새 탭에서 바로 엽니다.",
     routesMetaLines: [
-      "작성 기준일: 2026-12-29 (v2.1)",
-      "간편 로그인: 카카오 / 네이버 / 구글 / 이메일 6자리 (Apple 폴백)",
-      "테스트 기록에는 [QA_T2]를 붙여 주세요."
+      "작성 기준일: 2026-12-29 (v2.2)",
+      "가입: 카카오 / 구글 / 네이버 / 이메일 (Apple 준비 중)",
+      "자유롭게 써 보시고 편하게 의견을 남겨 주세요."
     ],
-    footerLeft: "피두 두리 본사 2차 테스트 대시보드 v2.1 (총 62 TC)",
-    footerRight: "Feedoo Korea | 체크한 내용은 현재 브라우저에 자동 저장됩니다.",
-    reportHeader: "[피두 두리 2차 교차 테스트 결과 보고]",
-    tgTemplate: "/장애 [화면명 / 기기-브라우저 / 증상]\n- 호출어: 이아소 (또는 Iaso) @aksys_ops_hub_bot\n- 명령어: /질문 /장애 /개선 /현황\n- 보안: 비밀번호, 인증코드, API 키, 개인정보 게시 금지\n- 스크린샷: 첨부"
+    footerLeft: "피두 두리 서비스 소개 및 테스트 안내서 v2.2",
+    footerRight: "Feedoo Korea | 남긴 메모는 현재 브라우저에 자동 저장됩니다.",
+    reportHeader: "[피두 두리 체험 결과 및 의견]",
+    tgTemplate: "[화면명 / 사용 기기 / 의견]\n- 화면명: \n- 사용 기기: (예: 아이폰 / 안드로이드 / PC)\n- 좋았거나 불편한 점: \n- 이 문서에서 궁금한 점: \n- 스크린샷: 첨부"
   },
   en: {
-    brand: "DooRi Stage 2 QA",
+    brand: "DooRi Test Guide",
     tabs: {
-      deck: "Service & Test Guide Deck",
-      start: "Start via QR & Checklist",
+      deck: "Service Overview Deck",
+      start: "Start (QR) & Easy Guide",
       routes: "Open Live Service"
     },
     openNew: "Open in New Tab",
-    startTag: "For HQ Team & Jaehee Jin | v2.1 (62 TCs)",
-    startTitle: "Start via QR and verify S2-01 to S2-14",
-    startSub: "Run the 14 Stage 2 cross-checks (of 62 total TCs: 38 / 14 / 10).",
+    startTag: "For HQ Team & Jaehee Jin | v2.2",
+    startTitle: "Scan QR and explore 6 everyday features freely",
+    startSub: "Scan @feedoocare (Feedoo DooRi) with your phone camera or open the web link to explore at your own pace.",
     startMetaLines: [
-      "Required: Whitelisted account + [QA_T2] tag",
-      "Bug channel: Telegram Support Group (-1005696998181)",
-      "Bot / Wake word: @aksys_ops_hub_bot (이아소 / Iaso)"
+      "Telegram Bot: @aksys_ops_hub_bot (Feedoo Support Group)",
+      "Email: kjyoo@aksys.co.kr",
+      "KakaoTalk Chat: @feedoocare (Feedoo DooRi)"
     ],
-    supportBannerTitle: "Telegram Support Group, Security Warning & Stage 3 Split",
+    supportBannerTitle: "3 Easy Ways to Send Feedback (Ask Anything Unclear)",
     supportBannerLines: [
-      "Commands: /질문 /장애 /개선 /현황 (Admin only: /승인, /반려)",
-      "Screenshot caption: [Screen / Device-Browser / Symptom]",
-      "Security: Never post passwords, auth codes, API keys, or PII.",
-      "Stage 3 external split: 25 Wadiz beta testers report on the official Kakao channel (https://pf.kakao.com/_YthDX/chat) using the [테스트] tag."
+      "1. Telegram Bot: Post a screenshot and short note in the Feedoo Support Group (@aksys_ops_hub_bot).",
+      "2. Email: kjyoo@aksys.co.kr (or write in the note box on tab 1)",
+      "3. KakaoTalk Chat: Send a message right in @feedoocare (Feedoo DooRi).",
+      "If anything in this guide is unclear, please write your question below and send it to us."
     ],
-    qrHeading: "Add the @feedoocare KakaoTalk Channel",
+    qrHeading: "Add @feedoocare (Feedoo DooRi) on KakaoTalk",
     qrSub: "Point your phone camera at the QR code to open @feedoocare. On PC, use the buttons below.",
     qrKakaoBtn: "Open KakaoTalk Channel",
     qrWebBtn: "Open Web Page",
     qrSteps: [
-      { n: "STEP 1", t: "Scan QR & Add", d: "Scan with your phone camera and add @feedoocare." },
+      { n: "STEP 1", t: "Scan QR & Add", d: "Scan with your phone camera and add @feedoocare (Feedoo DooRi)." },
       { n: "STEP 2", t: "Tap Bottom Menu", d: "Open via [Meal Check | Growth Album | Support]." },
-      { n: "STEP 3", t: "Whitelist Sign-In", d: "Use 5-method sign-in and tag entries with [QA_T2]." }
+      { n: "STEP 3", t: "Easy Sign-Up", d: "Apple login is coming soon; please use email/password or Kakao." }
     ],
-    focusTitle: "4 Things to Focus On",
-    focusItems: ["Stuck moments", "Button overlap", "0 of 5 banned terms", "Save / Security"],
-    copyBtn: "Copy Test Report",
-    copyTgBtn: "Copy Telegram Template",
-    copied: "Test report copied to clipboard.",
-    copiedTg: "Telegram report template copied.",
+    focusTitle: "What to Notice as You Explore",
+    focusItems: ["Stuck moments", "Connected flow", "Awkward wording", "What you liked"],
+    copyBtn: "Copy Results",
+    copyTgBtn: "Copy Group Note Template",
+    copied: "Results copied to clipboard.",
+    copiedTg: "Note template copied.",
     copyFail: "Copy failed. Please check browser clipboard permissions.",
     resetBtn: "Reset",
     resetConfirm: "Click again to confirm reset",
-    resetDone: "Checklist has been reset.",
+    resetDone: "Notes have been reset.",
     doneLabel: "Progress",
-    okLabel: "PASS",
-    issueLabel: "FAIL",
-    blockLabel: "BLOCKED",
-    doLabel: "Steps",
-    checkLabel: "Pass Criteria",
+    okLabel: "Tried It",
+    issueLabel: "Have a Note",
+    doLabel: "What to Try",
+    checkLabel: "What to Notice",
     openUrlBtn: "Open Page",
-    memoPlaceholder: "Device model, observations, screenshot note...",
+    memoPlaceholder: "Share what you liked, found confusing, or want to ask...",
     routesTag: "Live Shortcuts",
     routesTitle: "Open Live Feedoo DooRi Pages",
-    routesSub: "Open live Feedoo DooRi routes (https://feedookorea.com) in a new tab.",
+    routesSub: "Open live Feedoo DooRi pages (https://feedookorea.com) directly in a new tab.",
     routesMetaLines: [
-      "Updated: 2026-12-29 (v2.1)",
-      "Sign-in: Kakao / Naver / Google / 6-digit Email (Apple fallback)",
-      "Please tag test records with [QA_T2]."
+      "Updated: 2026-12-29 (v2.2)",
+      "Sign-up: Kakao / Google / Naver / Email (Apple coming soon)",
+      "Try features freely and share honest thoughts."
     ],
-    footerLeft: "Feedoo DooRi HQ Stage 2 Test Dashboard v2.1 (62 TCs)",
-    footerRight: "Feedoo Korea | Your checklist progress is saved in this browser.",
-    reportHeader: "[Feedoo DooRi Stage 2 Cross-Test Report]",
-    tgTemplate: "/장애 [Screen / Device-Browser / Symptom]\n- Wake word: Iaso (or 이아소) @aksys_ops_hub_bot\n- Commands: /질문 /장애 /개선 /현황\n- Security: Do NOT post passwords, codes, API keys, or PII\n- Screenshot: Attached"
+    footerLeft: "Feedoo DooRi Service Overview & Test Guide v2.2",
+    footerRight: "Feedoo Korea | Your progress is saved in this browser.",
+    reportHeader: "[Feedoo DooRi Trial Notes & Feedback]",
+    tgTemplate: "[Screen / Device / Feedback]\n- Screen: \n- Device: (e.g., iPhone / Android / PC)\n- Thoughts or issues: \n- Question about this guide: \n- Screenshot: Attached"
   }
 };
 
 const TEST_STEPS = [
   {
-    id: "S2-01", num: "S2-01", sev: "Blocker", url: "https://feedookorea.com/care/about/",
-    ko: { name: "iOS Safari 실기기 E2E", do: "iOS Safari 실기기에서 로그인 -> 식사기록 -> 앨범 -> AI상담 -> 계산기 E2E 수행(HEIC/JPG 업로드 및 100dvh 하단 버튼 점검).", chk: "전 화면 키보드 가림/버튼 잘림 0건, 사진 업로드 정상." },
-    en: { name: "iOS Safari Real-Device E2E", do: "Run login -> meal log -> gallery -> AI chat -> calculator on iPhone Safari (HEIC/JPG upload and 100dvh bottom buttons).", chk: "Zero keyboard overlap or clipped buttons, smooth upload." }
+    id: "mission-1", num: "미션 01", sev: "", url: "https://feedookorea.com/care/register/",
+    ko: { name: "간편 가입 및 반려견 등록", do: "카카오, 구글, 네이버, 이메일 중 편한 방법으로 가입하고 우리 아이 정보를 등록해 보세요(Apple 로그인은 준비 중입니다).", chk: "가입 과정이 쉽고 자연스럽게 다음 화면으로 넘어가는지 봐 주세요." },
+    en: { name: "Sign Up & Add Pet", do: "Sign up with Kakao, Google, Naver, or email (Apple login is coming soon) and add your dog's profile.", chk: "Notice whether sign-up feels simple and moves smoothly." }
   },
   {
-    id: "S2-02", num: "S2-02", sev: "Blocker", url: "https://feedookorea.com/care/",
-    ko: { name: "카카오 인앱 (@feedoocare)", do: "@feedoocare 1+3 메뉴 진입 -> 인앱 웹뷰 화면 이동 -> 우하단 '채팅방으로' 1탭 복귀 확인.", chk: "1+3 동선 정상 연결, 인앱 웹뷰 렌더링 및 채팅방 복귀 정상." },
-    en: { name: "Kakao In-App (@feedoocare)", do: "Enter via @feedoocare 1+3 menu -> navigate in-app webview -> tap bottom-right return-to-chat button.", chk: "Smooth 1+3 navigation and 1-tap return to chat room." }
+    id: "mission-2", num: "미션 02", sev: "", url: "https://feedookorea.com/care/",
+    ko: { name: "식사 2회 기록 및 7일 그래프 확인", do: "사진이나 타이머로 식사를 2번 기록한 뒤 7일 변화 그래프를 열어 보세요.", chk: "식사 기록이 7일 그래프와 기록 목록에 제대로 이어지는지 확인해 주세요." },
+    en: { name: "Log 2 Meals & Check 7-Day Chart", do: "Save 2 meal records using a photo or timer, then open the 7-day trend chart.", chk: "Check if your meals flow naturally into the 7-day chart and history." }
   },
   {
-    id: "S2-03", num: "S2-03", sev: "Major", url: "https://feedookorea.com/care/about/",
-    ko: { name: "PC Chrome/Edge 반응형", do: "PC 1440px 환경에서 /care/about/, /care/, /care/history/, /care/gallery/, /care/chat/, /care/tools/portion/ 순차 점검.", chk: "반응형 정렬 정상, 가로 넘침 0건, 폰트 가독성 양호." },
-    en: { name: "PC Chrome/Edge Responsive", do: "Check /care/about/, /care/, /care/history/, /care/gallery/, /care/chat/, /care/tools/portion/ at 1440px width.", chk: "Clean alignment, zero horizontal overflow, readable type." }
+    id: "mission-3", num: "미션 03", sev: "", url: "https://feedookorea.com/care/gallery/",
+    ko: { name: "성장 앨범 사진 올리기", do: "반려견 사진 1장을 앨범에 올리고 짧은 한 줄 메모를 남기거나 수정해 보세요.", chk: "사진이 잘 올라가고 메모 수정과 공유 화면이 보기 편한지 확인해 주세요." },
+    en: { name: "Add a Growth Album Photo", do: "Upload 1 dog photo to the album and add or edit a short caption.", chk: "Notice if upload, caption editing, and sharing look clean and easy." }
   },
   {
-    id: "S2-04", num: "S2-04", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { name: "실사진 식사 기록 2회", do: "실제 반려견 식사 전/후 사진으로 식사 기록 2회 저장 후 7일 그래프 반영 확인.", chk: "실사진 2회 정상 저장, 그래프 수치/날짜 일치." },
-    en: { name: "Real-Photo Meal Log (x2)", do: "Save 2 real before/after meal photo logs and confirm both appear on the 7-day trend chart.", chk: "Both logs saved properly with matching dates and values." }
+    id: "mission-4", num: "미션 04", sev: "", url: "https://feedookorea.com/care/chat/",
+    ko: { name: "두리 AI에게 궁금한 점 질문", do: "평소 궁금한 급여 고민을 질문하거나 음식 안전 화면에서 포도, 초콜릿을 검색해 보세요.", chk: "답변이 이해하기 쉽고 위험 음식 안내가 한눈에 들어오는지 봐 주세요." },
+    en: { name: "Ask DooRi AI & Check Food Safety", do: "Ask an everyday feeding question or search grapes or chocolate in food safety.", chk: "See if answers read naturally and warnings are clear." }
   },
   {
-    id: "S2-05", num: "S2-05", sev: "Major", url: "https://feedookorea.com/care/chat/",
-    ko: { name: "앨범 + AI 상담 3건", do: "앨범 업로드/공유 1건 + 실제 보호자 질문 3건(일반/식재료/건강고민) AI 상담 수행.", chk: "앨범 정상 및 AI 상담 3건 자연스러운 응답, 안전 가드레일 유지." },
-    en: { name: "Gallery + AI Chat (x3)", do: "Upload and share 1 album photo, then ask 3 owner questions (general, ingredient, concern) in AI chat.", chk: "Gallery works and AI replies safely with disclaimers active." }
+    id: "mission-5", num: "미션 05", sev: "", url: "https://feedookorea.com/care/tools/portion/",
+    ko: { name: "맞춤 급여량 및 식기 추천 확인", do: "체중과 식습관 정보를 입력해 추천 급여량과 식기 크기를 확인해 보세요.", chk: "입력이 번거롭지 않고 결과가 이해하기 쉽게 이어지는지 확인해 주세요." },
+    en: { name: "Check Portion & Bowl Match", do: "Enter pet weight and eating habits to see recommended portions and bowl size.", chk: "Notice if inputs feel effortless and results make sense." }
   },
   {
-    id: "S2-06", num: "S2-06", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { name: "카피/5대 금지어/외부CDN 점검", do: "전 화면 피두 코리아 표기, 괄호 병기 금지, 5대 금지어(식사 확인, 건강 기록, 수의 상담, 2년간 무료, 하루 5회) 0건 및 외부 CDN/innerHTML 0건 확인.", chk: "5대 금지어/오탈자/외부 CDN/innerHTML 0건, 3단 메뉴(식생활 점검 | 성장 앨범 | 고객 센터) 일치." },
-    en: { name: "Copy, 5 Banned Terms & CDN", do: "Check Feedoo Korea naming, zero of 5 banned terms (식사 확인, 건강 기록, 수의 상담, 2년간 무료, 하루 5회), zero external CDN/innerHTML.", chk: "Zero banned terms, typos, external CDNs, or innerHTML; 3-tab labels match spec." }
-  },
-  {
-    id: "S2-07", num: "S2-07", sev: "Major", url: "https://feedookorea.com/care/register/",
-    ko: { name: "관리자 네이버 로그인", do: "관리자 계정으로 네이버 로그인 연동 및 검수 상태 확인(심사 지연 시 BLOCKED(외부심사) 분리 기록).", chk: "네이버 로그인 정상 또는 심사 지연 시 BLOCKED(외부심사) 분리." },
-    en: { name: "Admin Naver OAuth Check", do: "Verify Naver sign-in status with admin account (if external review is pending, mark BLOCKED separately).", chk: "Naver OAuth works or marked BLOCKED (external review)." }
-  },
-  {
-    id: "S2-08", num: "S2-08", sev: "Major", url: "https://feedookorea.com/care/history/",
-    ko: { name: "다두 전환 분리", do: "테스트 계정 1개에 반려견 2마리 등록 후 각각 기록/앨범 저장 및 상단 칩 전환 확인.", chk: "반려견별 기록/앨범/그래프 완전 분리 표시." },
-    en: { name: "Multi-Pet Separation", do: "Register 2 pets under 1 account, save logs/photos for each, and switch using top pet chips.", chk: "Logs, gallery photos, and charts stay strictly separated." }
-  },
-  {
-    id: "S2-09", num: "S2-09", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { name: "네트워크 복구", do: "업로드/상담 중 저속 또는 일시 끊김 유발 후 재시도 확인.", chk: "무한 로딩 고착 없이 재시도 안내 표시, 복구 후 정상 저장." },
-    en: { name: "Network Recovery", do: "Throttle or briefly drop connection during upload or chat, then retry.", chk: "Shows retry message instead of infinite spinner; saves after recovery." }
-  },
-  {
-    id: "S2-10", num: "S2-10", sev: "Blocker", url: "https://feedookorea.com/care/gallery/",
-    ko: { name: "타인 권한 격리", do: "팀원 A의 사진/식사기록 API URL을 팀원 B 세션으로 직접 호출.", chk: "HTTP 403/404 차단, 타인 데이터 노출 0건." },
-    en: { name: "Cross-User Access Isolation", do: "Call member A's gallery or meal API URL using member B's session.", chk: "Blocked with HTTP 403/404 and zero data leakage." }
-  },
-  {
-    id: "S2-11", num: "S2-11", sev: "Minor", url: "https://feedookorea.com/care/terms/",
-    ko: { name: "약관/개인정보처리방침", do: "푸터 및 동의 화면에서 /care/terms/, /care/privacy/ 열람 확인.", chk: "HTTP 200 정상 표시, 사업자 정보 최신 일치." },
-    en: { name: "Terms & Privacy Pages", do: "Open /care/terms/ and /care/privacy/ from footer and consent screens.", chk: "Both return HTTP 200 with up-to-date legal details." }
-  },
-  {
-    id: "S2-12", num: "S2-12", sev: "Major", url: "https://feedookorea.com/care/",
-    ko: { name: "텔레그램 제보 루프", do: "팀원이 피두 지원 그룹(-1005696998181)에 테스트 제보 1건 작성 -> bot:피두 및 ops.db 적재 확인.", chk: "권한 오류 없이 즉시 수신 및 원장 기록, 수정 -> 재검증 루프 정상." },
-    en: { name: "Telegram Bug Report Loop", do: "Post 1 test report to Feedoo Support Group (-1005696998181) and confirm bot ingestion.", chk: "Received without permission error and logged to ops.db." }
-  },
-  {
-    id: "S2-13", num: "S2-13", sev: "Blocker", url: "https://feedookorea.com/admin/care-kpi",
-    ko: { name: "관리자 KPI 공개망 차단", do: "공개망(모바일 LTE/외부 PC)에서 /admin/care-kpi, /admin/care-kpi.json 접속 후 내부망(Tailscale) 비교.", chk: "공개망 404 차단(정보 노출 0건), 내부망에서만 비식별 KPI 정상 노출." },
-    en: { name: "Admin KPI Public Block", do: "Access /admin/care-kpi and .json on public LTE/PC, then compare on internal Tailscale network.", chk: "HTTP 404 on public internet; visible only on internal network." }
-  },
-  {
-    id: "S2-14", num: "S2-14", sev: "Major", url: "https://feedookorea.com/care/about/",
-    ko: { name: "기술 규율 및 가로 넘침", do: "전 페이지 5대 금지어(2년간 무료, 하루 5회, 식사 확인, 건강 기록, 수의 상담), 외부 CDN, innerHTML 0건 및 390px/1440px 가로 넘침 확인.", chk: "5대 금지어/CDN/innerHTML 0건, 모바일/PC 가로 넘침 0건." },
-    en: { name: "Tech Hygiene & Overflow", do: "Scan all pages for 0 of 5 banned terms (2년간 무료, 하루 5회, 식사 확인, 건강 기록, 수의 상담), external CDNs, innerHTML, and 390px/1440px overflow.", chk: "Zero violations and zero horizontal overflow." }
+    id: "mission-6", num: "미션 06", sev: "", url: "https://feedookorea.com/care/about/",
+    ko: { name: "자유 체험 및 의견 남기기", do: "카카오톡 인앱(@feedoocare), 휴대폰, PC에서 자유롭게 둘러보고 좋았거나 불편한 점을 남겨 주세요.", chk: "이 문서나 화면에서 헷갈리는 부분이 있으면 메모란이나 피두 지원 그룹으로 보내 주세요." },
+    en: { name: "Explore Freely & Leave Feedback", do: "Browse on Kakao in-app (@feedoocare), phone, or PC and share what felt great or confusing.", chk: "If anything in this guide or app is unclear, write it below or post in the Feedoo Support Group." }
   }
 ];
 
@@ -1081,14 +1010,13 @@ function renderSupportBanner() {
 }
 
 function renderProgress() {
-  let ok = 0, issue = 0, block = 0;
+  let ok = 0, issue = 0;
   TEST_STEPS.forEach((st) => {
     const val = (stepState[st.id] && stepState[st.id].status) || "";
     if (val === "OK") ok++;
     else if (val === "ISSUE") issue++;
-    else if (val === "BLOCKED") block++;
   });
-  const done = ok + issue + block;
+  const done = ok + issue;
   const pct = Math.round((done / TEST_STEPS.length) * 100);
   const t = I18N[currentLang];
 
@@ -1097,7 +1025,6 @@ function renderProgress() {
   stats.appendChild(makeEl("span", "stat-pill", t.doneLabel + ": " + done + " / " + TEST_STEPS.length + " (" + pct + "%)"));
   stats.appendChild(makeEl("span", "stat-pill ok", t.okLabel + ": " + ok));
   stats.appendChild(makeEl("span", "stat-pill issue", t.issueLabel + ": " + issue));
-  stats.appendChild(makeEl("span", "stat-pill block", t.blockLabel + ": " + block));
 
   document.getElementById("progressBarFill").style.width = pct + "%";
 }
@@ -1143,8 +1070,7 @@ function renderChecklist() {
     const stGroup = makeEl("div", "status-group");
     [
       { code: "OK", label: t.okLabel },
-      { code: "ISSUE", label: t.issueLabel },
-      { code: "BLOCKED", label: t.blockLabel }
+      { code: "ISSUE", label: t.issueLabel }
     ].forEach((opt) => {
       const btn = makeEl("button", "st-btn" + (saved.status === opt.code ? " active-" + opt.code : ""), opt.label);
       btn.type = "button";
@@ -1214,7 +1140,7 @@ function renderFooter(id) {
 
 function syncDeckIframe() {
   const frame = document.getElementById("deckFrame");
-  const target = DECK_URLS[currentLang] + "?v=20261229";
+  const target = DECK_URLS[currentLang] + "?v=20261229v22";
   if (frame.getAttribute("src") !== target) {
     frame.setAttribute("src", target);
   }
@@ -1292,7 +1218,7 @@ function buildReportText() {
 
   TEST_STEPS.forEach((st) => {
     const saved = stepState[st.id] || { status: "", memo: "" };
-    const code = saved.status || "NOT_RUN";
+    const code = saved.status || "NOT_CHECKED";
     let label = code;
     if (code === "OK") {
       ok++;
@@ -1300,18 +1226,15 @@ function buildReportText() {
     } else if (code === "ISSUE") {
       issue++;
       label = t.issueLabel;
-    } else if (code === "BLOCKED") {
-      block++;
-      label = t.blockLabel;
     } else {
       open++;
-      label = "NOT_RUN";
+      label = currentLang === "ko" ? "미확인" : "Remaining";
     }
     const memoStr = saved.memo ? " | " + saved.memo : "";
-    lines.push("- " + st.id + " (" + (st.sev || "-") + ") [" + label + "] " + st[currentLang].name + memoStr);
+    lines.push("- " + st.num + " [" + label + "] " + st[currentLang].name + memoStr);
   });
 
-  lines.splice(2, 0, "Summary: PASS " + ok + " | FAIL " + issue + " | BLOCKED " + block + " | NOT_RUN " + open);
+  lines.splice(2, 0, t.okLabel + ": " + ok + " | " + t.issueLabel + ": " + issue + " | " + (currentLang === "ko" ? "미확인: " : "Remaining: ") + open);
   return lines.join("\n");
 }
 
