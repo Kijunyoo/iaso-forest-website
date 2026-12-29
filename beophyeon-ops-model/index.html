@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법률사무소 법현 조직-인력 및 운영체계 방안</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+  /* kjyoo-tokens.css Light 기본 토큰 인라인 정본 */
+  :root {
+    --kj-accent:         #E5002B;
+    --kj-accent-hover:   #C70025;
+    --kj-accent-press:   #A8001F;
+    --kj-accent-text:    #FAFAFA;
+
+    --kj-bg:             #FAFAFA;
+    --kj-surface:        #FFFFFF;
+    --kj-surface-alt:    #FFFFFF;
+    --kj-bg-inverse:     #121212;
+
+    --kj-text:           #383838;
+    --kj-text-2:         #737373;
+    --kj-text-3:         #787878;
+    --kj-text-muted:     #DAD9D9;
+    --kj-text-on-accent: #FAFAFA;
+
+    --kj-border:         rgba(0, 0, 0, 0.08);
+    --kj-divider:        rgba(0, 0, 0, 0.06);
+
+    --kj-shadow-button:  0 2px 8px rgba(0, 0, 0, 0.16);
+    --kj-shadow-card:    0 4px 16px rgba(0, 0, 0, 0.16);
+
+    --kj-success:        #2BA84A;
+    --kj-warning:        #F5A623;
+    --kj-error:          #E5002B;
+    --kj-info:           #4A90E2;
+
+    --kj-radius:         17px;
+    --kj-radius-sm:      8px;
+    --kj-radius-pill:    999px;
+
+    --kj-font: "Nanum Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-family: var(--kj-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 상단 글로벌 바 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark { flex-shrink: 0; display: grid; place-items: center; }
+  .title-wrap h1 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--kj-text); }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--kj-text-2); }
+
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text);
+    border-radius: var(--kj-radius-sm);
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    min-height: 36px;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .btn-primary {
+    background: var(--kj-accent);
+    border-color: var(--kj-accent);
+    color: var(--kj-accent-text);
+  }
+  .btn-primary:hover { background: var(--kj-accent-hover); border-color: var(--kj-accent-hover); color: var(--kj-accent-text); }
+  .btn-audio.playing { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--kj-text-2); cursor: pointer; }
+
+  /* 슬라이드 탭 네비게이션 */
+  .tabs {
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-divider);
+    padding: 6px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .tab {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text-2);
+    border-radius: var(--kj-radius-pill);
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+
+  /* 대본 보기 드로어 (WCAG 1.2.1) */
+  .transcript-drawer {
+    display: none;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 12px 20px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .transcript-drawer.open { display: block; }
+  .transcript-head { font-size: 12px; font-weight: 700; color: var(--kj-text-2); margin-bottom: 8px; }
+  .transcript-cues { display: flex; flex-direction: column; gap: 6px; }
+  .cue-line {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--kj-text-2);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .cue-line.active {
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-weight: 700;
+    border-left-color: var(--kj-accent);
+  }
+
+  /* 메인 3/4 : 1/4 레이아웃 */
+  .layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 0;
+    width: 100%;
+    min-height: calc(100dvh - 102px);
+    align-items: stretch;
+  }
+
+  /* 좌측 3/4 캔버스 영역 (레터박스 배경 var(--kj-bg)) */
+  .stage-viewport {
+    background: var(--kj-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 460px;
+  }
+  .stage-scale-box {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .slide-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: top left;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    box-shadow: var(--kj-shadow-card);
+    overflow: hidden;
+    cursor: crosshair;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 스테이지 내부 헤더 / 바디 / 푸터 */
+  .stage-header {
+    height: 180px;
+    padding: 36px 80px 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .stage-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--kj-accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .stage-action-title {
+    margin: 0 0 18px 0;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--kj-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .stage-divider {
+    height: 1px;
+    background: var(--kj-divider);
+    width: 100%;
+  }
+  .stage-body {
+    width: 1920px;
+    height: 840px;
+    padding: 40px 80px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stage-body.is-full {
+    width: 1920px;
+    height: 1080px;
+    padding: 0;
+  }
+  .stage-footer {
+    height: 60px;
+    padding: 0 80px;
+    border-top: 1px solid var(--kj-divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--kj-surface);
+  }
+  .ft-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .ft-source { font-size: 24px; color: var(--kj-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 1400px; }
+  .ft-page { font-size: 24px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; }
+
+  /* 핀 마커 (스테이지 기준 % 좌표) */
+  .pin-marker {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--kj-accent);
+    color: var(--kj-accent-text);
+    font-size: 24px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--kj-shadow-button);
+    border: 3px solid var(--kj-surface);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  /* ============================================================
+     아키타입 공통 & 전용 스타일 (1760x760 안전 영역 / 최소 24px)
+     ============================================================ */
+  .arch-svg-full { width: 1760px; height: 720px; display: flex; align-items: center; justify-content: center; }
+  .kj-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* Cover / Closing */
+  .arch-cover, .arch-closing { width: 1920px; height: 1080px; background: var(--kj-surface); position: relative; display: flex; flex-direction: column; }
+  .cov-accent-bar { width: 100%; height: 12px; background: var(--kj-accent); flex-shrink: 0; }
+  .cov-grid, .cls-grid { flex: 1; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 72px; padding: 90px 100px; align-items: center; }
+  .cov-kicker { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; margin-bottom: 24px; }
+  .cov-title { margin: 0 0 28px 0; font-size: 72px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; color: var(--kj-text); }
+  .cov-subtitle { margin: 0 0 64px 0; font-size: 30px; line-height: 1.5; color: var(--kj-text-2); max-width: 960px; }
+  .cov-lockup { display: flex; align-items: center; gap: 18px; }
+  .cov-brand-stack { display: flex; flex-direction: column; gap: 2px; }
+  .cov-brand { font-size: 34px; font-weight: 700; color: var(--kj-text); letter-spacing: -0.01em; line-height: 1.1; }
+  .cov-brand-sub { font-size: 24px; font-weight: 400; color: var(--kj-text-2); line-height: 1.1; }
+  .cov-summary-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .cov-card-label { font-size: 36px; font-weight: 700; color: var(--kj-accent); border-bottom: 1px solid var(--kj-divider); padding-bottom: 14px; }
+  .cov-hl-list { display: flex; flex-direction: column; gap: 18px; }
+  .cov-hl-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .cov-hl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--kj-accent); margin-top: 13px; flex-shrink: 0; }
+  .cov-meta-list { border-top: 1px solid var(--kj-divider); padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cov-meta-row { display: flex; justify-content: space-between; gap: 16px; font-size: 24px; }
+  .cov-meta-k { color: var(--kj-text-3); }
+  .cov-meta-v { color: var(--kj-text); font-weight: 700; }
+
+  .cls-title { margin: 0 0 20px 0; font-size: 62px; font-weight: 700; line-height: 1.2; color: var(--kj-text); }
+  .cls-subtitle { margin: 0 0 40px 0; font-size: 28px; line-height: 1.45; color: var(--kj-text-2); }
+  .cls-points { display: flex; flex-direction: column; gap: 22px; margin-bottom: 48px; }
+  .cls-point { display: flex; align-items: flex-start; gap: 22px; }
+  .cls-num { font-size: 30px; font-weight: 700; color: var(--kj-accent); min-width: 48px; }
+  .cls-pt-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 4px; }
+  .cls-pt-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .cls-send-card { background: var(--kj-bg); border: 2px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 56px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .cls-send-title { font-size: 34px; font-weight: 700; color: var(--kj-text); }
+  .cls-send-desc { font-size: 26px; line-height: 1.5; color: var(--kj-text-2); }
+  .cls-recipient { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 18px; width: 100%; }
+
+  /* A1 Multi Ring Donut (Interactive v3.1) */
+  .arch-mrd { width: 1760px; height: 740px; display: grid; grid-template-columns: 56% 44%; gap: 36px; align-items: center; }
+  .mrd-svg-col { height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .mrd-svg-col svg { width: 100%; height: 660px; }
+  .mrd-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .mrd-seg-arc { cursor: pointer; outline: none; transition: opacity 160ms ease, filter 160ms ease, stroke-width 160ms ease; }
+  #slideStage svg, #slideStage svg *, #slideStage [data-interactive="true"], #slideStage [data-interactive="true"]:focus, #slideStage [data-interactive="true"]:focus-visible { outline: none !important; -webkit-tap-highlight-color: transparent; }
+  .mrd-seg-arc:focus, .siw-slice:focus, [data-interactive="true"]:focus { outline: none; }
+  .mrd-seg-arc:hover { opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2)); }
+  .mrd-seg-arc.is-active { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.25)); }
+  .mrd-legend-col { display: flex; flex-direction: column; gap: 18px; height: 710px; min-width: 0; }
+  .donut-dynamic-detail {
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    border-left: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .donut-dynamic-detail.is-updating { opacity: 0.35; transform: translateY(4px); }
+  .donut-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .donut-detail-ring { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.02em; }
+  .donut-detail-metric { font-size: 32px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .donut-detail-bullets { margin: 4px 0 0 0; padding-left: 24px; font-size: 24px; color: var(--kj-text); line-height: 1.4; }
+  .mrd-rings-scroll { display: flex; flex-direction: column; gap: 14px; flex: 1; overflow-y: auto; padding-right: 4px; }
+  .mrd-ring-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 16px 22px; }
+  .mrd-ring-head { font-size: 24px; font-weight: 700; color: var(--kj-text); margin-bottom: 10px; border-bottom: 1px solid var(--kj-divider); padding-bottom: 6px; }
+  .mrd-seg-list { display: flex; flex-direction: column; gap: 8px; }
+  .mrd-seg-row {
+    display: flex; align-items: center; gap: 12px; font-size: 24px;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .mrd-seg-row:hover { background: var(--kj-bg); }
+  .mrd-seg-row.is-active { background: var(--kj-bg); border-color: var(--kj-accent); font-weight: 700; }
+  .mrd-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+  .mrd-seg-label { flex: 1; color: var(--kj-text); }
+  .mrd-seg-val { font-weight: 700; color: var(--kj-text); }
+
+  /* A3 Radial Arc Grid */
+  .arch-rag-grid { width: 1760px; height: 700px; display: grid; gap: 28px; align-items: center; }
+  .rag-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .rag-label { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .rag-sub { font-size: 24px; color: var(--kj-text-2); }
+
+  /* A6 Center Hub 3x2 (Infographic v3.1) */
+  .arch-center-hub { position: relative; width: 1760px; height: 720px; display: grid; grid-template-columns: 596px 1fr 596px; gap: 0; align-items: center; }
+  .ch-flow-svg { position: absolute; inset: 0; width: 1760px; height: 720px; pointer-events: none; z-index: 1; }
+  .ch-col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; height: 690px; }
+  .ch-card {
+    background: var(--kj-surface); border: 1px solid var(--kj-border); border-top: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius); padding: 18px 24px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .ch-card:hover { transform: translateY(-3px); box-shadow: var(--kj-shadow-card); }
+  .ch-card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .ch-step-badge { font-size: 24px; font-weight: 700; color: var(--kj-surface); padding: 2px 12px; border-radius: var(--kj-radius-pill); line-height: 1.2; }
+  .ch-more-hint { font-size: 24px; color: var(--kj-text-3); }
+  .ch-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .ch-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .ch-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ch-center-wrap { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 110px; }
+  .ch-center-card {
+    width: 348px; background: var(--kj-bg); border: 4px solid var(--kj-accent); border-radius: var(--kj-radius);
+    padding: 40px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: var(--kj-shadow-card); cursor: pointer; transition: transform 140ms ease;
+  }
+  .ch-center-card:hover { transform: scale(1.03); }
+  .ch-center-label { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; }
+  .ch-center-title { font-size: 36px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .ch-center-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .ch-center-hint { font-size: 24px; color: var(--kj-accent); font-weight: 700; margin-top: 6px; }
+
+  /* A7 Circular Orbit */
+  .arch-orbit { position: relative; width: 1760px; height: 720px; }
+  .orb-svg { position: absolute; inset: 0; }
+  .orb-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 290px; height: 290px; border-radius: 50%; background: var(--kj-surface); border: 6px solid var(--kj-accent); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 8px; box-shadow: var(--kj-shadow-card); }
+  .orb-core-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .orb-core-sub { font-size: 24px; color: var(--kj-text-2); }
+  .orb-node { position: absolute; transform: translate(-50%, -50%); width: 350px; background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .orb-node-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .orb-num { font-size: 24px; font-weight: 700; }
+  .orb-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .orb-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; }
+
+  /* A8 Segmented Icon Wheel (Interactive Popup v3.1) */
+  .arch-siw { width: 1760px; height: 730px; display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 40px; align-items: center; }
+  .siw-wheel-col { height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .siw-wheel-col svg { height: 640px; }
+  .siw-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .siw-slice { cursor: pointer; transition: opacity 150ms ease, filter 150ms ease; }
+  .siw-slice:hover, .siw-slice.is-active { opacity: 0.9; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25)); }
+  .siw-cards-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .siw-card {
+    background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius);
+    padding: 22px; display: flex; align-items: flex-start; gap: 18px; cursor: pointer;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  }
+  .siw-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .siw-card.is-active { border-color: var(--kj-accent); background: var(--kj-bg); box-shadow: var(--kj-shadow-card); }
+  .siw-badge { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .siw-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 6px; }
+  .siw-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.38; }
+  .siw-more { font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-top: 8px; }
+
+  /* A9 Executive KPI Cards */
+  .arch-kpi { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .kpi-grid { display: grid; gap: 28px; align-items: stretch; }
+  .kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 34px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .kpi-card--interactive { cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+  .kpi-card--interactive:hover { border-color: var(--kj-accent); box-shadow: var(--kj-shadow-md); transform: translateY(-2px); }
+  .kpi-more { font-size: 21px; font-weight: 700; color: var(--kj-accent); margin-top: auto; padding-top: 8px; }
+  .kpi-label { font-size: 25px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; }
+  .kpi-value { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; white-space: nowrap; }
+  .kpi-unit { font-size: 24px; color: var(--kj-text-3); }
+  .kpi-delta { align-self: flex-start; font-size: 20px; font-weight: 700; padding: 6px 14px; border-radius: var(--kj-radius-pill); border: 2px solid; white-space: nowrap; }
+  .kpi-note { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; margin-top: 8px; }
+  .kpi-takeaway { background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius-sm); padding: 20px 26px; font-size: 26px; font-weight: 700; color: var(--kj-text); display: flex; align-items: center; gap: 14px; }
+
+  /* A12 Process Chevron */
+  .arch-chevron { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 8px; gap: 18px; }
+  .chv-grid { display: grid; gap: 18px; flex: 1; }
+  .chv-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 310px; }
+  .chv-card--dual { padding: 22px 18px; gap: 14px; }
+  .chv-title { font-size: 26px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .chv-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.45; flex: 1; }
+  .chv-tier { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .chv-tier--action { border-left: 4px solid var(--kj-accent); }
+  .chv-tier-label { font-size: 19px; font-weight: 700; color: var(--kj-text-3); }
+  .chv-tier-label--accent { color: var(--kj-accent); }
+  .chv-tier-body { font-size: 21px; color: var(--kj-text); line-height: 1.38; }
+  .chv-out { font-size: 21px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 10px; }
+  .chv-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; padding: 9px 14px; border-radius: var(--kj-radius-sm); background: var(--kj-accent); color: var(--kj-accent-text); font-size: 19px; font-weight: 700; text-decoration: none; transition: opacity .15s; }
+  .chv-link-btn:hover { opacity: 0.88; }
+
+  /* Slow Animated Flow Arrows (Global v3.2) */
+  @keyframes kjFlowSlow { from { stroke-dashoffset: 66; } to { stroke-dashoffset: 0; } }
+  .kj-flow-slow { stroke-dasharray: 12 10; animation: kjFlowSlow 5.5s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .kj-flow-slow { animation: none; stroke-dasharray: none; } }
+
+  /* A18 Interactive Flow Architecture Diagram */
+  .arch-flow { position: relative; width: 1760px; height: 740px; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); overflow: hidden; }
+  .fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .fl-node { position: absolute; background: var(--kj-surface); border: 2px solid var(--kj-border); border-left: 6px solid var(--kj-accent); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .fl-node:hover { border-color: var(--kj-accent); transform: translateY(-2px); box-shadow: var(--kj-shadow-md); }
+  .fl-node-badge { font-size: 13px; font-weight: 700; color: var(--kj-text-3); line-height: 1.1; }
+  .fl-node-title { font-size: 19px; font-weight: 700; color: var(--kj-text); line-height: 1.2; }
+  .fl-node-sub { font-size: 15px; color: var(--kj-text-2); line-height: 1.25; }
+  .fl-legend { position: absolute; left: 18px; bottom: 12px; display: flex; align-items: center; gap: 18px; font-size: 15px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: 999px; padding: 5px 16px; }
+  .fl-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .fl-leg-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  /* A13 Harvey Table */
+  .arch-harvey { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .hv-table { width: 100%; border-collapse: collapse; background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); overflow: hidden; }
+  .hv-table th { background: var(--kj-bg); font-size: 25px; font-weight: 700; color: var(--kj-text); padding: 18px 18px; border-bottom: 2px solid var(--kj-divider); text-align: center; }
+  .hv-table th:first-child { text-align: left; padding-left: 28px; }
+  .hv-table--text th { text-align: left; }
+  .hv-th-inner { display: inline-flex; align-items: center; gap: 8px; }
+  .hv-table td { padding: 15px 18px; border-bottom: 1px solid var(--kj-divider); font-size: 23px; color: var(--kj-text); }
+  .hv-row-label { font-weight: 700; padding-left: 28px !important; }
+  .hv-cell { text-align: center; }
+  .hv-cell--text { text-align: left; font-size: 21px; line-height: 1.42; vertical-align: top; word-break: keep-all; }
+  .hv-pct { display: inline-block; margin-left: 10px; font-size: 22px; color: var(--kj-text-2); vertical-align: middle; }
+  .hv-legend { display: flex; justify-content: flex-end; gap: 18px; font-size: 15px; color: var(--kj-text-3); align-items: center; margin-top: 8px; padding-right: 4px; }
+  .hv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .hv-legend svg { width: 18px; height: 18px; }
+
+  /* A14 Before / After */
+  .arch-ba { width: 1760px; height: 680px; display: grid; grid-template-columns: 1fr 112px 1fr; gap: 28px; align-items: center; }
+  .ba-card { height: 600px; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 42px; display: flex; flex-direction: column; gap: 24px; }
+  .ba-after { background: var(--kj-surface); border: 3px solid var(--kj-accent); }
+  .ba-badge { align-self: flex-start; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .ba-badge-after { background: var(--kj-accent); color: var(--kj-accent-text); }
+  .ba-title { font-size: 38px; font-weight: 700; color: var(--kj-text); }
+  .ba-list { display: flex; flex-direction: column; gap: 20px; }
+  .ba-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .ba-arrow { display: flex; align-items: center; justify-content: center; }
+
+  /* A15 Decision Gate (Full Safe Area v3.1) */
+  .arch-dg { width: 1760px; height: 760px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .dg-question { font-size: 30px; font-weight: 700; color: var(--kj-text); background: var(--kj-bg); border-left: 8px solid var(--kj-accent); padding: 18px 26px; border-radius: var(--kj-radius-sm); display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .dg-grid { display: grid; gap: 28px; flex: 1; min-height: 0; }
+  .dg-card { background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .dg-rec { border-color: var(--kj-accent); background: var(--kj-bg); }
+  .dg-rec-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent-text); background: var(--kj-accent); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-opt-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-title { font-size: 34px; font-weight: 700; color: var(--kj-text); margin: 4px 0; }
+  .dg-section-label { font-size: 24px; font-weight: 700; color: var(--kj-text-3); margin-top: 4px; }
+  .dg-list { margin: 0; padding-left: 26px; font-size: 24px; line-height: 1.45; color: var(--kj-text); }
+  .dg-choice { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--kj-text); padding-top: 14px; border-top: 1px solid var(--kj-divider); cursor: pointer; }
+  .dg-choice input { width: 28px; height: 28px; accent-color: var(--kj-accent); }
+  .dg-impact-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; flex-shrink: 0; }
+  .dg-impact-item { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .dg-impact-label { font-size: 24px; color: var(--kj-text-3); font-weight: 700; }
+  .dg-impact-val { font-size: 26px; color: var(--kj-text); font-weight: 700; }
+
+  /* A17 Interactive Simulator (Power BI Style v3.1) */
+  .arch-sim { width: 1760px; height: 750px; display: grid; grid-template-columns: 500px 1fr; gap: 28px; align-items: stretch; }
+  .sim-panel { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; }
+  .sim-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sim-panel-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .sim-reset-btn { border: 1px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text-2); border-radius: var(--kj-radius-sm); padding: 6px 14px; font-size: 24px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; }
+  .sim-reset-btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .sim-slicer-group { display: flex; flex-direction: column; gap: 8px; }
+  .sim-slicer-label { font-size: 24px; font-weight: 700; color: var(--kj-text-2); }
+  .sim-slicers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sim-slicer-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-pill); padding: 6px 14px; font-size: 20px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; white-space: nowrap; }
+  .sim-slicer-btn.is-active { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .sim-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sim-preset-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-sm); padding: 8px 6px; font-size: 19px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; white-space: nowrap; }
+  .sim-preset-btn.is-active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .sim-sliders { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+  .sim-control { display: flex; flex-direction: column; gap: 6px; }
+  .sim-control-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 24px; }
+  .sim-control-label { color: var(--kj-text); font-weight: 700; }
+  .sim-control-val { color: var(--kj-accent); font-weight: 700; }
+  .sim-slider { width: 100%; accent-color: var(--kj-accent); height: 10px; cursor: pointer; }
+  .sim-note { font-size: 24px; color: var(--kj-text-3); border-top: 1px solid var(--kj-divider); padding-top: 8px; }
+
+  .sim-dashboard { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .sim-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .sim-kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-top: 6px solid var(--kj-text-2); border-radius: var(--kj-radius); padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sim-kpi-accent { border-top-color: var(--kj-accent); background: var(--kj-surface); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .sim-kpi-label { font-size: 20px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sim-kpi-value { font-size: 34px; font-weight: 700; color: var(--kj-text); line-height: 1.15; white-space: nowrap; }
+  .sim-kpi-accent .sim-kpi-value { color: var(--kj-accent); }
+  .sim-kpi-sub { font-size: 18px; color: var(--kj-text-3); white-space: nowrap; }
+  .sim-bottom-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; flex: 1; min-height: 0; }
+  .sim-chart-card, .sim-table-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .sim-chart-title { font-size: 23px; font-weight: 700; color: var(--kj-text); }
+  .sim-chart-svg { flex: 1; width: 100%; min-height: 280px; }
+  .sim-summary-table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  .sim-summary-table th { text-align: left; padding: 5px 6px; border-bottom: 2px solid var(--kj-divider); color: var(--kj-text-2); font-weight: 700; white-space: nowrap; }
+  .sim-summary-table th:last-child, .sim-summary-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .sim-summary-table td { padding: 5px 6px; border-bottom: 1px solid var(--kj-divider); color: var(--kj-text); white-space: nowrap; }
+  .sim-summary-table .sim-cost-row td { font-size: 17px; padding: 4px 6px; color: var(--kj-text-2); }
+  .sim-summary-table .sim-op-row td { border-top: 2px solid var(--kj-text); border-bottom: none; font-size: 19px; font-weight: 700; padding: 6px 6px 2px; }
+  .sim-op-pos { color: var(--kj-success) !important; }
+  .sim-op-neg { color: var(--kj-error) !important; }
+
+  /* Detail Popup Docked Bottom-Right inside Stage (non-blocking) */
+  .deck-popup-backdrop {
+    position: absolute; inset: 0; background: transparent; pointer-events: none; z-index: 50;
+    display: none; align-items: flex-end; justify-content: flex-end; padding: 0 56px 92px 0;
+  }
+  .deck-popup-backdrop.open { display: flex; }
+  .deck-popup-card {
+    pointer-events: auto;
+    width: auto; min-width: 440px; max-width: 780px; max-height: 540px; overflow-y: auto; background: var(--kj-surface); border-radius: var(--kj-radius);
+    border: 2px solid var(--kj-border); border-left: 10px solid var(--kj-accent);
+    padding: 28px 34px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    display: flex; flex-direction: column; gap: 16px; position: relative;
+  }
+  .deck-popup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .deck-popup-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-bottom: 4px; }
+  .deck-popup-title { margin: 0; font-size: 32px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .deck-popup-close {
+    border: 2px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text);
+    border-radius: var(--kj-radius-sm); padding: 6px 16px; font-size: 24px; font-weight: 700;
+    font-family: var(--kj-font); cursor: pointer; flex-shrink: 0;
+  }
+  .deck-popup-close:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .deck-popup-metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+  .deck-popup-chip { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-pill); padding: 6px 16px; font-size: 24px; font-weight: 700; color: var(--kj-text); }
+  .deck-popup-body { font-size: 24px; line-height: 1.55; color: var(--kj-text-2); white-space: pre-line; }
+
+  /* A16 Timeline Roadmap */
+  .arch-tl { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .tl-grid { display: grid; gap: 24px; }
+  .tl-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 390px; }
+  .tl-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .tl-list { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.5; color: var(--kj-text-2); flex: 1; }
+  .tl-gate { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 12px; }
+
+  /* 우측 1/4 고정 의견 패널 */
+  .panel {
+    background: var(--kj-surface);
+    border-left: 1px solid var(--kj-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100dvh - 102px);
+    overflow-y: auto;
+    min-width: 280px;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--kj-text); }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--kj-text-2); background: var(--kj-bg); border: 1px dashed var(--kj-border); border-radius: var(--kj-radius-sm); padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px; background: var(--kj-surface); display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--kj-accent); }
+  .pin-del { border: none; background: transparent; color: var(--kj-text-2); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--kj-border); border-radius: 6px; padding: 8px; font-size: 13px; font-family: var(--kj-font); resize: vertical; min-height: 56px; color: var(--kj-text); background: var(--kj-surface); }
+  .status-badge { border-radius: var(--kj-radius-sm); padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text-2); }
+  .status-badge.ok { border-color: var(--kj-success); color: var(--kj-success); font-weight: 700; }
+  .status-badge.warn { border-color: var(--kj-warning); color: var(--kj-text); font-weight: 700; }
+  .status-badge.err { border-color: var(--kj-error); color: var(--kj-error); font-weight: 700; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--kj-divider); padding-top: 10px; margin-top: auto; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--kj-text); color: var(--kj-surface); padding: 10px 16px; border-radius: var(--kj-radius-sm); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; min-height: auto; }
+    .stage-viewport { padding: 8px; min-height: 220px; }
+    .panel { border-left: none; border-top: 1px solid var(--kj-border); max-height: none; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span style="font-size:18px;font-weight:700;color:var(--kj-text);letter-spacing:0.04em;">IASO</span>
+      </div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">법률사무소 법현 조직-인력 및 운영체계 방안</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <button id="transcriptToggle" class="btn" type="button" aria-expanded="false" aria-controls="transcriptDrawer">대본 보기</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <section id="transcriptDrawer" class="transcript-drawer" aria-label="음성 브리핑 대본">
+    <div class="transcript-head">음성 브리핑 대본 (클릭하면 해당 시점으로 이동합니다)</div>
+    <div id="transcriptCues" class="transcript-cues"></div>
+  </section>
+
+  <main class="layout">
+    <section class="stage-viewport" id="stageViewport" aria-label="16:9 슬라이드 스테이지 영역">
+      <div class="stage-scale-box" id="stageScaleBox">
+        <div class="slide-stage" id="slideStage" aria-label="슬라이드 비주얼 캔버스">
+          <header class="stage-header" id="stageHeader">
+            <span class="stage-badge" id="stageBadge"></span>
+            <h2 class="stage-action-title" id="stageActionTitle"></h2>
+            <div class="stage-divider"></div>
+          </header>
+          <div class="stage-body" id="slideBody"></div>
+          <footer class="stage-footer" id="stageFooter">
+            <div class="ft-left">
+              <span style="font-size:24px;font-weight:700;color:var(--kj-text);letter-spacing:0.02em;">IASO</span>
+              <span class="ft-source" id="stageSource"></span>
+            </div>
+            <span class="ft-page" id="stagePage"></span>
+          </footer>
+          <div class="deck-popup-backdrop" id="deckPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="deckPopupTitle">
+            <div class="deck-popup-card" id="deckPopupCard">
+              <div class="deck-popup-head">
+                <div>
+                  <span class="deck-popup-badge" id="deckPopupBadge"></span>
+                  <h3 class="deck-popup-title" id="deckPopupTitle"></h3>
+                </div>
+                <button type="button" class="deck-popup-close" id="deckPopupClose">닫기</button>
+              </div>
+              <div class="deck-popup-metrics" id="deckPopupMetrics"></div>
+              <div class="deck-popup-body" id="deckPopupBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--kj-text-2);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--kj-text-2);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "beophyeon-ops-model", "title": "법률사무소 법현 조직-인력 및 운영체계 방안", "subtitle": "10_사업기획 / 15_운영체계 정본 (어쏘 고용 모델, 패러리걸 협업, 법현-이아소 경계)", "badge": "15_운영체계 정본", "recipient_email": "kj5303@gmail.com", "slides": [{"id": "s0", "badge": "15_운영체계 정본", "short_title": "조직-인력 및 운영체계", "action_title": "어쏘 고용 방식과 패러리걸 고속 협업, 법현-이아소 역할 경계를 확정합니다", "archetype": "cover", "data": {"kicker": "15_OPS_MODEL MASTER PLAN v1.0", "title": "법률사무소 법현 조직-인력 및 운영체계 방안", "subtitle": "10_사업기획 / 15_운영체계 기준 (어쏘 보상-강남 모델 비교, 패러리걸 협업, 사건 누적 50건+ 병목 해소)", "brand_text": "IASO", "brand_sub": "법률사무소 법현 x 주식회사 이아소", "meta": [{"label": "작성 기준일", "value": "2026-12-29"}, {"label": "문서 버전", "value": "v1.0 (15_운영체계 정본)"}, {"label": "연계 정본", "value": "법현_조직_인력_및_운영체계_방안.md"}, {"label": "손익 연동", "value": "통합재무및손익계획서.xlsx"}], "highlights": ["어쏘 운영 모델: 1~10건 전담 월급 650만 + 10건 초과 40% 하이브리드 (BEP 4.01건, 15건 이익 3,094만)", "강남 치과-안과 네트워크형: 분업 효율은 패러리걸로 흡수, 이아소는 월 200만 고정으로 제34조 준수", "고속 협업 구조: 패러리걸 자료 정리 + AI 초안 + 어쏘 100% 법률 승인 집중으로 처리량 2~3배 향상", "사건 누적 50건+ 병목: 초기 방안 A(정형화) 안착 -\u003e 중기 방안 B(로렌 자동화) + 어쏘 확장 결합"]}, "source_note": "정본: 00_Service_model/10_사업기획/15_운영체계/법현_조직_인력_및_운영체계_방안.md (2026-12-29)", "voice_script": "법률사무소 법현의 조직, 인력 및 운영체계 방안입니다. 어쏘 변호사 고용 모델 비교와 강남 치과-안과 네트워크형 모델의 법적 경계, 월 본안 수임 건수별 고정 월급제 대비 30, 40, 50퍼센트 매출 배분 손익분기점 비교, 패러리걸 고속 협업 흐름, 그리고 사건 누적 50건 이상 병목 해소 방안까지 총 7장으로 정리했습니다.", "body_html": "\u003cdiv class=\"arch-cover\"\u003e\n  \u003cdiv class=\"cov-accent-bar\"\u003e\u003c/div\u003e\n  \u003cdiv class=\"cov-grid\"\u003e\n    \u003cdiv class=\"cov-left\"\u003e\n      \u003cdiv class=\"cov-kicker\"\u003e15_OPS_MODEL MASTER PLAN v1.0\u003c/div\u003e\n      \u003ch1 class=\"cov-title\"\u003e법률사무소 법현 조직-인력 및 운영체계 방안\u003c/h1\u003e\n      \u003cp class=\"cov-subtitle\"\u003e10_사업기획 / 15_운영체계 기준 (어쏘 보상-강남 모델 비교, 패러리걸 협업, 사건 누적 50건+ 병목 해소)\u003c/p\u003e\n      \u003cdiv class=\"cov-lockup\"\u003e\n        \u003cdiv class=\"cov-brand-stack\"\u003e\n          \u003cspan class=\"cov-brand\"\u003eIASO\u003c/span\u003e\n          \u003cspan class=\"cov-brand-sub\"\u003e법률사무소 법현 x 주식회사 이아소\u003c/span\u003e\n        \u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"cov-right\"\u003e\n      \u003cdiv class=\"cov-summary-card\"\u003e\n        \u003cdiv class=\"cov-card-label\"\u003e검토 요약\u003c/div\u003e\n        \u003cdiv class=\"cov-hl-list\"\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e어쏘 운영 모델: 1~10건 전담 월급 650만 + 10건 초과 40% 하이브리드 (BEP 4.01건, 15건 이익 3,094만)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e강남 치과-안과 네트워크형: 분업 효율은 패러리걸로 흡수, 이아소는 월 200만 고정으로 제34조 준수\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e고속 협업 구조: 패러리걸 자료 정리 + AI 초안 + 어쏘 100% 법률 승인 집중으로 처리량 2~3배 향상\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e사건 누적 50건+ 병목: 초기 방안 A(정형화) 안착 -&gt; 중기 방안 B(로렌 자동화) + 어쏘 확장 결합\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv class=\"cov-meta-list\"\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e작성 기준일\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e2026-12-29\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e문서 버전\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003ev1.0 (15_운영체계 정본)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e연계 정본\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e법현_조직_인력_및_운영체계_방안.md\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e손익 연동\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e통합재무및손익계획서.xlsx\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 5.89, "text": "법률사무소 법현의 조직, 인력 및 운영체계 방안입니다."}, {"start": 5.84, "end": 29.66, "text": "어쏘 변호사 고용 모델 비교와 강남 치과-안과 네트워크형 모델의 법적 경계, 월 본안 수임 건수별 고정 월급제 대비 30, 40, 50퍼센트 매출 배분 손익분기점 비교, 패러리걸 고속 협업 흐름, 그리고 사건 누적 50건 이상 병목 해소 방안까지 총 7장으로 정리했습니다."}]}, {"id": "s1", "badge": "1장 어쏘 고용 모델", "short_title": "어쏘 월급제 vs 매출 배분 비교", "action_title": "초기 전담 월급제로 품질을 잡고 성장기에 성과급-공동수임으로 확장합니다", "archetype": "decision_gate", "data": {"question": "핵심 의사결정: 전담 어쏘 변호사 보상 및 확장 모델을 어떤 방식으로 확정할 것인가?", "options": [{"badge": "A안 (초기 기본)", "title": "전담 월급 고용제 (월 650만)", "recommended": false, "pros": ["11만 정밀 진단과 15분 브리핑을 빠르고 성실하게 수행", "수임이 늘수록 법현의 영업이익 레버리지 극대화", "표준 근로계약으로 법적-품질 통제 리스크 없음"], "cons": ["초기 수임이 적은 달에도 월 650만 원 고정비 발생"]}, {"badge": "B안 (비교안)", "title": "매출 배분-프랜차이즈형 (별산제)", "recommended": false, "pros": ["초기 고정 인건비 0원으로 적자 부담 최소화", "사건이 몰릴 때 외부 협력 변호사 탄력 투입 가능"], "cons": ["소액 11만 진단 기피 및 고액 본안만 선별할 우려", "단순 명의대여 금지, 수임 확대 시 이익률 구조적 제한"]}, {"badge": "C안 (권장 확정안)", "title": "초기 월급제 + 확장기 성과급-공동수임", "recommended": true, "pros": ["1단계(월 1~10건): 전담 월급 어쏘 1명으로 응답-품질 100% 통제", "2단계(10건 초과): 초과 성과급 지급 + 2호 어쏘 증원", "3단계(전국 확장): 지방-특수 사건만 합법적 건별 공동수임"], "cons": ["초기 1명분 고정비는 필요 (통합 엑셀 손익표에 이미 반영)"]}], "impact_summary": [{"label": "초기 전담 인력", "value": "어쏘 1 + 패러리걸 1"}, {"label": "초기 월 직접노무비", "value": "970만 원 (엑셀 반영)"}, {"label": "법적 리스크 등급", "value": "낮음 (변호사법 준수)"}, {"label": "확장 전환 기준", "value": "월 본안 10건 초과 시"}]}, "source_note": "참고: 변호사 간 공동수임-내부 성과급은 적법하나, 비변호사(이아소-외부) % 배분 및 단순 명의대여는 변호사법 제34조 금지", "voice_script": "가장 중요한 어쏘 변호사 운영 모델 비교입니다. A안 전담 월급제는 초기 고정비가 들지만 11만 원 정밀 진단과 15분 전화 브리핑을 빠짐없이 처리해 본안 전환율을 높일 수 있습니다. B안 매출 배분-프랜차이즈형은 고정비가 없지만 소액 진단을 기피하고 품질 통제가 어려워질 위험이 큽니다. 따라서 초기에는 전담 월급 어쏘 1명으로 품질을 잡고, 월 10건을 넘어서면 초과 성과급과 합법적 건별 공동수임으로 확장하는 C안 하이브리드를 권장합니다.", "body_html": "\u003cdiv class=\"arch-dg\"\u003e\n  \u003cdiv class=\"dg-question\"\u003e\u003csvg class=\"kj-ico\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z\"/\u003e\u003cpath d=\"M9 12l2 2 4-4\"/\u003e\u003c/svg\u003e\u003cspan\u003e핵심 의사결정: 전담 어쏘 변호사 보상 및 확장 모델을 어떤 방식으로 확정할 것인가?\u003c/span\u003e\u003c/div\u003e\n  \u003cdiv class=\"dg-grid\" style=\"grid-template-columns:repeat(3,1fr);\"\u003e\n        \u003cdiv class=\"dg-card\"\u003e\n          \u003cdiv class=\"dg-card-top\"\u003e\u003cspan class=\"dg-opt-badge\"\u003e선택 1\u003c/span\u003e\u003c/div\u003e\n          \u003cdiv class=\"dg-title\"\u003e전담 월급 고용제 (월 650만)\u003c/div\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e장점\u003c/div\u003e\n          \u003cul class=\"dg-list dg-pros\"\u003e\u003cli\u003e11만 정밀 진단과 15분 브리핑을 빠르고 성실하게 수행\u003c/li\u003e\u003cli\u003e수임이 늘수록 법현의 영업이익 레버리지 극대화\u003c/li\u003e\u003cli\u003e표준 근로계약으로 법적-품질 통제 리스크 없음\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e유의 사항\u003c/div\u003e\n          \u003cul class=\"dg-list dg-cons\"\u003e\u003cli\u003e초기 수임이 적은 달에도 월 650만 원 고정비 발생\u003c/li\u003e\u003c/ul\u003e\n          \u003clabel class=\"dg-choice\" data-interactive=\"true\"\u003e\n            \u003cinput type=\"checkbox\" data-decision-opt=\"0\"\u003e 이 안으로 결정\n          \u003c/label\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"dg-card\"\u003e\n          \u003cdiv class=\"dg-card-top\"\u003e\u003cspan class=\"dg-opt-badge\"\u003e선택 2\u003c/span\u003e\u003c/div\u003e\n          \u003cdiv class=\"dg-title\"\u003e매출 배분-프랜차이즈형 (별산제)\u003c/div\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e장점\u003c/div\u003e\n          \u003cul class=\"dg-list dg-pros\"\u003e\u003cli\u003e초기 고정 인건비 0원으로 적자 부담 최소화\u003c/li\u003e\u003cli\u003e사건이 몰릴 때 외부 협력 변호사 탄력 투입 가능\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e유의 사항\u003c/div\u003e\n          \u003cul class=\"dg-list dg-cons\"\u003e\u003cli\u003e소액 11만 진단 기피 및 고액 본안만 선별할 우려\u003c/li\u003e\u003cli\u003e단순 명의대여 금지, 수임 확대 시 이익률 구조적 제한\u003c/li\u003e\u003c/ul\u003e\n          \u003clabel class=\"dg-choice\" data-interactive=\"true\"\u003e\n            \u003cinput type=\"checkbox\" data-decision-opt=\"1\"\u003e 이 안으로 결정\n          \u003c/label\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"dg-card dg-rec\"\u003e\n          \u003cdiv class=\"dg-card-top\"\u003e\u003cspan class=\"dg-rec-badge\"\u003e권고안\u003c/span\u003e\u003c/div\u003e\n          \u003cdiv class=\"dg-title\"\u003e초기 월급제 + 확장기 성과급-공동수임\u003c/div\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e장점\u003c/div\u003e\n          \u003cul class=\"dg-list dg-pros\"\u003e\u003cli\u003e1단계(월 1~10건): 전담 월급 어쏘 1명으로 응답-품질 100% 통제\u003c/li\u003e\u003cli\u003e2단계(10건 초과): 초과 성과급 지급 + 2호 어쏘 증원\u003c/li\u003e\u003cli\u003e3단계(전국 확장): 지방-특수 사건만 합법적 건별 공동수임\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"dg-section-label\"\u003e유의 사항\u003c/div\u003e\n          \u003cul class=\"dg-list dg-cons\"\u003e\u003cli\u003e초기 1명분 고정비는 필요 (통합 엑셀 손익표에 이미 반영)\u003c/li\u003e\u003c/ul\u003e\n          \u003clabel class=\"dg-choice\" data-interactive=\"true\"\u003e\n            \u003cinput type=\"checkbox\" data-decision-opt=\"2\"\u003e 이 안으로 결정\n          \u003c/label\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"dg-impact-bar\"\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e초기 전담 인력\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e어쏘 1 + 패러리걸 1\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e초기 월 직접노무비\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e970만 원 (엑셀 반영)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e법적 리스크 등급\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e낮음 (변호사법 준수)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"dg-impact-item\"\u003e\u003cspan class=\"dg-impact-label\"\u003e확장 전환 기준\u003c/span\u003e\u003cspan class=\"dg-impact-val\"\u003e월 본안 10건 초과 시\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 4.97, "text": "가장 중요한 어쏘 변호사 운영 모델 비교입니다."}, {"start": 4.92, "end": 15.56, "text": "A안 전담 월급제는 초기 고정비가 들지만 11만 원 정밀 진단과 15분 전화 브리핑을 빠짐없이 처리해 본안 전환율을 높일 수 있습니다."}, {"start": 15.56, "end": 24.45, "text": "B안 매출 배분-프랜차이즈형은 고정비가 없지만 소액 진단을 기피하고 품질 통제가 어려워질 위험이 큽니다."}, {"start": 24.45, "end": 36.66, "text": "따라서 초기에는 전담 월급 어쏘 1명으로 품질을 잡고, 월 10건을 넘어서면 초과 성과급과 합법적 건별 공동수임으로 확장하는 C안 하이브리드를 권장합니다."}]}, {"id": "s2", "badge": "2장 강남 모델-BEP 비교", "short_title": "강남 네트워크형 및 BEP 비교", "action_title": "강남 모델의 분업만 흡수하고 4건 BEP 이후 고정-하이브리드로 수익을 지킵니다", "archetype": "executive_kpi_cards", "data": {"items": [{"label": "고정 월급제 (월 650만)", "value": "4.01건", "unit": "월 본안 BEP (매출 1,442만)", "delta": "10건 이익 2,079만 (57.8%)", "delta_type": "info", "highlight": true, "note": "11만 진단-브리핑 100% 통제, 10건 초과 시 증원 필요", "subtitle": "A안 고정 월급제 (단독80+복합20 기준)", "body": "어쏘 제외 월 고정비 740만 원과 고정 어쏘 650만 원을 합산한 손익분기점은 4.01건입니다. 10건 도달 시 영업이익 2,079만 원(57.8%)으로 수익 레버리지가 가장 크나 1인 처리 한계(10건)를 넘으면 2호 증원 또는 초과 보상이 필요합니다.", "metrics": [{"label": "2건 / 4건 영업이익", "value": "-696만 / -2만"}, {"label": "6건 / 8건 영업이익", "value": "+692만 / +1,385만"}, {"label": "10건 / 15건 영업이익", "value": "+2,079만 / +3,814만"}]}, {"label": "매출 배분 30% / 40%", "value": "3.1~3.7건", "unit": "월 본안 BEP (고정비 부담 0)", "delta": "4.5~6.0건부터 고정급 역전", "delta_type": "info", "highlight": false, "note": "초기 적자 방어에 유리하나 6건 이후 이익률 하락", "subtitle": "B안 매출 배분 30%-40% 변동 Factor", "body": "어쏘 고정 급여가 없어 2건 적자가 -262만~-334만 원으로 줄고 BEP도 3.10~3.65건으로 낮습니다. 그러나 30% 배분은 6.02건, 40% 배분은 4.51건부터 보상액이 월 650만 원을 초과해 중기 영업이익률이 35.8~45.8%(10건 기준)로 낮아집니다.", "metrics": [{"label": "30% BEP / 무차별", "value": "3.10건 / 6.02건"}, {"label": "40% BEP / 무차별", "value": "3.65건 / 4.51건"}, {"label": "10건 영업이익(30/40%)", "value": "1,649만 / 1,289만"}]}, {"label": "매출 배분 50% (별산제)", "value": "4.43건", "unit": "월 본안 BEP (고정급보다 높음)", "delta": "15건 시 어쏘 지급 2,700만", "delta_type": "warning", "highlight": false, "note": "3.61건 초과 시 650만 초과 지급으로 수익 잠식", "subtitle": "B안 50% 배분 역전 현상", "body": "월 3.61건을 넘어서면 50% 배분 지급액이 고정 월급 650만 원을 초과하므로, 오히려 50% 배분의 손익분기점(4.43건)이 고정 월급제(4.01건)보다 높아집니다. 15건 수임 시 어쏘에게 월 2,700만 원이 지급되어 법현 영업이익률이 32.7%에 머무릅니다.", "metrics": [{"label": "고정650 대비 무차별", "value": "3.61건"}, {"label": "10건 영업이익(이익률)", "value": "929만 (25.8%)"}, {"label": "15건 영업이익(이익률)", "value": "1,764만 (32.7%)"}]}, {"label": "강남 치과-안과 네트워크형", "value": "제34조", "unit": "변호사법 vs 의료법 제33조 경계", "delta": "이아소 월 200만 고정 분리", "delta_type": "success", "highlight": false, "note": "상담실장-\u003e패러리걸 치환, 비변호사 %배분 차단", "subtitle": "강남 치과-안과 네트워크형 BM 비교 및 규제 경계", "body": "강남 치과-안과 네트워크는 별도 MSO와 상담실장 분업으로 가격을 파괴합니다. 의료법 제33조(사무장병원 금지) 대비 변호사법 제34조는 비변호사 이익분배를 전면 금지하므로, 이아소는 월 200만 원 고정 용역비로 단일화하고 상담실장 기능은 패러리걸(비법률 안내)로 치환합니다.", "metrics": [{"label": "이아소(MSO) 정산", "value": "월 200만 고정"}, {"label": "상담실장 대응 인력", "value": "패러리걸(판단금지)"}, {"label": "지명도 기반 확장", "value": "5대 전문성+공동수임"}]}], "takeaway": "권고(C안 하이브리드): 1~10건 고정 650만(10건 이익 2,079만, 57.8%) + 초과분 40% 배분(15건 이익 3,094만, 57.3%)으로 품질-확장성 동시 확보"}, "source_note": "재무 연동: 통합재무및손익계획서.xlsx [어쏘_보상모델_비교] 시트 (단독80% 300만 + 복합20% 600만 = 평균 360만, 성공보수 제외 보수적 기준)", "voice_script": "강남 치과와 안과 네트워크형 모델 비교와 보상 방식별 손익분기점 분석입니다. 강남 의료 네트워크는 별도 MSO와 상담실장 분업으로 전환율을 높이지만, 변호사법 제34조는 비변호사와의 이익 분배를 엄격히 금지합니다. 따라서 이아소는 월 200만 원 고정 용역비로 분리하고, 상담실장 역할은 법률 판단이 금지된 패러리걸이 맡습니다. 재무 시뮬레이션 결과 고정 월급 650만 원의 손익분기점은 월 4.01건이며, 50퍼센트 매출 배분은 3.61건부터 고정급보다 비용이 커져 오히려 손익분기점이 4.43건으로 올라갑니다. 10건까지는 고정 월급제로 57.8퍼센트 고마진을 지키고 10건 초과분만 40퍼센트 배분하는 하이브리드 구조가 가장 유리합니다.", "body_html": "\u003cdiv class=\"arch-kpi\"\u003e\n  \u003cdiv class=\"kpi-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"고정 월급제 (월 650만)\" data-popup-subtitle=\"A안 고정 월급제 (단독80+복합20 기준)\" data-popup-body=\"어쏘 제외 월 고정비 740만 원과 고정 어쏘 650만 원을 합산한 손익분기점은 4.01건입니다. 10건 도달 시 영업이익 2,079만 원(57.8%)으로 수익 레버리지가 가장 크나 1인 처리 한계(10건)를 넘으면 2호 증원 또는 초과 보상이 필요합니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;2건 / 4건 영업이익&quot;, &quot;value&quot;: &quot;-696만 / -2만&quot;}, {&quot;label&quot;: &quot;6건 / 8건 영업이익&quot;, &quot;value&quot;: &quot;+692만 / +1,385만&quot;}, {&quot;label&quot;: &quot;10건 / 15건 영업이익&quot;, &quot;value&quot;: &quot;+2,079만 / +3,814만&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e고정 월급제 (월 650만)\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-accent)\"\u003e4.01건\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e월 본안 BEP (매출 1,442만)\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-info);border-color:var(--kj-info)\"\u003e10건 이익 2,079만 (57.8%)\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e11만 진단-브리핑 100% 통제, 10건 초과 시 증원 필요\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"매출 배분 30% / 40%\" data-popup-subtitle=\"B안 매출 배분 30%-40% 변동 Factor\" data-popup-body=\"어쏘 고정 급여가 없어 2건 적자가 -262만~-334만 원으로 줄고 BEP도 3.10~3.65건으로 낮습니다. 그러나 30% 배분은 6.02건, 40% 배분은 4.51건부터 보상액이 월 650만 원을 초과해 중기 영업이익률이 35.8~45.8%(10건 기준)로 낮아집니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;30% BEP / 무차별&quot;, &quot;value&quot;: &quot;3.10건 / 6.02건&quot;}, {&quot;label&quot;: &quot;40% BEP / 무차별&quot;, &quot;value&quot;: &quot;3.65건 / 4.51건&quot;}, {&quot;label&quot;: &quot;10건 영업이익(30/40%)&quot;, &quot;value&quot;: &quot;1,649만 / 1,289만&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e매출 배분 30% / 40%\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e3.1~3.7건\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e월 본안 BEP (고정비 부담 0)\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-info);border-color:var(--kj-info)\"\u003e4.5~6.0건부터 고정급 역전\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e초기 적자 방어에 유리하나 6건 이후 이익률 하락\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"매출 배분 50% (별산제)\" data-popup-subtitle=\"B안 50% 배분 역전 현상\" data-popup-body=\"월 3.61건을 넘어서면 50% 배분 지급액이 고정 월급 650만 원을 초과하므로, 오히려 50% 배분의 손익분기점(4.43건)이 고정 월급제(4.01건)보다 높아집니다. 15건 수임 시 어쏘에게 월 2,700만 원이 지급되어 법현 영업이익률이 32.7%에 머무릅니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;고정650 대비 무차별&quot;, &quot;value&quot;: &quot;3.61건&quot;}, {&quot;label&quot;: &quot;10건 영업이익(이익률)&quot;, &quot;value&quot;: &quot;929만 (25.8%)&quot;}, {&quot;label&quot;: &quot;15건 영업이익(이익률)&quot;, &quot;value&quot;: &quot;1,764만 (32.7%)&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e매출 배분 50% (별산제)\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e4.43건\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e월 본안 BEP (고정급보다 높음)\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-warning);border-color:var(--kj-warning)\"\u003e15건 시 어쏘 지급 2,700만\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e3.61건 초과 시 650만 초과 지급으로 수익 잠식\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"강남 치과-안과 네트워크형\" data-popup-subtitle=\"강남 치과-안과 네트워크형 BM 비교 및 규제 경계\" data-popup-body=\"강남 치과-안과 네트워크는 별도 MSO와 상담실장 분업으로 가격을 파괴합니다. 의료법 제33조(사무장병원 금지) 대비 변호사법 제34조는 비변호사 이익분배를 전면 금지하므로, 이아소는 월 200만 원 고정 용역비로 단일화하고 상담실장 기능은 패러리걸(비법률 안내)로 치환합니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;이아소(MSO) 정산&quot;, &quot;value&quot;: &quot;월 200만 고정&quot;}, {&quot;label&quot;: &quot;상담실장 대응 인력&quot;, &quot;value&quot;: &quot;패러리걸(판단금지)&quot;}, {&quot;label&quot;: &quot;지명도 기반 확장&quot;, &quot;value&quot;: &quot;5대 전문성+공동수임&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e강남 치과-안과 네트워크형\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e제34조\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e변호사법 vs 의료법 제33조 경계\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-success);border-color:var(--kj-success)\"\u003e이아소 월 200만 고정 분리\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e상담실장-&gt;패러리걸 치환, 비변호사 %배분 차단\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e조사 근거 보기\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"kpi-takeaway\"\u003e\u003csvg class=\"kj-ico\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M9 18h6\"/\u003e\u003cpath d=\"M10 21h4\"/\u003e\u003cpath d=\"M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.4 1.3 2.3h4.4c.1-.9.6-1.8 1.3-2.3A6 6 0 0 0 12 3z\"/\u003e\u003c/svg\u003e\u003cspan\u003e권고(C안 하이브리드): 1~10건 고정 650만(10건 이익 2,079만, 57.8%) + 초과분 40% 배분(15건 이익 3,094만, 57.3%)으로 품질-확장성 동시 확보\u003c/span\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 7.47, "text": "강남 치과와 안과 네트워크형 모델 비교와 보상 방식별 손익분기점 분석입니다."}, {"start": 7.42, "end": 19.42, "text": "강남 의료 네트워크는 별도 MSO와 상담실장 분업으로 전환율을 높이지만, 변호사법 제34조는 비변호사와의 이익 분배를 엄격히 금지합니다."}, {"start": 19.42, "end": 29.04, "text": "따라서 이아소는 월 200만 원 고정 용역비로 분리하고, 상담실장 역할은 법률 판단이 금지된 패러리걸이 맡습니다."}, {"start": 29.04, "end": 45.76, "text": "재무 시뮬레이션 결과 고정 월급 650만 원의 손익분기점은 월 4.01건이며, 50퍼센트 매출 배분은 3.61건부터 고정급보다 비용이 커져 오히려 손익분기점이 4.43건으로 올라갑니다."}, {"start": 45.76, "end": 56.67, "text": "10건까지는 고정 월급제로 57.8퍼센트 고마진을 지키고 10건 초과분만 40퍼센트 배분하는 하이브리드 구조가 가장 유리합니다."}]}, {"id": "s3", "badge": "3장 역할 분담", "short_title": "패러리걸 vs 어쏘-대표 역할", "action_title": "패러리걸이 자료 정리와 기한 관리를 맡아 어쏘는 법률 판단에만 집중합니다", "archetype": "before_after", "data": {"before": {"title": "전담 패러리걸 1명 (행정-기한-일정 전담)", "badge": "월 320만 원 / 비법률 전담", "items": ["접수 보조: 의뢰인 처분통지서 스캔 확인, 증거 목록화 및 누락 서류 안내", "기한 관리: 30일-90일 법정 마감일(D-Day) 시스템 등록 및 15분 전화예약 조율", "후속 안내: 진단 후 미계약 고객 D+2, D+7 정중한 기한 안내 연락 및 송달 추적", "절대 금지 선: 법률 승소 예측, 법령 해석 답변, 변호사 미승인 서면 단독 발송 불가"]}, "after": {"title": "어쏘 변호사 1명 + 대표변호사 (법률 판단 전담)", "badge": "어쏘 650만 원 / 100% 최종 승인", "items": ["어쏘 변호사(L1~L2): AI(로렌)가 정리한 판례-법령 원문 대조 및 정밀 진단표 최종 승인", "어쏘 변호사(브리핑-L3): 15분 전화상담 수행 및 의견서-심판청구서-집행정지 서면 완성", "대표변호사(P1 지휘): 고난도-고액 사건 1~3안 전략 최종 선택 및 본안 총괄 지휘", "고속 처리 효과: 행정 잡무 60% 분리로 변호사 1인 사건 처리량을 2~3배로 확대"]}}, "source_note": "근거: 15_운영체계/법현_조직_인력_및_운영체계_방안.md 제3장 및 변호사 PC 콘솔(L1~L3, P1, O1~O2) 역할 설계", "voice_script": "패러리걸과 어쏘 변호사의 역할 분담입니다. 왼쪽의 전담 패러리걸 1명은 처분서 정리, 30일과 90일 법정 기한 관리, 15분 전화예약 조율, 미계약 고객의 정중한 기한 안내를 맡으며 법률 판단이나 단독 발송은 엄격히 금지됩니다. 오른쪽의 어쏘 변호사는 AI 초안과 원천 판례를 대조해 최종 승인하고 15분 브리핑과 서면 작성에만 집중하며, 대표변호사가 고난도 사건의 최종 전략을 지휘합니다.", "body_html": "\u003cdiv class=\"arch-ba\"\u003e\n  \u003cdiv class=\"ba-card ba-before\"\u003e\n    \u003cdiv class=\"ba-badge\"\u003e월 320만 원 / 비법률 전담\u003c/div\u003e\n    \u003cdiv class=\"ba-title\"\u003e전담 패러리걸 1명 (행정-기한-일정 전담)\u003c/div\u003e\n    \u003cdiv class=\"ba-list\"\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e접수 보조: 의뢰인 처분통지서 스캔 확인, 증거 목록화 및 누락 서류 안내\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e기한 관리: 30일-90일 법정 마감일(D-Day) 시스템 등록 및 15분 전화예약 조율\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e후속 안내: 진단 후 미계약 고객 D+2, D+7 정중한 기한 안내 연락 및 송달 추적\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003cspan\u003e절대 금지 선: 법률 승소 예측, 법령 해석 답변, 변호사 미승인 서면 단독 발송 불가\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ba-arrow\"\u003e\n    \u003csvg viewBox=\"0 0 88 88\" width=\"88\" height=\"88\" aria-hidden=\"true\"\u003e\n      \u003ccircle cx=\"44\" cy=\"44\" r=\"40\" fill=\"var(--kj-accent)\"/\u003e\n      \u003cpath d=\"M26 44h36M48 30l14 14-14 14\" stroke=\"var(--kj-surface)\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\n    \u003c/svg\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ba-card ba-after\"\u003e\n    \u003cdiv class=\"ba-badge ba-badge-after\"\u003e어쏘 650만 원 / 100% 최종 승인\u003c/div\u003e\n    \u003cdiv class=\"ba-title\"\u003e어쏘 변호사 1명 + 대표변호사 (법률 판단 전담)\u003c/div\u003e\n    \u003cdiv class=\"ba-list\"\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e어쏘 변호사(L1~L2): AI(로렌)가 정리한 판례-법령 원문 대조 및 정밀 진단표 최종 승인\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e어쏘 변호사(브리핑-L3): 15분 전화상담 수행 및 의견서-심판청구서-집행정지 서면 완성\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e대표변호사(P1 지휘): 고난도-고액 사건 1~3안 전략 최종 선택 및 본안 총괄 지휘\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"ba-item\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003cspan\u003e고속 처리 효과: 행정 잡무 60% 분리로 변호사 1인 사건 처리량을 2~3배로 확대\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 4.59, "text": "패러리걸과 어쏘 변호사의 역할 분담입니다."}, {"start": 4.54, "end": 21.05, "text": "왼쪽의 전담 패러리걸 1명은 처분서 정리, 30일과 90일 법정 기한 관리, 15분 전화예약 조율, 미계약 고객의 정중한 기한 안내를 맡으며 법률 판단이나 단독 발송은 엄격히 금지됩니다."}, {"start": 21.05, "end": 34.47, "text": "오른쪽의 어쏘 변호사는 AI 초안과 원천 판례를 대조해 최종 승인하고 15분 브리핑과 서면 작성에만 집중하며, 대표변호사가 고난도 사건의 최종 전략을 지휘합니다."}]}, {"id": "s4", "badge": "4장 고속 협업 흐름", "short_title": "사건 1건 고속 처리 파이프라인", "action_title": "접수부터 본안 제출까지 5단계 고속 협업으로 대기 시간과 누락을 없앱니다", "archetype": "process_chevron", "data": {"customer_label": "사건 진행 및 담당 주체", "action_label": "시스템 지원 및 품질 통제", "steps": [{"step": "1단계 (접수)", "title": "의뢰인 카톡 접수", "customer_stage": "의뢰인이 보안웹에 처분서 사진과 상황을 제출", "conversion_action": "무료 로이가 3분 내 1차 핵심 검토서 자동 제공", "output": "대기 0 / 원가 0원"}, {"step": "2단계 (정리)", "title": "패러리걸 자료 정리", "customer_stage": "처분서 판독 확인, 마감일 등록, 사실관계 표 정리", "conversion_action": "사건개요 DB에 원본 저장, 기한 임박 사건 최상단 정렬", "output": "기한 누락 0건"}, {"step": "3단계 (초안)", "title": "유료 로렌 초안 생성", "customer_stage": "11만 원 결제 즉시 법령-판례 근거 정밀 진단 초안 생성", "conversion_action": "어쏘 L2 화면에 원문 링크와 함께 검토 대기 등록", "output": "변호사 미승인 시 차단"}, {"step": "4단계 (승인)", "title": "어쏘 승인-15분 브리핑", "customer_stage": "어쏘가 원문 확인 후 최종 승인, 의뢰인과 15분 전화 상담", "conversion_action": "승인 기록 감사 로그 저장, 미계약 시 패러리걸 기한 안내", "output": "24시간 내 승인 목표"}, {"step": "5단계 (본안)", "title": "서면 제출-대표 지휘", "customer_stage": "본안 위임 후 L3 3종 서면 제출, 고난도 사건 대표 전략 확정", "conversion_action": "선납금 100% 전액 차감, 종결 후 연 4회 법령 안내", "output": "변호사 처리량 2~3배"}]}, "source_note": "정본 대조: 사건DB_로이-로렌_서비스_개발_통합기획서 v3.2 (사건DB 불변 누적 저장 및 변호사 최종 승인 잠금 준수)", "voice_script": "사건 한 건이 접수되어 본안 제출까지 흘러가는 5단계 고속 협업 구조입니다. 의뢰인이 보안웹으로 접수하면 패러리걸이 처분서와 마감 기한을 정리하고, 유료 결제 시 AI 로렌이 법령과 판례 초안을 만듭니다. 어쏘 변호사는 팩트체크와 최종 승인, 15분 전화 브리핑에 집중하고, 고난도 사건은 대표변호사가 전략을 확정해 처리 속도와 품질을 동시에 확보합니다.", "body_html": "\u003cdiv class=\"arch-chevron\"\u003e\n  \u003csvg viewBox=\"0 0 1760 124\" width=\"100%\" height=\"120\" aria-label=\"프로세스 쉐브론\"\u003e\n    \u003cpolygon points=\"20.0,12.0 328.4,12.0 354.4,60.0 328.4,108.0 20.0,108.0\" fill=\"var(--kj-accent)\"/\u003e\u003ctext x=\"187.2\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e1단계 (접수)\u003c/text\u003e\u003cpolygon points=\"366.4,12.0 674.8,12.0 700.8,60.0 674.8,108.0 366.4,108.0 392.4,60.0\" fill=\"var(--kj-text)\"/\u003e\u003ctext x=\"541.6\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e2단계 (정리)\u003c/text\u003e\u003cpolygon points=\"712.8,12.0 1021.2,12.0 1047.2,60.0 1021.2,108.0 712.8,108.0 738.8,60.0\" fill=\"var(--kj-info)\"/\u003e\u003ctext x=\"888.0\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e3단계 (초안)\u003c/text\u003e\u003cpolygon points=\"1059.2,12.0 1367.6,12.0 1393.6,60.0 1367.6,108.0 1059.2,108.0 1085.2,60.0\" fill=\"var(--kj-success)\"/\u003e\u003ctext x=\"1234.4\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e4단계 (승인)\u003c/text\u003e\u003cpolygon points=\"1405.6,12.0 1714.0,12.0 1740.0,60.0 1714.0,108.0 1405.6,108.0 1431.6,60.0\" fill=\"var(--kj-warning)\"/\u003e\u003ctext x=\"1580.8\" y=\"70.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e5단계 (본안)\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"chv-grid\" style=\"grid-template-columns:repeat(5,1fr);\"\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e의뢰인 카톡 접수\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e사건 진행 및 담당 주체\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e의뢰인이 보안웹에 처분서 사진과 상황을 제출\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e시스템 지원 및 품질 통제\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e무료 로이가 3분 내 1차 핵심 검토서 자동 제공\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e대기 0 / 원가 0원\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-text)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e패러리걸 자료 정리\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e사건 진행 및 담당 주체\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e처분서 판독 확인, 마감일 등록, 사실관계 표 정리\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e시스템 지원 및 품질 통제\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e사건개요 DB에 원본 저장, 기한 임박 사건 최상단 정렬\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e기한 누락 0건\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e유료 로렌 초안 생성\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e사건 진행 및 담당 주체\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e11만 원 결제 즉시 법령-판례 근거 정밀 진단 초안 생성\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e시스템 지원 및 품질 통제\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e어쏘 L2 화면에 원문 링크와 함께 검토 대기 등록\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e변호사 미승인 시 차단\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e어쏘 승인-15분 브리핑\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e사건 진행 및 담당 주체\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e어쏘가 원문 확인 후 최종 승인, 의뢰인과 15분 전화 상담\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e시스템 지원 및 품질 통제\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e승인 기록 감사 로그 저장, 미계약 시 패러리걸 기한 안내\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e24시간 내 승인 목표\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"chv-card chv-card--dual\" style=\"border-top:5px solid var(--kj-warning)\"\u003e\n          \u003cdiv class=\"chv-title\"\u003e서면 제출-대표 지휘\u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--customer\"\u003e\n            \u003cdiv class=\"chv-tier-label\"\u003e사건 진행 및 담당 주체\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e본안 위임 후 L3 3종 서면 제출, 고난도 사건 대표 전략 확정\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-tier chv-tier--action\"\u003e\n            \u003cdiv class=\"chv-tier-label chv-tier-label--accent\"\u003e시스템 지원 및 품질 통제\u003c/div\u003e\n            \u003cdiv class=\"chv-tier-body\"\u003e선납금 100% 전액 차감, 종결 후 연 4회 법령 안내\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"chv-out\"\u003e변호사 처리량 2~3배\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 6.73, "text": "사건 한 건이 접수되어 본안 제출까지 흘러가는 5단계 고속 협업 구조입니다."}, {"start": 6.68, "end": 17.68, "text": "의뢰인이 보안웹으로 접수하면 패러리걸이 처분서와 마감 기한을 정리하고, 유료 결제 시 AI 로렌이 법령과 판례 초안을 만듭니다."}, {"start": 17.68, "end": 30.57, "text": "어쏘 변호사는 팩트체크와 최종 승인, 15분 전화 브리핑에 집중하고, 고난도 사건은 대표변호사가 전략을 확정해 처리 속도와 품질을 동시에 확보합니다."}]}, {"id": "s5", "badge": "5장 사건 누적 병목", "short_title": "사건 누적 50건+ 병목 해소", "action_title": "월 8~12건 수임 시 5~7개월 내 50건 병목에 도달해 로렌 자동화로 전환합니다", "archetype": "timeline_roadmap", "data": {"phases": [{"period": "월 5건 (M1~M4)", "title": "누적 15~30건: 방안 A 정형화", "color": "info", "items": ["혼합 체류 6~8개월 기준 동시 30건 이하", "표준 정형 사건 집중으로 M4 BEP 조기 돌파", "신규 서면 12h-\u003e7h 단축, 빠른 현금흐름", "한계: 고단가 복합 분쟁(660만) 수임 제한"], "gate": "1단계: 회전율 + 실사건 DB 축적"}, {"period": "월 8건 (M5~M8)", "title": "누적 48~64건: 50건+ 병목", "color": "warning", "items": ["M7 시점 동시 진행 50건+ 병목 구간 진입", "수동 관리 시 진행건만 월 90시간+ 소진", "신규 본안 처리 여력 월 4건 이하 급락", "11만 진단 24시간 승인 SLA 저하 위험"], "gate": "병목 경보: 수동 한계 돌파 시점"}, {"period": "월 12건 (M9~M12)", "title": "누적 72~96건: 방안 B 가동", "color": "accent", "items": ["유료 로렌+사건DB(v0~vK) 자동화 고도화", "증거색인-반박초안 자동화로 투입 60% 절감", "신규 서면 4시간, 1인 한계 100건+ 확장", "660만 복합 본안까지 무리 없이 동시 수용"], "gate": "2단계: 로렌 자동화 전환 완료"}, {"period": "확장 결합 권고", "title": "방안 A -\u003e 방안 B + 어쏘 확장", "color": "success", "items": ["초기(M1~M4): 방안 A 정형화로 안정적 안착", "중기(M5~M8): 방안 B 로렌 자동화 전환", "성장(M9+): 10건 초과분 40% 하이브리드", "대표변호사 P1 지휘 + 어쏘 100% 감수 유지"], "gate": "최종 권고: 3단계 결합 로드맵"}]}, "source_note": "운영 정본: 15_운영체계/법현_조직_인력_및_운영체계_방안.md 제6장 (혼합 체류 6~8개월 및 월 140시간 실무 가용 기준)", "voice_script": "사건 누적에 따른 병목 분석과 해소 전략입니다. 공법 사건은 행정심판과 행정소송을 거치며 평균 6에서 8개월 동안 계류되므로, 월 8건을 수임하면 7개월차에 동시 진행 사건이 50건을 넘어섭니다. 월 12건 시나리오에서는 5개월 만에 60건에 도달해 수동 관리만으로는 월 90시간 이상이 소진됩니다. 따라서 초기 M1에서 M4 구간은 판례가 명확한 정형 사건 집중 전략인 방안 A로 회전율과 손익분기점을 먼저 확보하고, 축적된 사건 DB를 바탕으로 M5부터는 유료 로렌 자동화를 고도화하는 방안 B로 전환해 1인 처리 한계를 100건 이상으로 끌어올린 뒤, 10건 초과 구간에서 하이브리드 어쏘 확장을 결합하는 단계적 전략을 권고합니다.", "body_html": "\u003cdiv class=\"arch-tl\"\u003e\n  \u003csvg viewBox=\"0 0 1760 210\" width=\"100%\" height=\"200\" aria-label=\"단계별 로드맵\"\u003e\n    \u003cline x1=\"80\" y1=\"140.0\" x2=\"1680\" y2=\"140.0\" stroke=\"var(--kj-border)\" stroke-width=\"8\" stroke-linecap=\"round\"/\u003e\u003ccircle cx=\"280.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-info)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"280.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e1\u003c/text\u003e\u003ctext x=\"280.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-info)\"\u003e월 5건 (M1~M4)\u003c/text\u003e\u003ccircle cx=\"680.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-warning)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"680.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e2\u003c/text\u003e\u003ctext x=\"680.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-warning)\"\u003e월 8건 (M5~M8)\u003c/text\u003e\u003ccircle cx=\"1080.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1080.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e3\u003c/text\u003e\u003ctext x=\"1080.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e월 12건 (M9~M12)\u003c/text\u003e\u003ccircle cx=\"1480.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-success)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1480.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e4\u003c/text\u003e\u003ctext x=\"1480.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-success)\"\u003e확장 결합 권고\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"tl-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e누적 15~30건: 방안 A 정형화\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e혼합 체류 6~8개월 기준 동시 30건 이하\u003c/li\u003e\u003cli\u003e표준 정형 사건 집중으로 M4 BEP 조기 돌파\u003c/li\u003e\u003cli\u003e신규 서면 12h-&gt;7h 단축, 빠른 현금흐름\u003c/li\u003e\u003cli\u003e한계: 고단가 복합 분쟁(660만) 수임 제한\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e1단계: 회전율 + 실사건 DB 축적\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-warning)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e누적 48~64건: 50건+ 병목\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003eM7 시점 동시 진행 50건+ 병목 구간 진입\u003c/li\u003e\u003cli\u003e수동 관리 시 진행건만 월 90시간+ 소진\u003c/li\u003e\u003cli\u003e신규 본안 처리 여력 월 4건 이하 급락\u003c/li\u003e\u003cli\u003e11만 진단 24시간 승인 SLA 저하 위험\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e병목 경보: 수동 한계 돌파 시점\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e누적 72~96건: 방안 B 가동\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e유료 로렌+사건DB(v0~vK) 자동화 고도화\u003c/li\u003e\u003cli\u003e증거색인-반박초안 자동화로 투입 60% 절감\u003c/li\u003e\u003cli\u003e신규 서면 4시간, 1인 한계 100건+ 확장\u003c/li\u003e\u003cli\u003e660만 복합 본안까지 무리 없이 동시 수용\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e2단계: 로렌 자동화 전환 완료\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e방안 A -&gt; 방안 B + 어쏘 확장\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e초기(M1~M4): 방안 A 정형화로 안정적 안착\u003c/li\u003e\u003cli\u003e중기(M5~M8): 방안 B 로렌 자동화 전환\u003c/li\u003e\u003cli\u003e성장(M9+): 10건 초과분 40% 하이브리드\u003c/li\u003e\u003cli\u003e대표변호사 P1 지휘 + 어쏘 100% 감수 유지\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e최종 권고: 3단계 결합 로드맵\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 4.94, "text": "사건 누적에 따른 병목 분석과 해소 전략입니다."}, {"start": 4.89, "end": 17.75, "text": "공법 사건은 행정심판과 행정소송을 거치며 평균 6에서 8개월 동안 계류되므로, 월 8건을 수임하면 7개월차에 동시 진행 사건이 50건을 넘어섭니다."}, {"start": 17.75, "end": 26.29, "text": "월 12건 시나리오에서는 5개월 만에 60건에 도달해 수동 관리만으로는 월 90시간 이상이 소진됩니다."}, {"start": 26.29, "end": 52.43, "text": "따라서 초기 M1에서 M4 구간은 판례가 명확한 정형 사건 집중 전략인 방안 A로 회전율과 손익분기점을 먼저 확보하고, 축적된 사건 DB를 바탕으로 M5부터는 유료 로렌 자동화를 고도화하는 방안 B로 전환해 1인 처리 한계를 100건 이상으로 끌어올린 뒤, 10건 초과 구간에서 하이브리드 어쏘 확장을 결합하는 단계적 전략을 권고합니다."}]}, {"id": "s6", "badge": "6장 경계-증원 기준", "short_title": "법현-이아소 경계 및 증원 기준", "action_title": "법현과 이아소의 책임 경계를 명확히 분리하고 수임 증가 시 단계별 증원합니다", "archetype": "harvey_table", "data": {"row_header": "주체별 역할 경계 및 확장 기준", "columns": ["법률사무소 법현", "주식회사 이아소", "협력 변호사 (확장기)", "준법-운영 핵심 원칙"], "rows": [{"label": "1. 대외 명의-수임 계약", "values": ["상담-수임-결제 단독 명의", "기술 지원(Powered by IASO)", "실질 공동수임 계약 시 병기", "비변호사 수임 개입 0%"]}, {"label": "2. 비용 및 수익 정산", "values": ["의뢰인 수임료 전액 귀속", "월 고정 용역비 200만 원", "사건별 합법 공동수임 배분", "변호사법 제34조 100% 준수"]}, {"label": "3. 인력 고용 및 지휘", "values": ["어쏘 1명 + 패러리걸 1명", "전산-AI-마케팅 지원팀 별도", "독립 개업-시니어 파트너", "지휘-책임 계통 명확 분리"]}, {"label": "4. 업무 한도-증원 기준", "values": ["월 본안 1~10건 기본 처리", "24시간 서버-AI 무중단 관제", "지방-특수 사건 탄력 투입", "10건 초과 2개월 시 2호 증원"]}, {"label": "5. 품질-감사 통제", "values": ["대표 최종 승인 + 어쏘 100% 감수", "주간 AI 노출 점검-오답 개선", "법현 서면 표준-사건DB 공유", "승인-기술-파기 3대 원장 보관"]}]}, "source_note": "재무 정본: 12_사업모델/통합재무및손익계획서.xlsx | 운영 정본: 15_운영체계/법현_조직_인력_및_운영체계_방안.md", "voice_script": "마지막으로 법률사무소 법현, 주식회사 이아소, 그리고 확장기 협력 변호사 간의 경계와 증원 기준입니다. 대외 수임과 결제는 법현 단독 명의로 진행하고, 이아소는 매출과 무관한 월 200만 원 고정 용역비로 기술과 마케팅 인프라만 지원해 변호사법 제34조를 완벽히 준수합니다. 월 본안 수임이 10건을 2개월 연속 넘어서면 2호 어쏘 증원과 합법적 공동수임을 가동합니다.", "body_html": "\u003cdiv class=\"arch-harvey\"\u003e\n  \u003ctable class=\"hv-table hv-table--text\"\u003e\n    \u003cthead\u003e\u003ctr\u003e\u003cth\u003e\u003cspan class=\"hv-th-inner\"\u003e\u003csvg class=\"kj-ico\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"5\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/\u003e\u003c/svg\u003e 주체별 역할 경계 및 확장 기준\u003c/span\u003e\u003c/th\u003e\u003cth\u003e법률사무소 법현\u003c/th\u003e\u003cth\u003e주식회사 이아소\u003c/th\u003e\u003cth\u003e협력 변호사 (확장기)\u003c/th\u003e\u003cth\u003e준법-운영 핵심 원칙\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\n    \u003ctbody\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e1. 대외 명의-수임 계약\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e상담-수임-결제 단독 명의\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e기술 지원(Powered by IASO)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e실질 공동수임 계약 시 병기\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e비변호사 수임 개입 0%\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e2. 비용 및 수익 정산\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e의뢰인 수임료 전액 귀속\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e월 고정 용역비 200만 원\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e사건별 합법 공동수임 배분\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e변호사법 제34조 100% 준수\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e3. 인력 고용 및 지휘\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e어쏘 1명 + 패러리걸 1명\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e전산-AI-마케팅 지원팀 별도\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e독립 개업-시니어 파트너\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e지휘-책임 계통 명확 분리\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e4. 업무 한도-증원 기준\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e월 본안 1~10건 기본 처리\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e24시간 서버-AI 무중단 관제\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e지방-특수 사건 탄력 투입\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e10건 초과 2개월 시 2호 증원\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e5. 품질-감사 통제\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e대표 최종 승인 + 어쏘 100% 감수\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e주간 AI 노출 점검-오답 개선\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e법현 서면 표준-사건DB 공유\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e승인-기술-파기 3대 원장 보관\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\n  \u003c/table\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 9.72, "text": "마지막으로 법률사무소 법현, 주식회사 이아소, 그리고 확장기 협력 변호사 간의 경계와 증원 기준입니다."}, {"start": 9.67, "end": 24.45, "text": "대외 수임과 결제는 법현 단독 명의로 진행하고, 이아소는 매출과 무관한 월 200만 원 고정 용역비로 기술과 마케팅 인프라만 지원해 변호사법 제34조를 완벽히 준수합니다."}, {"start": 24.45, "end": 32.8, "text": "월 본안 수임이 10건을 2개월 연속 넘어서면 2호 어쏘 증원과 합법적 공동수임을 가동합니다."}]}]};
+const STORAGE_KEY = "aksys_review_deck_v3_" + (DECK_CONFIG.slug || "default");
+const STAGE_W = 1920;
+const STAGE_H = 1080;
+const maxScale = 1.0;
+let submitLockUntil = 0;
+let cueRafId = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, decisions: {}, lastSubmit: null };
+}
+
+const state = loadState();
+if (!state.decisions) state.decisions = {};
+if (typeof state.current !== "number" || !Number.isFinite(state.current) || state.current < 0 || state.current >= DECK_CONFIG.slides.length) {
+  state.current = 0;
+  saveState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* 1920x1080 고정 스테이지 자동 스케일링 (maxScale = 1.0) */
+function resizeStage() {
+  const vp = document.getElementById("stageViewport");
+  const box = document.getElementById("stageScaleBox");
+  const stage = document.getElementById("slideStage");
+  if (!vp || !box || !stage) return;
+  const padX = window.innerWidth <= 960 ? 16 : 32;
+  const padY = window.innerWidth <= 960 ? 16 : 32;
+  const availW = Math.max(200, vp.clientWidth - padX);
+  const availH = Math.max(120, (window.innerWidth <= 960 ? window.innerWidth * 0.6 : vp.clientHeight - padY));
+  const scale = Math.min(maxScale, availW / STAGE_W, availH / STAGE_H);
+  box.style.width = Math.round(STAGE_W * scale) + "px";
+  box.style.height = Math.round(STAGE_H * scale) + "px";
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener("resize", resizeStage);
+
+/* 음성 브리핑 + requestAnimationFrame 큐 하이라이트 */
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+const transcriptToggle = document.getElementById("transcriptToggle");
+const transcriptDrawer = document.getElementById("transcriptDrawer");
+
+function stopCueLoop() {
+  if (cueRafId !== null) {
+    cancelAnimationFrame(cueRafId);
+    cueRafId = null;
+  }
+}
+
+function updateCueHighlight() {
+  const cur = audioEl.currentTime || 0;
+  const lines = document.querySelectorAll("#transcriptCues .cue-line");
+  lines.forEach((el) => {
+    const st = parseFloat(el.dataset.start || "0");
+    const ed = parseFloat(el.dataset.end || "9999");
+    el.classList.toggle("active", cur >= st && cur < ed);
+  });
+  if (!audioEl.paused && !audioEl.ended) {
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  } else {
+    cueRafId = null;
+  }
+}
+
+function renderTranscript(slide) {
+  const wrap = document.getElementById("transcriptCues");
+  wrap.innerHTML = "";
+  const cues = slide.cues && slide.cues.length
+    ? slide.cues
+    : (slide.voice_script ? [{ start: 0, end: 999, text: slide.voice_script }] : []);
+  if (!cues.length) {
+    const empty = document.createElement("div");
+    empty.className = "cue-line";
+    empty.textContent = "등록된 대본이 없습니다.";
+    wrap.appendChild(empty);
+    return;
+  }
+  cues.forEach((c) => {
+    const div = document.createElement("div");
+    div.className = "cue-line";
+    div.dataset.start = String(c.start || 0);
+    div.dataset.end = String(c.end || 999);
+    div.textContent = c.text || "";
+    div.addEventListener("click", () => {
+      if (isFinite(c.start)) {
+        audioEl.currentTime = c.start;
+        if (audioEl.paused) playSlideAudio(state.current, false);
+      }
+    });
+    wrap.appendChild(div);
+  });
+}
+
+transcriptToggle.addEventListener("click", () => {
+  const open = transcriptDrawer.classList.toggle("open");
+  transcriptToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  transcriptToggle.textContent = open ? "대본 닫기" : "대본 보기";
+  requestAnimationFrame(resizeStage);
+});
+
+function stopAudio() {
+  stopCueLoop();
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx, resetSrc = true) {
+  const target = `slide${idx}.mp3`;
+  if (resetSrc || !audioEl.src.endsWith(target)) {
+    audioEl.src = target;
+  }
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+    stopCueLoop();
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  stopCueLoop();
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[협의덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    const dec = state.decisions[idx];
+    lines.push(`=== ${idx + 1}. ${s.action_title || s.title} (${checked}) ===`);
+    if (dec && dec.length) {
+      lines.push(`  [선택한 결정안]: ${dec.map(d => "옵션 " + (d + 1)).join(", ")}`);
+    }
+    if (pins.length === 0 && !note && !(dec && dec.length)) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+  const isFull = slide.archetype === "cover" || slide.archetype === "closing";
+
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+
+  const hdr = document.getElementById("stageHeader");
+  const ftr = document.getElementById("stageFooter");
+  const body = document.getElementById("slideBody");
+
+  hdr.style.display = isFull ? "none" : "flex";
+  ftr.style.display = isFull ? "none" : "flex";
+  body.classList.toggle("is-full", isFull);
+
+  document.getElementById("stageBadge").textContent = slide.badge || `SECTION ${String(idx + 1).padStart(2, "0")}`;
+  document.getElementById("stageActionTitle").textContent = slide.action_title || slide.title || "";
+  document.getElementById("stageSource").textContent = slide.source_note || DECK_CONFIG.default_source || "";
+  document.getElementById("stagePage").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  body.innerHTML = slide.body_html || "";
+
+  // 의사결정 체크박스 복원
+  const savedDec = state.decisions[idx] || [];
+  body.querySelectorAll("input[data-decision-opt]").forEach((cb) => {
+    const oi = parseInt(cb.dataset.decisionOpt, 10);
+    cb.checked = savedDec.includes(oi);
+    cb.addEventListener("change", () => {
+      const cur = new Set(state.decisions[idx] || []);
+      if (cb.checked) cur.add(oi); else cur.delete(oi);
+      state.decisions[idx] = Array.from(cur).sort();
+      saveState();
+    });
+  });
+
+  renderTranscript(slide);
+
+  // 탭
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.badge || s.action_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // 스테이지 위 핀 (% 좌표)
+  const stage = document.getElementById("slideStage");
+  stage.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    stage.appendChild(mk);
+  });
+
+  // 우측 패널 핀 목록
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 슬라이드에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  closeDetailPopup();
+  initDonutInteractive(body);
+  initPopupInteractive(body);
+  initSimulatorInteractive(body);
+  renderStatusBadge();
+  resizeStage();
+}
+
+/* ============================================================
+   인터랙티브 엔진 3종 (v3.1)
+   1) Donut Dynamic Highlight
+   2) Detail Popup Modal (+ Wheel Slice/Card 동시 강조)
+   3) Power BI Live Simulator (Slicer + Preset + Slider + SVG Chart + 요약표)
+   ============================================================ */
+function initDonutInteractive(root) {
+  const targets = root.querySelectorAll("[data-donut-target]");
+  if (!targets.length) return;
+  const detailBox = root.querySelector(".donut-dynamic-detail");
+  const activate = (el) => {
+    const tid = el.dataset.donutTarget;
+    targets.forEach((t) => t.classList.toggle("is-active", t.dataset.donutTarget === tid));
+    if (!detailBox) return;
+    detailBox.classList.add("is-updating");
+    setTimeout(() => {
+      const col = el.dataset.detailColor || "var(--kj-accent)";
+      detailBox.style.borderLeftColor = col;
+      const ringEl = detailBox.querySelector(".donut-detail-ring");
+      const metricEl = detailBox.querySelector(".donut-detail-metric");
+      const titleEl = detailBox.querySelector(".donut-detail-title");
+      const descEl = detailBox.querySelector(".donut-detail-desc");
+      if (ringEl) ringEl.textContent = el.dataset.detailRing || "선택 항목";
+      if (metricEl) metricEl.textContent = el.dataset.detailMetric || "";
+      if (titleEl) titleEl.textContent = el.dataset.detailTitle || "";
+      if (descEl) descEl.textContent = el.dataset.detailDesc || "";
+      let ul = detailBox.querySelector(".donut-detail-bullets");
+      const rawBullets = (el.dataset.detailBullets || "").split("||").map((s) => s.trim()).filter(Boolean);
+      if (rawBullets.length) {
+        if (!ul) {
+          ul = document.createElement("ul");
+          ul.className = "donut-detail-bullets";
+          detailBox.appendChild(ul);
+        }
+        ul.innerHTML = "";
+        rawBullets.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          ul.appendChild(li);
+        });
+      } else if (ul) {
+        ul.remove();
+      }
+      detailBox.classList.remove("is-updating");
+    }, 90);
+  };
+  targets.forEach((el) => {
+    el.addEventListener("click", (ev) => { ev.stopPropagation(); activate(el); });
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); activate(el); }
+    });
+  });
+}
+
+function openDetailPopup(el) {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const card = document.getElementById("deckPopupCard");
+  if (!backdrop || !card) return;
+  card.style.borderTopColor = el.dataset.popupColor || "var(--kj-accent)";
+  document.getElementById("deckPopupBadge").textContent = el.dataset.popupSubtitle || "상세 정보";
+  document.getElementById("deckPopupTitle").textContent = el.dataset.popupTitle || "";
+  document.getElementById("deckPopupBody").textContent = el.dataset.popupBody || "";
+  const metricsWrap = document.getElementById("deckPopupMetrics");
+  metricsWrap.innerHTML = "";
+  const rawMetrics = (el.dataset.popupMetrics || "").split("||").map((s) => s.trim()).filter(Boolean);
+  rawMetrics.forEach((m) => {
+    const chip = document.createElement("span");
+    chip.className = "deck-popup-chip";
+    chip.textContent = m;
+    metricsWrap.appendChild(chip);
+  });
+  backdrop.classList.add("open");
+}
+
+function closeDetailPopup() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  if (backdrop) backdrop.classList.remove("open");
+}
+
+function initPopupInteractive(root) {
+  const triggers = root.querySelectorAll("[data-popup-title]");
+  if (!triggers.length) return;
+  const wheelEls = root.querySelectorAll("[data-wheel-idx]");
+  triggers.forEach((el) => {
+    const handle = (ev) => {
+      ev.stopPropagation();
+      if (el.dataset.wheelIdx !== undefined) {
+        const widx = el.dataset.wheelIdx;
+        wheelEls.forEach((w) => w.classList.toggle("is-active", w.dataset.wheelIdx === widx));
+      }
+      openDetailPopup(el);
+    };
+    el.addEventListener("click", handle);
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); handle(ev); }
+    });
+  });
+}
+
+(function bindPopupClose() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const closeBtn = document.getElementById("deckPopupClose");
+  if (closeBtn) closeBtn.addEventListener("click", (ev) => { ev.stopPropagation(); closeDetailPopup(); });
+  if (backdrop) backdrop.addEventListener("click", (ev) => {
+    if (ev.target === backdrop) { ev.stopPropagation(); closeDetailPopup(); }
+  });
+})();
+
+function fmtKrw(num) {
+  if (Math.abs(num) >= 100000000) return (num / 100000000).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "억원";
+  if (Math.abs(num) >= 10000) return Math.round(num / 10000).toLocaleString("ko-KR") + "만원";
+  return Math.round(num).toLocaleString("ko-KR") + "원";
+}
+
+function initSimulatorInteractive(root) {
+  const sims = root.querySelectorAll(".sim-root");
+  sims.forEach((sim) => {
+    let cfg = {};
+    try { cfg = JSON.parse(sim.dataset.simConfig || "{}"); } catch (e) {}
+    const sliders = Array.from(sim.querySelectorAll(".sim-slider"));
+    const slicerBtns = Array.from(sim.querySelectorAll("[data-sim-slicer]"));
+    const presetBtns = Array.from(sim.querySelectorAll("[data-sim-preset]"));
+    const resetBtn = sim.querySelector("[data-sim-reset]");
+    const slicers = Array.isArray(cfg.slicers) ? cfg.slicers : [];
+    const presets = cfg.presets || {};
+    let currentSlicer = slicers[0] || { key: "all", label: "전체", values: cfg.defaults || {}, target_revenue: cfg.target_revenue || 6000000 };
+    let currentPresetKey = "base";
+
+    const getVals = () => {
+      const v = Object.assign({ impression: 120000, ctr: 2.5, cpc: 450, cvr: 3.0, aov: 65000, margin: 60 }, cfg.defaults || {}, currentSlicer.values || {});
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        if (k) v[k] = parseFloat(sl.value || "0");
+      });
+      return v;
+    };
+
+    const syncSliderLabels = () => {
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        const unit = sl.dataset.simUnit || "";
+        const step = parseFloat(sl.step || "1");
+        const val = parseFloat(sl.value || "0");
+        const disp = step < 1 ? val.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(val).toLocaleString("ko-KR");
+        const valEl = sim.querySelector(`[data-sim-val="${k}"]`);
+        if (valEl) valEl.textContent = disp + unit;
+      });
+    };
+
+    const recalc = () => {
+      syncSliderLabels();
+      const v = getVals();
+      const margin = parseFloat(v.margin !== undefined ? v.margin : (cfg.margin || 60));
+      const targetRev = parseFloat(currentSlicer.target_revenue || cfg.target_revenue || 6000000);
+      const clicks = v.impression * (v.ctr / 100);
+      const ad_spend = clicks * v.cpc;
+      const orders = clicks * (v.cvr / 100);
+      const revenue = orders * v.aov;
+      const profit = revenue * (margin / 100) - ad_spend;
+      const roas = ad_spend > 0 ? (revenue / ad_spend) * 100 : 0;
+      const achieve = targetRev > 0 ? (revenue / targetRev) * 100 : 0;
+
+      const setTxt = (sel, txt) => { const el = sim.querySelector(sel); if (el) el.textContent = txt; };
+      setTxt('[data-sim-kpi="orders_main"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-kpi="orders"]', "전환 " + Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="achieve"]', "목표 대비 " + Math.round(achieve).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-kpi="clicks"]', "클릭 " + Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-kpi="ad_spend"]', fmtKrw(ad_spend));
+
+      setTxt('[data-sim-tbl="channel"]', currentSlicer.label || "전체");
+      setTxt('[data-sim-tbl="clicks"]', Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-tbl="orders"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-tbl="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-tbl="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-tbl="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-tbl="ad_spend"]', fmtKrw(ad_spend));
+      if (Array.isArray(cfg.cost_breakdown) && cfg.cost_breakdown.length > 0) {
+        const fixedTotal = cfg.cost_breakdown.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
+        const opProfit = revenue - ad_spend - fixedTotal;
+        const opEl = sim.querySelector('[data-sim-tbl="operating_profit"]');
+        if (opEl) {
+          opEl.textContent = fmtKrw(opProfit);
+          opEl.classList.toggle("sim-op-pos", opProfit >= 0);
+          opEl.classList.toggle("sim-op-neg", opProfit < 0);
+        }
+      }
+
+      const maxBar = Math.max(1, ad_spend, revenue, Math.abs(profit));
+      const baseY = 250;
+      const barMaxH = 190;
+      const updateBar = (key, val, col) => {
+        const rect = sim.querySelector(`[data-sim-bar="${key}"]`);
+        const txt = sim.querySelector(`[data-sim-bar-val="${key}"]`);
+        const h = Math.max(10, (Math.abs(val) / maxBar) * barMaxH);
+        const y = baseY - h;
+        if (rect) {
+          rect.setAttribute("y", y.toFixed(1));
+          rect.setAttribute("height", h.toFixed(1));
+          rect.setAttribute("fill", col);
+        }
+        if (txt) {
+          txt.setAttribute("y", (y - 14).toFixed(1));
+          txt.setAttribute("fill", col);
+          txt.textContent = fmtKrw(val);
+        }
+      };
+      updateBar("ad_spend", ad_spend, "var(--kj-text-2)");
+      updateBar("revenue", revenue, "var(--kj-accent)");
+      updateBar("profit", profit, profit >= 0 ? "var(--kj-success)" : "var(--kj-error)");
+    };
+
+    const applySlicerAndPreset = (slicerObj, presetKey) => {
+      currentSlicer = slicerObj;
+      currentPresetKey = presetKey;
+      slicerBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simSlicer === slicerObj.key));
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simPreset === presetKey));
+      const baseVals = Object.assign({}, cfg.defaults || {}, slicerObj.values || {});
+      const pInfo = presets[presetKey] || {};
+      const mult = pInfo.mult || null;
+      const pVals = pInfo.values || null;
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        let nextVal = baseVals[k] !== undefined ? parseFloat(baseVals[k]) : parseFloat(sl.dataset.simDefault || sl.value);
+        if (mult && mult[k] !== undefined) nextVal = nextVal * parseFloat(mult[k]);
+        else if (pVals && pVals[k] !== undefined && slicerObj.key === "all") nextVal = parseFloat(pVals[k]);
+        const mn = parseFloat(sl.min || "0");
+        const mx = parseFloat(sl.max || "99999999");
+        nextVal = Math.max(mn, Math.min(mx, nextVal));
+        sl.value = String(nextVal);
+      });
+      recalc();
+    };
+
+    sliders.forEach((sl) => sl.addEventListener("input", () => {
+      presetBtns.forEach((b) => b.classList.remove("is-active"));
+      recalc();
+    }));
+
+    slicerBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const found = slicers.find((s) => s.key === btn.dataset.simSlicer);
+        if (found) applySlicerAndPreset(found, currentPresetKey);
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        applySlicerAndPreset(currentSlicer, btn.dataset.simPreset || "base");
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const first = slicers[0] || currentSlicer;
+        applySlicerAndPreset(first, "base");
+      });
+    }
+
+    recalc();
+  });
+}
+
+/* 스테이지 클릭 -> % 좌표 핀 생성 */
+document.getElementById("slideStage").addEventListener("click", (ev) => {
+  if (ev.target.closest('[data-interactive="true"], a, button, input, textarea, select, label, .pin-marker, .deck-popup-backdrop')) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(1, Math.min(99, Math.round(((ev.clientX - rect.left) / rect.width) * 1000) / 10));
+  const y = Math.max(1, Math.min(99, Math.round(((ev.clientY - rect.top) / rect.height) * 1000) / 10));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+/* 키보드 좌/우 화살표 이동 + ESC 팝업 닫기 */
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    closeDetailPopup();
+    return;
+  }
+  const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (ev.key === "ArrowLeft" && state.current > 0) {
+    stopAudio();
+    state.current -= 1;
+    saveState();
+    render();
+  } else if (ev.key === "ArrowRight" && state.current < DECK_CONFIG.slides.length - 1) {
+    stopAudio();
+    state.current += 1;
+    saveState();
+    render();
+  }
+});
+
+/* 전체 의견 복사 */
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+/* 일괄 전송 (4초 중복 잠금 + formsubmit.co + 상태 배지) */
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins, decisions: state.decisions })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
