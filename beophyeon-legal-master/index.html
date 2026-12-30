@@ -168,6 +168,66 @@
   }
   .btn-copy-ssh:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
 
+  .alert-panel {
+    margin: 0 0 22px 0;
+    background: var(--kj-surface);
+    border: 1.5px solid #E5C2C2;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+  .alert-panel.is-error {
+    border-color: #DC2626;
+    background: #FEF2F2;
+  }
+  .alert-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .alert-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .alert-pill {
+    display: inline-block; padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; background: #B91C1C; color: #FFFFFF;
+  }
+  .alert-title { font-size: 16px; font-weight: 800; color: var(--kj-text-1); }
+  .alert-sub { font-size: 12px; color: var(--kj-text-3); }
+  .alert-kpis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .alert-kpi {
+    padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    background: #F1F5F9; color: #1E293B;
+  }
+  .alert-kpi.kpi-danger { background: #FEE2E2; color: #B91C1C; }
+  .alert-kpi.kpi-ok { background: #DCFCE7; color: #166534; }
+  .btn-alert-refresh {
+    padding: 5px 11px; border-radius: 8px; border: 1px solid #CBD5E1;
+    background: #FFFFFF; color: #0F172A; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .btn-alert-refresh:hover { background: #F8FAFC; }
+  .alert-banner {
+    display: none; margin-bottom: 10px; padding: 9px 12px; border-radius: 8px;
+    background: #FEE2E2; border: 1px solid #FCA5A5; color: #991B1B;
+    font-size: 12.5px; font-weight: 700;
+  }
+  .alert-banner.show { display: block; }
+  .alert-table-wrap { overflow-x: auto; }
+  .alert-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px;
+  }
+  .alert-table th {
+    text-align: left; padding: 8px 10px; background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0; color: #334155; font-weight: 700; white-space: nowrap;
+  }
+  .alert-table td {
+    padding: 8px 10px; border-bottom: 1px solid #F1F5F9; color: #1E293B; vertical-align: top;
+  }
+  .badge-unresolved {
+    display: inline-block; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: #FEE2E2; color: #B91C1C; white-space: nowrap;
+  }
+  .badge-resolved {
+    display: inline-block; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: #DCFCE7; color: #166534; white-space: nowrap;
+  }
   .master-footer {
     margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--kj-divider);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -224,11 +284,43 @@
           <p>00_Service_model 표준 폴더 구조(10 사업기획 -> 20 인프라개발 -> 30 사업운영)와 9대 과제 산출물 + 우측 하단 공용 2단 AI 안내 위젯을 통합했습니다.</p>
         </div>
         <div class="hero-meta">
-          <strong>10-20-30 핵심 9개 탭 + 공용 AI 안내 위젯 통합</strong><br>
-          9대 과제: 1~8번 반영 / 9번 골든 60건 배치 실가동 중<br>
-          우측 하단 말풍선 버튼으로 서비스 안내 2단 AI 질의응답 바로 사용
+          <strong>10-20-30 전 12개 보드 완결 + 공용 AI 안내 위젯 통합</strong><br>
+          골든셋 60/60(100%) 완결 / buphyun.com AEO 개편 실운영 반영<br>
+          실시간 이상-경보 관제(실패 숨김 없음) + 우측 하단 2단 AI 안내
         </div>
       </div>
+
+      <section id="liveAlertPanel" class="alert-panel" aria-label="실시간 이상 및 경보 내역">
+        <div class="alert-head">
+          <div class="alert-head-left">
+            <span class="alert-pill">실시간 이상-경보 내역</span>
+            <span class="alert-title">실패 숨김 없음 원칙 - 이상 발생 시 즉시 노출</span>
+            <span class="alert-sub" id="alertUpdatedAt">확인 시각 불러오는 중...</span>
+          </div>
+          <div class="alert-kpis">
+            <span class="alert-kpi" id="alertKpiUnresolved">미해결 확인 중</span>
+            <span class="alert-kpi" id="alertKpiResolved">조치 완료 확인 중</span>
+            <button type="button" id="alertRefreshBtn" class="btn-alert-refresh">지금 다시 확인</button>
+          </div>
+        </div>
+        <div id="alertConnBanner" class="alert-banner" role="alert"></div>
+        <div class="alert-table-wrap">
+          <table class="alert-table">
+            <thead>
+              <tr>
+                <th>발생 시각</th>
+                <th>단계</th>
+                <th>이상 유형</th>
+                <th>문제 요약 (개인정보 마스킹)</th>
+                <th>현재 상태</th>
+              </tr>
+            </thead>
+            <tbody id="alertTableBody">
+              <tr><td colspan="5">경보 데이터를 불러오는 중입니다...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="stage-group">
         <div class="stage-header">
@@ -322,7 +414,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="plan">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-business-plan/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-business-plan/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -337,7 +429,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="market">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-target-market/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-target-market/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -352,7 +444,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="brand">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-brand-system/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-brand-system/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -367,7 +459,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="ux">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-customer-ux/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-customer-ux/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -382,7 +474,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="opsmodel">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ops-model/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ops-model/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
         </div>
@@ -406,8 +498,8 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="datarag">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-data-rag/explorer.html?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">탐색기</a>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-data-rag/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-data-rag/explorer.html?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">탐색기</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-data-rag/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -422,7 +514,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="db">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-database/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-database/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -438,7 +530,7 @@
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="web">현행본 보기</button>
               <a class="btn-ext" href="http://100.126.135.40:8791/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">웹 스테이징(8791)</a>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-web-aeo-plan/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-web-aeo-plan/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -453,7 +545,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="engine">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ai-engine/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ai-engine/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -469,7 +561,7 @@
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="poc">현행본 보기</button>
               <a class="btn-ext" href="http://100.126.135.40:18797/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">9대 과제(18797)</a>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-poc-readiness/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-poc-readiness/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
         </div>
@@ -493,7 +585,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="ops">이 화면에서 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ops-center/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-ops-center/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
 
@@ -508,7 +600,7 @@
             </div>
             <div class="card-actions">
               <button type="button" class="btn-enter" data-switch="action">현행본 보기</button>
-              <a class="btn-ext" href="https://iasoforest.com/beophyeon-action-summary/?v=202612300645" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+              <a class="btn-ext" href="https://iasoforest.com/beophyeon-action-summary/?v=202612301135" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
         </div>
@@ -528,18 +620,18 @@
 <script>
 const BOARD_URLS = {
   home: "https://iasoforest.com/beophyeon-legal-master/",
-  plan: "https://iasoforest.com/beophyeon-business-plan/?v=202612300645",
-  market: "https://iasoforest.com/beophyeon-target-market/?v=202612300645",
-  brand: "https://iasoforest.com/beophyeon-brand-system/?v=202612300645",
-  ux: "https://iasoforest.com/beophyeon-customer-ux/?v=202612300645",
-  opsmodel: "https://iasoforest.com/beophyeon-ops-model/?v=202612300645",
-  datarag: "https://iasoforest.com/beophyeon-data-rag/?v=202612300645",
-  db: "https://iasoforest.com/beophyeon-database/?v=202612300645",
-  web: "https://iasoforest.com/beophyeon-web-aeo-plan/?v=202612300645",
-  engine: "https://iasoforest.com/beophyeon-ai-engine/?v=202612300645",
-  poc: "https://iasoforest.com/beophyeon-poc-readiness/?v=202612300645",
-  ops: "https://iasoforest.com/beophyeon-ops-center/?v=202612300645",
-  action: "https://iasoforest.com/beophyeon-action-summary/?v=202612300645"
+  plan: "https://iasoforest.com/beophyeon-business-plan/?v=202612301135",
+  market: "https://iasoforest.com/beophyeon-target-market/?v=202612301135",
+  brand: "https://iasoforest.com/beophyeon-brand-system/?v=202612301135",
+  ux: "https://iasoforest.com/beophyeon-customer-ux/?v=202612301135",
+  opsmodel: "https://iasoforest.com/beophyeon-ops-model/?v=202612301135",
+  datarag: "https://iasoforest.com/beophyeon-data-rag/?v=202612301135",
+  db: "https://iasoforest.com/beophyeon-database/?v=202612301135",
+  web: "https://iasoforest.com/beophyeon-web-aeo-plan/?v=202612301135",
+  engine: "https://iasoforest.com/beophyeon-ai-engine/?v=202612301135",
+  poc: "https://iasoforest.com/beophyeon-poc-readiness/?v=202612301135",
+  ops: "https://iasoforest.com/beophyeon-ops-center/?v=202612301135",
+  action: "https://iasoforest.com/beophyeon-action-summary/?v=202612301135"
 };
 
 let activeKey = "home";
@@ -598,8 +690,96 @@ window.addEventListener("hashchange", () => {
 
 const initialHash = (window.location.hash || "").replace("#", "");
 switchTab(BOARD_URLS[initialHash] && initialHash !== "home" ? initialHash : "home");
+
+(function initLiveAlertPanel() {
+  const panelEl = document.getElementById("liveAlertPanel");
+  const updatedEl = document.getElementById("alertUpdatedAt");
+  const kpiUnresEl = document.getElementById("alertKpiUnresolved");
+  const kpiResEl = document.getElementById("alertKpiResolved");
+  const bannerEl = document.getElementById("alertConnBanner");
+  const tbodyEl = document.getElementById("alertTableBody");
+  const refreshBtn = document.getElementById("alertRefreshBtn");
+  if (!panelEl || !tbodyEl) return;
+
+  const isHttps = window.location.protocol === "https:";
+  const alertUrl = isHttps ? "./alerts.json" : "http://100.126.135.40:18800/api/alerts";
+
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function renderData(data, modeNote) {
+    const sum = data.summary || {};
+    const unres = Number(sum.unresolved || 0);
+    const res = Number(sum.resolved || 0);
+    const rows = Array.isArray(data.alerts) ? data.alerts : [];
+
+    panelEl.classList.toggle("is-error", unres > 0);
+    updatedEl.textContent = "최근 확인: " + (data.updated_at || "시각 미상") + (modeNote ? " (" + modeNote + ")" : "");
+    kpiUnresEl.textContent = "미해결 " + unres + "건";
+    kpiUnresEl.className = "alert-kpi " + (unres > 0 ? "kpi-danger" : "kpi-ok");
+    kpiResEl.textContent = "조치 완료 " + res + "건";
+    kpiResEl.className = "alert-kpi";
+
+    if (modeNote && modeNote.indexOf("연결 불가") >= 0) {
+      bannerEl.textContent = modeNote;
+      bannerEl.classList.add("show");
+    } else if (unres > 0) {
+      bannerEl.textContent = "현재 미해결 이상/경보가 " + unres + "건 있습니다. 아래 항목을 즉시 확인해 주십시오.";
+      bannerEl.classList.add("show");
+    } else {
+      bannerEl.classList.remove("show");
+    }
+
+    if (!rows.length) {
+      tbodyEl.innerHTML = '<tr><td colspan="5">표시할 경보 이력이 없습니다.</td></tr>';
+      return;
+    }
+    tbodyEl.innerHTML = rows.map(function (r) {
+      const done = r.status === "조치 완료";
+      const badge = done ? '<span class="badge-resolved">조치 완료</span>' : '<span class="badge-unresolved">미해결</span>';
+      return "<tr>" +
+        "<td style=\"white-space:nowrap;\">" + esc(r.occurred_at) + "</td>" +
+        "<td style=\"white-space:nowrap;font-weight:700;\">" + esc(r.stage) + "</td>" +
+        "<td style=\"white-space:nowrap;\">" + esc(r.alert_type) + "</td>" +
+        "<td>" + esc(r.summary) + "</td>" +
+        "<td>" + badge + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  async function loadAlerts() {
+    if (refreshBtn) refreshBtn.disabled = true;
+    try {
+      const res = await fetch(alertUrl + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const note = isHttps ? "정적 스냅샷 기준 - 30초 실시간 감시는 사내 18799 지원" : "실시간 30초 자동 감시 연결됨";
+      renderData(data, note);
+    } catch (err) {
+      panelEl.classList.add("is-error");
+      updatedEl.textContent = "확인 실패: " + new Date().toLocaleString("ko-KR");
+      kpiUnresEl.textContent = "미해결 확인 불가";
+      kpiUnresEl.className = "alert-kpi kpi-danger";
+      kpiResEl.textContent = "경보 서버 점검 필요";
+      bannerEl.textContent = "실패 숨김 금지: 경보 서버(" + alertUrl + ") 연결 불가 (" + (err && err.message ? err.message : "네트워크 오류") + "). 정상으로 간주하지 마시고 즉시 점검해 주십시오.";
+      bannerEl.classList.add("show");
+      tbodyEl.innerHTML = '<tr><td colspan="5">경보 데이터를 불러오지 못했습니다. 서버 상태 및 네트워크를 즉시 확인해 주십시오.</td></tr>';
+    } finally {
+      if (refreshBtn) refreshBtn.disabled = false;
+    }
+  }
+
+  if (refreshBtn) refreshBtn.addEventListener("click", loadAlerts);
+  loadAlerts();
+  if (!isHttps) {
+    setInterval(loadAlerts, 30000);
+  }
+})();
 </script>
-<link rel="stylesheet" href="./widget/chat-widget.css?v=202612300645">
-<script src="./widget/chat-widget.js?v=202612300645" data-api-base="http://100.126.135.40:18800" defer></script>
+<link rel="stylesheet" href="./widget/chat-widget.css?v=202612301135">
+<script src="./widget/chat-widget.js?v=202612301135" data-api-base="http://100.126.135.40:18800" defer></script>
 </body>
 </html>
