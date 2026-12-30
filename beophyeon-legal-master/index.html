@@ -269,6 +269,7 @@
       <button type="button" class="nav-tab" data-tab="engine" role="tab" aria-selected="false">8. AI 엔진</button>
       <button type="button" class="nav-tab" data-tab="poc" role="tab" aria-selected="false">9. 검증-시범</button>
       <button type="button" class="nav-tab" data-tab="review47" role="tab" aria-selected="false">9-2. 47건 감수</button>
+      <button type="button" class="nav-tab" data-tab="looparch" role="tab" aria-selected="false">9-3. 개선루프</button>
       <span class="nav-sep" aria-hidden="true"></span>
       <button type="button" class="nav-tab" data-tab="ops" role="tab" aria-selected="false">10. 상시 운영</button>
       <button type="button" class="nav-tab" data-tab="action" role="tab" aria-selected="false">11. 실행 총괄</button>
@@ -580,6 +581,21 @@
               <a class="btn-ext" href="./beophyeon-review-47/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
             </div>
           </article>
+
+          <article class="deck-card deck-card--done" data-switch="looparch">
+            <div>
+              <div class="card-top">
+                <span class="card-num">탭 9-3 (순환 개선 아키텍처)</span>
+                <span class="status-badge status-done">v1.0 흐름도 완료 / T3 Intent 대기</span>
+              </div>
+              <h2>9-3. 답변 엔진 및 AEO 순환 개선 루프</h2>
+              <p>감수 의견 1건이 통합 이력 원장(SHA-256)을 거쳐 외부 AEO(buphyun.com)와 내부 엔진(로이/로렌) 규칙/회귀셋에 누적 반영되는 전체 흐름도 및 음성 브리핑.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-enter" data-switch="looparch">이 화면에서 보기</button>
+              <a class="btn-ext" href="./beophyeon-loop-architecture/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">새 창</a>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -646,7 +662,8 @@ const BOARD_URLS = {
   web: "./beophyeon-web-aeo-plan/?v=202612300645",
   engine: "./beophyeon-ai-engine/?v=202612300645",
   poc: "./beophyeon-poc-readiness/?v=202612300645",
-  review47: "./beophyeon-review-47/?v=202612302300",
+  review47: "./beophyeon-review-47/?v=202612310130",
+  looparch: "./beophyeon-loop-architecture/?v=202612310130",
   ops: "./beophyeon-ops-center/?v=202612300645",
   action: "./beophyeon-action-summary/?v=202612300645"
 };
