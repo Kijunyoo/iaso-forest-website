@@ -382,7 +382,6 @@
       body: JSON.stringify({
         query: q,
         visitor_id: visitorId,
-        visitor_secret: visitorSecret,
         asker_name: askerName,
         page_url: getCleanPageUrl()
       })

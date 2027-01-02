@@ -15,6 +15,7 @@
 
   var TOKEN_SESSION_KEY = "bh_collab_token";
   var VISITOR_KEY = "bh_visitor_id";
+  var VISITOR_SECRET_KEY = "bh_visitor_secret";
   var ASKER_KEY = "bh_asker_name";
   var POLL_INTERVAL_MS = 30000;
 
@@ -125,6 +126,12 @@
     safeLocalSet(VISITOR_KEY, visitorId);
   }
 
+  var visitorSecret = safeLocalGet(VISITOR_SECRET_KEY).trim();
+  if (!/^[A-Za-z0-9_-]{32,128}$/.test(visitorSecret)) {
+    visitorSecret = randomHex(32);
+    safeLocalSet(VISITOR_SECRET_KEY, visitorSecret);
+  }
+
   var askerName = safeLocalGet(ASKER_KEY).trim().slice(0, 40);
 
   function getCleanPageUrl() {
@@ -194,6 +201,9 @@
     var h = {
       "X-Collab-Token": collabToken
     };
+    if (visitorSecret) {
+      h["X-Visitor-Secret"] = visitorSecret;
+    }
     if (hasJsonBody) {
       h["Content-Type"] = "application/json";
     }
@@ -313,7 +323,7 @@
 
   var notice = document.createElement("div");
   notice.className = "bh-collab-notice";
-  notice.textContent = "주민번호, 연락처, 사건당사자 실명, 사건번호(예: 2026가합1234)는 저장되지 않으며 차단됩니다.";
+  notice.textContent = "주민번호, 연락처, 사건당사자 실명, 사건번호(예: 2026가합1234)는 입력하지 마세요. 사건번호는 자동 차단됩니다.";
 
   var submitRow = document.createElement("div");
   submitRow.className = "bh-collab-submit-row";
@@ -608,7 +618,11 @@
         }
         return res.json();
       })
-      .then(function () {
+      .then(function (data) {
+        if (data && typeof data.visitor_secret === "string" && /^[A-Za-z0-9_-]{32,128}$/.test(data.visitor_secret)) {
+          visitorSecret = data.visitor_secret;
+          safeLocalSet(VISITOR_SECRET_KEY, visitorSecret);
+        }
         textInput.value = "";
         anchorInput.value = "";
         showAlert("메모가 저장되었습니다.", "ok");
