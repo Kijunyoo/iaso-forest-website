@@ -13,6 +13,61 @@
     "http://100.126.135.40:18800";
   apiBase = apiBase.replace(/\/+$/, "");
 
+  var VISITOR_KEY = "bh_visitor_id";
+  var ASKER_KEY = "bh_asker_name";
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key) || "";
+    } catch (_err) {
+      return "";
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_err) {
+      // ignore storage errors in restricted contexts
+    }
+  }
+
+  function generateVisitorId() {
+    var hex = "";
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      var bytes = new Uint8Array(4);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i += 1) {
+        hex += ("0" + bytes[i].toString(16)).slice(-2);
+      }
+    } else {
+      hex = Math.floor(Math.random() * 0xffffffff).toString(16);
+      while (hex.length < 8) {
+        hex = "0" + hex;
+      }
+      hex = hex.slice(0, 8);
+    }
+    return "visitor-" + hex;
+  }
+
+  var visitorId = safeStorageGet(VISITOR_KEY).trim();
+  if (!/^[A-Za-z0-9._-]{1,64}$/.test(visitorId)) {
+    visitorId = generateVisitorId();
+    safeStorageSet(VISITOR_KEY, visitorId);
+  }
+
+  var askerName = safeStorageGet(ASKER_KEY).trim();
+  try {
+    var params = new URLSearchParams(window.location.search || "");
+    var userParam = (params.get("user") || "").trim();
+    if (userParam) {
+      askerName = userParam.slice(0, 80);
+      safeStorageSet(ASKER_KEY, askerName);
+    }
+  } catch (_err) {
+    // ignore URL parsing errors
+  }
+
   var RECOMMENDED_CHIPS = [
     "요금제가 어떻게 되나요?",
     "무료와 유료 AI 차이는?",
@@ -163,6 +218,59 @@
     sources: [{ doc: "공개 안내 시작", section: "추천 질문 선택 가능" }]
   });
 
+  var historyLoaded = false;
+  var historyLoading = false;
+
+  function loadHistory() {
+    if (historyLoaded || historyLoading || !visitorId) {
+      return;
+    }
+    historyLoading = true;
+    var url =
+      apiBase +
+      "/api/chat/history?visitor_id=" +
+      encodeURIComponent(visitorId) +
+      "&limit=50";
+
+    fetch(url, { method: "GET", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        historyLoaded = true;
+        var items = Array.isArray(data && data.messages) ? data.messages : [];
+        if (!items.length) {
+          return;
+        }
+        items.forEach(function (item) {
+          if (!item) {
+            return;
+          }
+          if (item.question) {
+            addMessage("user", item.question, null);
+          }
+          if (item.answer) {
+            addMessage("bot", item.answer, {
+              blocked: Boolean(item.blocked),
+              source_tier: item.source_tier || "general_fallback",
+              sources: Array.isArray(item.refs) ? item.refs : []
+            });
+          }
+        });
+      })
+      .catch(function () {
+        // leave historyLoaded false so opening panel can retry later
+      })
+      .finally(function () {
+        historyLoading = false;
+      });
+  }
+
+  loadHistory();
+
   var inFlight = false;
 
   function sendQuestion(rawText) {
@@ -180,7 +288,12 @@
     fetch(apiBase + "/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: q })
+      body: JSON.stringify({
+        query: q,
+        visitor_id: visitorId,
+        asker_name: askerName,
+        page_url: window.location.href
+      })
     })
       .then(function (res) {
         if (!res.ok) {
@@ -219,6 +332,7 @@
     panel.hidden = !willOpen;
     fab.setAttribute("aria-expanded", willOpen ? "true" : "false");
     if (willOpen) {
+      loadHistory();
       input.focus();
     }
   }
