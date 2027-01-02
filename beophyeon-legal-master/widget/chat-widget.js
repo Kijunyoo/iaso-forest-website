@@ -31,6 +31,7 @@
   var VISITOR_KEY = "bh_visitor_id";
   var VISITOR_SECRET_KEY = "bh_visitor_secret";
   var ASKER_KEY = "bh_asker_name";
+  var HAS_HISTORY_KEY = "bh_has_chat_history";
 
   function safeStorageGet(key) {
     try {
@@ -297,6 +298,9 @@
     if (historyLoaded || historyLoading || !visitorId || !visitorSecret) {
       return;
     }
+    if (safeStorageGet(HAS_HISTORY_KEY) !== "1") {
+      return;
+    }
     historyLoading = true;
     var url =
       resolveEndpoint("/chat/history") +
@@ -314,6 +318,9 @@
       .then(function (res) {
         if (res.status === 401 || res.status === 403 || res.status === 404) {
           historyLoaded = true;
+          if (res.status === 401 || res.status === 403) {
+            safeStorageSet(HAS_HISTORY_KEY, "");
+          }
           return null;
         }
         if (!res.ok) {
@@ -408,6 +415,8 @@
           visitorSecret = data.visitor_secret;
           safeStorageSet(VISITOR_SECRET_KEY, visitorSecret);
         }
+        safeStorageSet(HAS_HISTORY_KEY, "1");
+        historyLoaded = true;
         addMessage("bot", data.answer || "응답을 받지 못했습니다.", {
           blocked: Boolean(data.blocked),
           source_tier: data.source_tier || "general_fallback",

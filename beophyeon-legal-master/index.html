@@ -736,9 +736,19 @@ function switchTab(key) {
     }
   }
 
-  if (window.location.hash !== "#" + key) {
+  if (!hasCollabHash(window.location.hash) && window.location.hash !== "#" + key) {
     history.replaceState(null, "", "#" + key);
   }
+}
+
+function hasCollabHash(rawHash) {
+  if (!rawHash || rawHash.length < 2) return false;
+  return rawHash.slice(1).split("&").some((p) => p.indexOf("k=") === 0);
+}
+
+function parseBoardKeyFromHash(rawHash) {
+  const parts = (rawHash || "").replace(/^#/, "").split("&").filter((p) => p && p.indexOf("k=") !== 0);
+  return parts.find((p) => BOARD_URLS[p]) || "";
 }
 
 tabButtons.forEach((btn) => {
@@ -757,12 +767,25 @@ openCurrentBtn.addEventListener("click", () => {
 });
 
 window.addEventListener("hashchange", () => {
-  const h = (window.location.hash || "").replace("#", "");
-  switchTab(BOARD_URLS[h] ? h : "home");
+  const h = parseBoardKeyFromHash(window.location.hash);
+  switchTab(h || "home");
 });
 
-const initialHash = (window.location.hash || "").replace("#", "");
-switchTab(BOARD_URLS[initialHash] && initialHash !== "home" ? initialHash : "home");
+const rawInitialHash = window.location.hash || "";
+if (hasCollabHash(rawInitialHash)) {
+  window.__BH_COLLAB_HASH__ = rawInitialHash;
+  try {
+    const kPart = rawInitialHash.slice(1).split("&").find((p) => p.indexOf("k=") === 0);
+    if (kPart) {
+      let tok = kPart.slice(2);
+      try { tok = decodeURIComponent(tok); } catch (_err) {}
+      tok = tok.trim();
+      if (tok) sessionStorage.setItem("bh_collab_token", tok);
+    }
+  } catch (_err) {}
+}
+const initialHash = parseBoardKeyFromHash(rawInitialHash);
+switchTab(initialHash && initialHash !== "home" ? initialHash : "home");
 
 (function initLiveAlertPanel() {
   const panelEl = document.getElementById("liveAlertPanel");
@@ -870,7 +893,7 @@ switchTab(BOARD_URLS[initialHash] && initialHash !== "home" ? initialHash : "hom
 </script>
 <link rel="stylesheet" href="./widget/chat-widget.css?v=20270102-21">
 <link rel="stylesheet" href="./widget/collab-panel.css?v=20270102-21">
-<script src="./widget/chat-widget.js?v=20270102-21" data-api-base="https://buphyun.com/guide-api" defer></script>
+<script src="./widget/chat-widget.js?v=20270102-22" data-api-base="https://buphyun.com/guide-api" defer></script>
 <script src="./widget/collab-panel.js?v=20270102-21" data-api-base="https://buphyun.com/collab-api" defer></script>
 </body>
 </html>
