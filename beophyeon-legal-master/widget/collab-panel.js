@@ -607,7 +607,7 @@
         }
         if (res.status === 422) {
           return res.json().catch(function () { return {}; }).then(function (d) {
-            throw new Error(d.error || d.detail || "사건번호 또는 민감정보가 감지되어 저장이 거부되었습니다.");
+            throw new Error(d.message || d.error || d.detail || "사건번호 또는 민감정보가 감지되어 저장이 거부되었습니다.");
           });
         }
         if (res.status === 429) {
@@ -679,7 +679,7 @@
         }
         if (res.status === 422) {
           return res.json().catch(function () { return {}; }).then(function (d) {
-            throw new Error(d.error || d.detail || "사건번호 또는 민감정보가 감지되어 수정이 거부되었습니다.");
+            throw new Error(d.message || d.error || d.detail || "사건번호 또는 민감정보가 감지되어 수정이 거부되었습니다.");
           });
         }
         if (res.status === 429) {
