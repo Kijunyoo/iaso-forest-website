@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법률사무소 법현 최종 실행 액션 총괄</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+  /* kjyoo-tokens.css Light 기본 토큰 인라인 정본 */
+  :root {
+    --kj-accent:         #E5002B;
+    --kj-accent-hover:   #C70025;
+    --kj-accent-press:   #A8001F;
+    --kj-accent-text:    #FAFAFA;
+
+    --kj-bg:             #FAFAFA;
+    --kj-surface:        #FFFFFF;
+    --kj-surface-alt:    #FFFFFF;
+    --kj-bg-inverse:     #121212;
+
+    --kj-text:           #383838;
+    --kj-text-2:         #737373;
+    --kj-text-3:         #787878;
+    --kj-text-muted:     #DAD9D9;
+    --kj-text-on-accent: #FAFAFA;
+
+    --kj-border:         rgba(0, 0, 0, 0.08);
+    --kj-divider:        rgba(0, 0, 0, 0.06);
+
+    --kj-shadow-button:  0 2px 8px rgba(0, 0, 0, 0.16);
+    --kj-shadow-card:    0 4px 16px rgba(0, 0, 0, 0.16);
+
+    --kj-success:        #2BA84A;
+    --kj-warning:        #F5A623;
+    --kj-error:          #E5002B;
+    --kj-info:           #4A90E2;
+
+    --kj-radius:         17px;
+    --kj-radius-sm:      8px;
+    --kj-radius-pill:    999px;
+
+    --kj-font: "Nanum Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; word-break: keep-all; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-family: var(--kj-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 상단 글로벌 바 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark { flex-shrink: 0; display: grid; place-items: center; }
+  .title-wrap h1 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--kj-text); }
+  .title-wrap p { margin: 2px 0 0; font-size: 12px; color: var(--kj-text-2); }
+
+  .audio-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text);
+    border-radius: var(--kj-radius-sm);
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    min-height: 36px;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .btn-primary {
+    background: var(--kj-accent);
+    border-color: var(--kj-accent);
+    color: var(--kj-accent-text);
+  }
+  .btn-primary:hover { background: var(--kj-accent-hover); border-color: var(--kj-accent-hover); color: var(--kj-accent-text); }
+  .btn-audio.playing { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .autoplay-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--kj-text-2); cursor: pointer; }
+
+  /* 슬라이드 탭 네비게이션 */
+  .tabs {
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-divider);
+    padding: 6px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+  .tab {
+    border: 1px solid var(--kj-border);
+    background: var(--kj-surface);
+    color: var(--kj-text-2);
+    border-radius: var(--kj-radius-pill);
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--kj-font);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .tab.checked::after { content: " [확인]"; font-weight: 700; }
+
+  /* 대본 보기 드로어 (WCAG 1.2.1) */
+  .transcript-drawer {
+    display: none;
+    background: var(--kj-surface);
+    border-bottom: 1px solid var(--kj-border);
+    padding: 12px 20px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .transcript-drawer.open { display: block; }
+  .transcript-head { font-size: 12px; font-weight: 700; color: var(--kj-text-2); margin-bottom: 8px; }
+  .transcript-cues { display: flex; flex-direction: column; gap: 6px; }
+  .cue-line {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--kj-text-2);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .cue-line.active {
+    background: var(--kj-bg);
+    color: var(--kj-text);
+    font-weight: 700;
+    border-left-color: var(--kj-accent);
+  }
+
+  /* 메인 3/4 : 1/4 레이아웃 */
+  .layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 0;
+    width: 100%;
+    min-height: calc(100dvh - 102px);
+    align-items: stretch;
+  }
+
+  /* 좌측 3/4 캔버스 영역 (레터박스 배경 var(--kj-bg)) */
+  .stage-viewport {
+    background: var(--kj-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 460px;
+  }
+  .stage-scale-box {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .slide-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: top left;
+    background: var(--kj-surface);
+    border: 1px solid var(--kj-border);
+    box-shadow: var(--kj-shadow-card);
+    overflow: hidden;
+    cursor: crosshair;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 스테이지 내부 헤더 / 바디 / 푸터 */
+  .stage-header {
+    height: 180px;
+    padding: 36px 80px 0 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+  .stage-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--kj-accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .stage-action-title {
+    margin: 0 0 18px 0;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--kj-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .stage-divider {
+    height: 1px;
+    background: var(--kj-divider);
+    width: 100%;
+  }
+  .stage-body {
+    width: 1920px;
+    height: 840px;
+    padding: 40px 80px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stage-body.is-full {
+    width: 1920px;
+    height: 1080px;
+    padding: 0;
+  }
+  .stage-footer {
+    height: 60px;
+    padding: 0 80px;
+    border-top: 1px solid var(--kj-divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: var(--kj-surface);
+  }
+  .ft-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .ft-source { font-size: 24px; color: var(--kj-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 1400px; }
+  .ft-page { font-size: 24px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; }
+
+  /* 핀 마커 (스테이지 기준 % 좌표) */
+  .pin-marker {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--kj-accent);
+    color: var(--kj-accent-text);
+    font-size: 24px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--kj-shadow-button);
+    border: 3px solid var(--kj-surface);
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  /* ============================================================
+     아키타입 공통 & 전용 스타일 (1760x760 안전 영역 / 최소 24px)
+     ============================================================ */
+  .arch-svg-full { width: 1760px; height: 720px; display: flex; align-items: center; justify-content: center; }
+  .kj-ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+  /* Cover / Closing */
+  .arch-cover, .arch-closing { width: 1920px; height: 1080px; background: var(--kj-surface); position: relative; display: flex; flex-direction: column; }
+  .cov-accent-bar { width: 100%; height: 12px; background: var(--kj-accent); flex-shrink: 0; }
+  .cov-grid, .cls-grid { flex: 1; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 72px; padding: 90px 100px; align-items: center; }
+  .cov-kicker { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; margin-bottom: 24px; }
+  .cov-title { margin: 0 0 28px 0; font-size: 72px; font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; color: var(--kj-text); }
+  .cov-subtitle { margin: 0 0 64px 0; font-size: 30px; line-height: 1.5; color: var(--kj-text-2); max-width: 960px; }
+  .cov-lockup { display: flex; align-items: center; gap: 18px; }
+  .cov-brand-stack { display: flex; flex-direction: column; gap: 2px; }
+  .cov-brand { font-size: 34px; font-weight: 700; color: var(--kj-text); letter-spacing: -0.01em; line-height: 1.1; }
+  .cov-brand-sub { font-size: 24px; font-weight: 400; color: var(--kj-text-2); line-height: 1.1; }
+  .cov-summary-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 48px; display: flex; flex-direction: column; gap: 28px; }
+  .cov-card-label { font-size: 36px; font-weight: 700; color: var(--kj-accent); border-bottom: 1px solid var(--kj-divider); padding-bottom: 14px; }
+  .cov-hl-list { display: flex; flex-direction: column; gap: 18px; }
+  .cov-hl-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .cov-hl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--kj-accent); margin-top: 13px; flex-shrink: 0; }
+  .cov-meta-list { border-top: 1px solid var(--kj-divider); padding-top: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cov-meta-row { display: flex; justify-content: space-between; gap: 16px; font-size: 24px; }
+  .cov-meta-k { color: var(--kj-text-3); }
+  .cov-meta-v { color: var(--kj-text); font-weight: 700; }
+
+  .cls-title { margin: 0 0 20px 0; font-size: 62px; font-weight: 700; line-height: 1.2; color: var(--kj-text); }
+  .cls-subtitle { margin: 0 0 40px 0; font-size: 28px; line-height: 1.45; color: var(--kj-text-2); }
+  .cls-points { display: flex; flex-direction: column; gap: 22px; margin-bottom: 48px; }
+  .cls-point { display: flex; align-items: flex-start; gap: 22px; }
+  .cls-num { font-size: 30px; font-weight: 700; color: var(--kj-accent); min-width: 48px; }
+  .cls-pt-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 4px; }
+  .cls-pt-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .cls-send-card { background: var(--kj-bg); border: 2px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 56px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .cls-send-title { font-size: 34px; font-weight: 700; color: var(--kj-text); }
+  .cls-send-desc { font-size: 26px; line-height: 1.5; color: var(--kj-text-2); }
+  .cls-recipient { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 18px; width: 100%; }
+
+  /* A1 Multi Ring Donut (Interactive v3.1) */
+  .arch-mrd { width: 1760px; height: 740px; display: grid; grid-template-columns: 56% 44%; gap: 36px; align-items: center; }
+  .mrd-svg-col { height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .mrd-svg-col svg { width: 100%; height: 660px; }
+  .mrd-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .mrd-seg-arc { cursor: pointer; outline: none; transition: opacity 160ms ease, filter 160ms ease, stroke-width 160ms ease; }
+  #slideStage svg, #slideStage svg *, #slideStage [data-interactive="true"], #slideStage [data-interactive="true"]:focus, #slideStage [data-interactive="true"]:focus-visible { outline: none !important; -webkit-tap-highlight-color: transparent; }
+  .mrd-seg-arc:focus, .siw-slice:focus, [data-interactive="true"]:focus { outline: none; }
+  .mrd-seg-arc:hover { opacity: 0.92; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2)); }
+  .mrd-seg-arc.is-active { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.25)); }
+  .mrd-legend-col { display: flex; flex-direction: column; gap: 18px; height: 710px; min-width: 0; }
+  .donut-dynamic-detail {
+    background: var(--kj-bg);
+    border: 1px solid var(--kj-border);
+    border-left: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .donut-dynamic-detail.is-updating { opacity: 0.35; transform: translateY(4px); }
+  .donut-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .donut-detail-ring { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.02em; }
+  .donut-detail-metric { font-size: 32px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .donut-detail-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .donut-detail-bullets { margin: 4px 0 0 0; padding-left: 24px; font-size: 24px; color: var(--kj-text); line-height: 1.4; }
+  .mrd-rings-scroll { display: flex; flex-direction: column; gap: 14px; flex: 1; overflow-y: auto; padding-right: 4px; }
+  .mrd-ring-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 16px 22px; }
+  .mrd-ring-head { font-size: 24px; font-weight: 700; color: var(--kj-text); margin-bottom: 10px; border-bottom: 1px solid var(--kj-divider); padding-bottom: 6px; }
+  .mrd-seg-list { display: flex; flex-direction: column; gap: 8px; }
+  .mrd-seg-row {
+    display: flex; align-items: center; gap: 12px; font-size: 24px;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .mrd-seg-row:hover { background: var(--kj-bg); }
+  .mrd-seg-row.is-active { background: var(--kj-bg); border-color: var(--kj-accent); font-weight: 700; }
+  .mrd-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+  .mrd-seg-label { flex: 1; color: var(--kj-text); }
+  .mrd-seg-val { font-weight: 700; color: var(--kj-text); }
+
+  /* A3 Radial Arc Grid */
+  .arch-rag-grid { width: 1760px; height: 700px; display: grid; gap: 28px; align-items: center; }
+  .rag-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .rag-label { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .rag-sub { font-size: 24px; color: var(--kj-text-2); }
+
+  /* A6 Center Hub 3x2 (Infographic v3.1) */
+  .arch-center-hub { position: relative; width: 1760px; height: 720px; display: grid; grid-template-columns: 596px 1fr 596px; gap: 0; align-items: center; }
+  .ch-flow-svg { position: absolute; inset: 0; width: 1760px; height: 720px; pointer-events: none; z-index: 1; }
+  .ch-col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; justify-content: space-between; height: 690px; }
+  .ch-card {
+    background: var(--kj-surface); border: 1px solid var(--kj-border); border-top: 8px solid var(--kj-accent);
+    border-radius: var(--kj-radius); padding: 18px 24px; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    cursor: pointer; transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+  }
+  .ch-card:hover { transform: translateY(-3px); box-shadow: var(--kj-shadow-card); }
+  .ch-card-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .ch-step-badge { font-size: 24px; font-weight: 700; color: var(--kj-surface); padding: 2px 12px; border-radius: var(--kj-radius-pill); line-height: 1.2; }
+  .ch-more-hint { font-size: 24px; color: var(--kj-text-3); }
+  .ch-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .ch-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .ch-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ch-center-wrap { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 110px; }
+  .ch-center-card {
+    width: 348px; background: var(--kj-bg); border: 4px solid var(--kj-accent); border-radius: var(--kj-radius);
+    padding: 40px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: var(--kj-shadow-card); cursor: pointer; transition: transform 140ms ease;
+  }
+  .ch-center-card:hover { transform: scale(1.03); }
+  .ch-center-label { font-size: 24px; font-weight: 700; color: var(--kj-accent); letter-spacing: 0.08em; }
+  .ch-center-title { font-size: 36px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .ch-center-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; }
+  .ch-center-hint { font-size: 24px; color: var(--kj-accent); font-weight: 700; margin-top: 6px; }
+
+  /* A7 Circular Orbit */
+  .arch-orbit { position: relative; width: 1760px; height: 720px; }
+  .orb-svg { position: absolute; inset: 0; }
+  .orb-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 290px; height: 290px; border-radius: 50%; background: var(--kj-surface); border: 6px solid var(--kj-accent); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 8px; box-shadow: var(--kj-shadow-card); }
+  .orb-core-title { font-size: 28px; font-weight: 700; color: var(--kj-text); }
+  .orb-core-sub { font-size: 24px; color: var(--kj-text-2); }
+  .orb-node { position: absolute; transform: translate(-50%, -50%); width: 350px; background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius); padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+  .orb-node-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .orb-num { font-size: 24px; font-weight: 700; }
+  .orb-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .orb-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.35; }
+
+  /* A8 Segmented Icon Wheel (Interactive Popup v3.1) */
+  .arch-siw { width: 1760px; height: 730px; display: grid; grid-template-columns: 0.36fr 0.64fr; gap: 40px; align-items: center; }
+  .siw-wheel-col { height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .siw-wheel-col svg { height: 640px; }
+  .siw-hint { font-size: 24px; color: var(--kj-text-3); text-align: center; }
+  .siw-slice { cursor: pointer; transition: opacity 150ms ease, filter 150ms ease; }
+  .siw-slice:hover, .siw-slice.is-active { opacity: 0.9; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25)); }
+  .siw-cards-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .siw-card {
+    background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius);
+    padding: 22px; display: flex; align-items: flex-start; gap: 18px; cursor: pointer;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  }
+  .siw-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .siw-card.is-active { border-color: var(--kj-accent); background: var(--kj-bg); box-shadow: var(--kj-shadow-card); }
+  .siw-badge { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .siw-title { font-size: 28px; font-weight: 700; color: var(--kj-text); margin-bottom: 6px; }
+  .siw-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.38; }
+  .siw-more { font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-top: 8px; }
+
+  /* A9 Executive KPI Cards */
+  .arch-kpi { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  .kpi-grid { display: grid; gap: 28px; align-items: stretch; }
+  .kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 34px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .kpi-card--interactive { cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .14s ease; }
+  .kpi-card--interactive:hover { border-color: var(--kj-accent); box-shadow: var(--kj-shadow-md); transform: translateY(-2px); }
+  .kpi-more { font-size: 21px; font-weight: 700; color: var(--kj-accent); margin-top: auto; padding-top: 8px; }
+  .kpi-label { font-size: 25px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; }
+  .kpi-value { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -0.03em; white-space: nowrap; }
+  .kpi-unit { font-size: 24px; color: var(--kj-text-3); }
+  .kpi-delta { align-self: flex-start; font-size: 20px; font-weight: 700; padding: 6px 14px; border-radius: var(--kj-radius-pill); border: 2px solid; white-space: nowrap; }
+  .kpi-note { font-size: 24px; color: var(--kj-text-2); line-height: 1.4; margin-top: 8px; }
+  .kpi-takeaway { background: var(--kj-surface); border: 1px solid var(--kj-border); border-left: 8px solid var(--kj-accent); border-radius: var(--kj-radius-sm); padding: 20px 26px; font-size: 26px; font-weight: 700; color: var(--kj-text); display: flex; align-items: center; gap: 14px; }
+
+  /* A12 Process Chevron */
+  .arch-chevron { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 8px; gap: 18px; }
+  .chv-grid { display: grid; gap: 18px; flex: 1; }
+  .chv-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 310px; }
+  .chv-card--dual { padding: 22px 18px; gap: 14px; }
+  .chv-title { font-size: 26px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .chv-desc { font-size: 24px; color: var(--kj-text-2); line-height: 1.45; flex: 1; }
+  .chv-tier { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .chv-tier--action { border-left: 4px solid var(--kj-accent); }
+  .chv-tier-label { font-size: 19px; font-weight: 700; color: var(--kj-text-3); }
+  .chv-tier-label--accent { color: var(--kj-accent); }
+  .chv-tier-body { font-size: 21px; color: var(--kj-text); line-height: 1.38; }
+  .chv-out { font-size: 21px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 10px; }
+  .chv-link-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 8px; padding: 9px 14px; border-radius: var(--kj-radius-sm); background: var(--kj-accent); color: var(--kj-accent-text); font-size: 19px; font-weight: 700; text-decoration: none; transition: opacity .15s; }
+  .chv-link-btn:hover { opacity: 0.88; }
+
+  /* Slow Animated Flow Arrows (Global v3.2) */
+  @keyframes kjFlowSlow { from { stroke-dashoffset: 66; } to { stroke-dashoffset: 0; } }
+  .kj-flow-slow { stroke-dasharray: 12 10; animation: kjFlowSlow 5.5s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .kj-flow-slow { animation: none; stroke-dasharray: none; } }
+
+  /* A18 Interactive Flow Architecture Diagram */
+  .arch-flow { position: relative; width: 1760px; height: 740px; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); overflow: hidden; }
+  .fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .fl-node { position: absolute; background: var(--kj-surface); border: 2px solid var(--kj-border); border-left: 6px solid var(--kj-accent); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.05); transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .fl-node:hover { border-color: var(--kj-accent); transform: translateY(-2px); box-shadow: var(--kj-shadow-md); }
+  .fl-node-badge { font-size: 13px; font-weight: 700; color: var(--kj-text-3); line-height: 1.1; }
+  .fl-node-title { font-size: 19px; font-weight: 700; color: var(--kj-text); line-height: 1.2; }
+  .fl-node-sub { font-size: 15px; color: var(--kj-text-2); line-height: 1.25; }
+  .fl-legend { position: absolute; left: 18px; bottom: 12px; display: flex; align-items: center; gap: 18px; font-size: 15px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: 999px; padding: 5px 16px; }
+  .fl-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .fl-leg-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  /* A13 Harvey Table */
+  .arch-harvey { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .hv-table { width: 100%; border-collapse: collapse; background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); overflow: hidden; }
+  .hv-table th { background: var(--kj-bg); font-size: 25px; font-weight: 700; color: var(--kj-text); padding: 18px 18px; border-bottom: 2px solid var(--kj-divider); text-align: center; }
+  .hv-table th:first-child { text-align: left; padding-left: 28px; }
+  .hv-table--text th { text-align: left; }
+  .hv-th-inner { display: inline-flex; align-items: center; gap: 8px; }
+  .hv-table td { padding: 15px 18px; border-bottom: 1px solid var(--kj-divider); font-size: 23px; color: var(--kj-text); }
+  .hv-row-label { font-weight: 700; padding-left: 28px !important; }
+  .hv-cell { text-align: center; }
+  .hv-cell--text { text-align: left; font-size: 21px; line-height: 1.42; vertical-align: top; word-break: keep-all; }
+  .hv-pct { display: inline-block; margin-left: 10px; font-size: 22px; color: var(--kj-text-2); vertical-align: middle; }
+  .hv-legend { display: flex; justify-content: flex-end; gap: 18px; font-size: 15px; color: var(--kj-text-3); align-items: center; margin-top: 8px; padding-right: 4px; }
+  .hv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .hv-legend svg { width: 18px; height: 18px; }
+
+  /* A14 Before / After */
+  .arch-ba { width: 1760px; height: 680px; display: grid; grid-template-columns: 1fr 112px 1fr; gap: 28px; align-items: center; }
+  .ba-card { height: 600px; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 42px; display: flex; flex-direction: column; gap: 24px; }
+  .ba-after { background: var(--kj-surface); border: 3px solid var(--kj-accent); }
+  .ba-badge { align-self: flex-start; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .ba-badge-after { background: var(--kj-accent); color: var(--kj-accent-text); }
+  .ba-title { font-size: 38px; font-weight: 700; color: var(--kj-text); }
+  .ba-list { display: flex; flex-direction: column; gap: 20px; }
+  .ba-item { display: flex; align-items: flex-start; gap: 14px; font-size: 26px; line-height: 1.45; color: var(--kj-text); }
+  .ba-arrow { display: flex; align-items: center; justify-content: center; }
+
+  /* A15 Decision Gate (Full Safe Area v3.1) */
+  .arch-dg { width: 1760px; height: 760px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .dg-question { font-size: 30px; font-weight: 700; color: var(--kj-text); background: var(--kj-bg); border-left: 8px solid var(--kj-accent); padding: 18px 26px; border-radius: var(--kj-radius-sm); display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .dg-grid { display: grid; gap: 28px; flex: 1; min-height: 0; }
+  .dg-card { background: var(--kj-surface); border: 2px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 30px; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .dg-rec { border-color: var(--kj-accent); background: var(--kj-bg); }
+  .dg-rec-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent-text); background: var(--kj-accent); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-opt-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-text-2); background: var(--kj-divider); padding: 6px 16px; border-radius: var(--kj-radius-pill); }
+  .dg-title { font-size: 34px; font-weight: 700; color: var(--kj-text); margin: 4px 0; }
+  .dg-section-label { font-size: 24px; font-weight: 700; color: var(--kj-text-3); margin-top: 4px; }
+  .dg-list { margin: 0; padding-left: 26px; font-size: 24px; line-height: 1.45; color: var(--kj-text); }
+  .dg-choice { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--kj-text); padding-top: 14px; border-top: 1px solid var(--kj-divider); cursor: pointer; }
+  .dg-choice input { width: 28px; height: 28px; accent-color: var(--kj-accent); }
+  .dg-impact-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; flex-shrink: 0; }
+  .dg-impact-item { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 14px 22px; display: flex; flex-direction: column; gap: 4px; }
+  .dg-impact-label { font-size: 24px; color: var(--kj-text-3); font-weight: 700; }
+  .dg-impact-val { font-size: 26px; color: var(--kj-text); font-weight: 700; }
+
+  /* A17 Interactive Simulator (Power BI Style v3.1) */
+  .arch-sim { width: 1760px; height: 750px; display: grid; grid-template-columns: 500px 1fr; gap: 28px; align-items: stretch; }
+  .sim-panel { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; }
+  .sim-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sim-panel-title { font-size: 26px; font-weight: 700; color: var(--kj-text); }
+  .sim-reset-btn { border: 1px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text-2); border-radius: var(--kj-radius-sm); padding: 6px 14px; font-size: 24px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; }
+  .sim-reset-btn:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .sim-slicer-group { display: flex; flex-direction: column; gap: 8px; }
+  .sim-slicer-label { font-size: 24px; font-weight: 700; color: var(--kj-text-2); }
+  .sim-slicers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sim-slicer-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-pill); padding: 6px 14px; font-size: 20px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; white-space: nowrap; }
+  .sim-slicer-btn.is-active { background: var(--kj-text); border-color: var(--kj-text); color: var(--kj-surface); }
+  .sim-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sim-preset-btn { border: 2px solid var(--kj-border); background: var(--kj-surface); color: var(--kj-text); border-radius: var(--kj-radius-sm); padding: 8px 6px; font-size: 19px; font-weight: 700; font-family: var(--kj-font); cursor: pointer; white-space: nowrap; }
+  .sim-preset-btn.is-active { background: var(--kj-accent); border-color: var(--kj-accent); color: var(--kj-accent-text); }
+  .sim-sliders { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+  .sim-control { display: flex; flex-direction: column; gap: 6px; }
+  .sim-control-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 24px; }
+  .sim-control-label { color: var(--kj-text); font-weight: 700; }
+  .sim-control-val { color: var(--kj-accent); font-weight: 700; }
+  .sim-slider { width: 100%; accent-color: var(--kj-accent); height: 10px; cursor: pointer; }
+  .sim-note { font-size: 24px; color: var(--kj-text-3); border-top: 1px solid var(--kj-divider); padding-top: 8px; }
+
+  .sim-dashboard { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .sim-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .sim-kpi-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-top: 6px solid var(--kj-text-2); border-radius: var(--kj-radius); padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .sim-kpi-accent { border-top-color: var(--kj-accent); background: var(--kj-surface); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .sim-kpi-label { font-size: 20px; font-weight: 700; color: var(--kj-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sim-kpi-value { font-size: 34px; font-weight: 700; color: var(--kj-text); line-height: 1.15; white-space: nowrap; }
+  .sim-kpi-accent .sim-kpi-value { color: var(--kj-accent); }
+  .sim-kpi-sub { font-size: 18px; color: var(--kj-text-3); white-space: nowrap; }
+  .sim-bottom-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 20px; flex: 1; min-height: 0; }
+  .sim-chart-card, .sim-table-card { background: var(--kj-surface); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .sim-chart-title { font-size: 23px; font-weight: 700; color: var(--kj-text); }
+  .sim-chart-svg { flex: 1; width: 100%; min-height: 280px; }
+  .sim-summary-table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  .sim-summary-table th { text-align: left; padding: 5px 6px; border-bottom: 2px solid var(--kj-divider); color: var(--kj-text-2); font-weight: 700; white-space: nowrap; }
+  .sim-summary-table th:last-child, .sim-summary-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .sim-summary-table td { padding: 5px 6px; border-bottom: 1px solid var(--kj-divider); color: var(--kj-text); white-space: nowrap; }
+  .sim-summary-table .sim-cost-row td { font-size: 17px; padding: 4px 6px; color: var(--kj-text-2); }
+  .sim-summary-table .sim-op-row td { border-top: 2px solid var(--kj-text); border-bottom: none; font-size: 19px; font-weight: 700; padding: 6px 6px 2px; }
+  .sim-op-pos { color: var(--kj-success) !important; }
+  .sim-op-neg { color: var(--kj-error) !important; }
+
+  /* Detail Popup Docked Bottom-Right inside Stage (non-blocking) */
+  .deck-popup-backdrop {
+    position: absolute; inset: 0; background: transparent; pointer-events: none; z-index: 50;
+    display: none; align-items: flex-end; justify-content: flex-end; padding: 0 56px 92px 0;
+  }
+  .deck-popup-backdrop.open { display: flex; }
+  .deck-popup-card {
+    pointer-events: auto;
+    width: auto; min-width: 440px; max-width: 780px; max-height: 540px; overflow-y: auto; background: var(--kj-surface); border-radius: var(--kj-radius);
+    border: 2px solid var(--kj-border); border-left: 10px solid var(--kj-accent);
+    padding: 28px 34px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    display: flex; flex-direction: column; gap: 16px; position: relative;
+  }
+  .deck-popup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .deck-popup-badge { display: inline-block; font-size: 24px; font-weight: 700; color: var(--kj-accent); margin-bottom: 4px; }
+  .deck-popup-title { margin: 0; font-size: 32px; font-weight: 700; color: var(--kj-text); line-height: 1.25; }
+  .deck-popup-close {
+    border: 2px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text);
+    border-radius: var(--kj-radius-sm); padding: 6px 16px; font-size: 24px; font-weight: 700;
+    font-family: var(--kj-font); cursor: pointer; flex-shrink: 0;
+  }
+  .deck-popup-close:hover { border-color: var(--kj-accent); color: var(--kj-accent); }
+  .deck-popup-metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+  .deck-popup-chip { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-pill); padding: 6px 16px; font-size: 24px; font-weight: 700; color: var(--kj-text); }
+  .deck-popup-body { font-size: 24px; line-height: 1.55; color: var(--kj-text-2); white-space: pre-line; }
+
+  /* A16 Timeline Roadmap */
+  .arch-tl { width: 1760px; height: 700px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .tl-grid { display: grid; gap: 24px; }
+  .tl-card { background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 390px; }
+  .tl-title { font-size: 30px; font-weight: 700; color: var(--kj-text); }
+  .tl-list { margin: 0; padding-left: 24px; font-size: 24px; line-height: 1.5; color: var(--kj-text-2); flex: 1; }
+  .tl-gate { font-size: 24px; font-weight: 700; color: var(--kj-accent); border-top: 1px solid var(--kj-divider); padding-top: 12px; }
+
+  /* 우측 1/4 고정 의견 패널 */
+  .panel {
+    background: var(--kj-surface);
+    border-left: 1px solid var(--kj-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: calc(100dvh - 102px);
+    overflow-y: auto;
+    min-width: 280px;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--kj-text); }
+  .check-row { display: flex; align-items: center; justify-content: space-between; background: var(--kj-bg); border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px 10px; font-size: 13px; }
+  .check-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+  .pin-list { display: flex; flex-direction: column; gap: 8px; }
+  .pin-empty { font-size: 12px; color: var(--kj-text-2); background: var(--kj-bg); border: 1px dashed var(--kj-border); border-radius: var(--kj-radius-sm); padding: 10px; line-height: 1.5; }
+  .pin-item { border: 1px solid var(--kj-border); border-radius: var(--kj-radius-sm); padding: 8px; background: var(--kj-surface); display: flex; flex-direction: column; gap: 6px; }
+  .pin-item-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--kj-accent); }
+  .pin-del { border: none; background: transparent; color: var(--kj-text-2); cursor: pointer; font-size: 12px; }
+  textarea { width: 100%; border: 1px solid var(--kj-border); border-radius: 6px; padding: 8px; font-size: 13px; font-family: var(--kj-font); resize: vertical; min-height: 56px; color: var(--kj-text); background: var(--kj-surface); }
+  .status-badge { border-radius: var(--kj-radius-sm); padding: 9px 10px; font-size: 12px; line-height: 1.45; border: 1px solid var(--kj-border); background: var(--kj-bg); color: var(--kj-text-2); }
+  .status-badge.ok { border-color: var(--kj-success); color: var(--kj-success); font-weight: 700; }
+  .status-badge.warn { border-color: var(--kj-warning); color: var(--kj-text); font-weight: 700; }
+  .status-badge.err { border-color: var(--kj-error); color: var(--kj-error); font-weight: 700; }
+  .panel-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--kj-divider); padding-top: 10px; margin-top: auto; }
+  .nav-row { display: flex; gap: 8px; }
+  .nav-row .btn { flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--kj-text); color: var(--kj-surface); padding: 10px 16px; border-radius: var(--kj-radius-sm); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; min-height: auto; }
+    .stage-viewport { padding: 8px; min-height: 220px; }
+    .panel { border-left: none; border-top: 1px solid var(--kj-border); max-height: none; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span style="font-size:18px;font-weight:700;color:var(--kj-text);letter-spacing:0.04em;">IASO</span>
+      </div>
+      <div class="title-wrap">
+        <h1 id="deckTitle">법률사무소 법현 최종 실행 액션 총괄</h1>
+        <p id="deckSubtitle"></p>
+      </div>
+    </div>
+    <div class="audio-bar">
+      <button id="audioToggle" class="btn btn-primary btn-audio" type="button" aria-label="음성 브리핑 재생">음성 브리핑 재생</button>
+      <button id="transcriptToggle" class="btn" type="button" aria-expanded="false" aria-controls="transcriptDrawer">대본 보기</button>
+      <label class="autoplay-label"><input id="autoPlayToggle" type="checkbox" checked> 자동 연속 재생</label>
+      <audio id="slideAudio" preload="none"></audio>
+    </div>
+  </header>
+
+  <nav class="tabs" id="slideTabs" aria-label="안건 슬라이드 이동"></nav>
+
+  <section id="transcriptDrawer" class="transcript-drawer" aria-label="음성 브리핑 대본">
+    <div class="transcript-head">음성 브리핑 대본 (클릭하면 해당 시점으로 이동합니다)</div>
+    <div id="transcriptCues" class="transcript-cues"></div>
+  </section>
+
+  <main class="layout">
+    <section class="stage-viewport" id="stageViewport" aria-label="16:9 슬라이드 스테이지 영역">
+      <div class="stage-scale-box" id="stageScaleBox">
+        <div class="slide-stage" id="slideStage" aria-label="슬라이드 비주얼 캔버스">
+          <header class="stage-header" id="stageHeader">
+            <span class="stage-badge" id="stageBadge"></span>
+            <h2 class="stage-action-title" id="stageActionTitle"></h2>
+            <div class="stage-divider"></div>
+          </header>
+          <div class="stage-body" id="slideBody"></div>
+          <footer class="stage-footer" id="stageFooter">
+            <div class="ft-left">
+              <span style="font-size:24px;font-weight:700;color:var(--kj-text);letter-spacing:0.02em;">IASO</span>
+              <span class="ft-source" id="stageSource"></span>
+            </div>
+            <span class="ft-page" id="stagePage"></span>
+          </footer>
+          <div class="deck-popup-backdrop" id="deckPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="deckPopupTitle">
+            <div class="deck-popup-card" id="deckPopupCard">
+              <div class="deck-popup-head">
+                <div>
+                  <span class="deck-popup-badge" id="deckPopupBadge"></span>
+                  <h3 class="deck-popup-title" id="deckPopupTitle"></h3>
+                </div>
+                <button type="button" class="deck-popup-close" id="deckPopupClose">닫기</button>
+              </div>
+              <div class="deck-popup-metrics" id="deckPopupMetrics"></div>
+              <div class="deck-popup-body" id="deckPopupBody"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="검토 의견 및 전송 패널">
+      <div class="panel-head">
+        <h3>검토 의견</h3>
+        <span id="pinCountBadge" style="font-size:12px;color:var(--kj-text-2);">핀 0건</span>
+      </div>
+
+      <div class="check-row">
+        <label><input id="slideCheckBox" type="checkbox"> 이 안건 확인 완료</label>
+        <span style="font-size:11px;color:var(--kj-text-2);">자동 저장</span>
+      </div>
+
+      <div class="pin-list" id="pinList"></div>
+
+      <div>
+        <label for="slideNote" style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">현재 안건 종합 메모</label>
+        <textarea id="slideNote" placeholder="이 슬라이드에 대한 추가 의견이 있으면 입력해 주세요."></textarea>
+      </div>
+
+      <div id="submitStatusBadge" class="status-badge" role="status" aria-live="polite">
+        전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)
+      </div>
+
+      <div class="panel-actions">
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">이전 안건</button>
+          <button id="nextBtn" class="btn" type="button">다음 안건</button>
+        </div>
+        <button id="copyAllBtn" class="btn" type="button">전체 의견 복사 (클립보드)</button>
+        <button id="submitAllBtn" class="btn btn-primary" type="button" style="display:none;">모든 의견 작성 완료 (일괄 전송)</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="alert"></div>
+
+<script>
+const DECK_CONFIG = {"slug": "beophyeon-action-summary", "title": "법률사무소 법현 최종 실행 액션 총괄", "subtitle": "10-20-30 12개 보드 완결 현황, 확정 6대 정책 및 2027년 1월 안전 공개 실행표", "badge": "11 최종 실행 액션 총괄", "recipient_email": "kjyoo@aksys.co.kr", "slides": [{"id": "slide-0", "badge": "COVER", "short_title": "표지", "action_title": "법률사무소 법현 10-20-30 최종 실행 총괄", "archetype": "cover", "data": {"kicker": "11 FINAL ACTION SUMMARY", "title": "법률사무소 법현 최종 실행 액션 총괄", "subtitle": "사업기획, 인프라개발, 사업운영 12개 보드의 완결 현황과 확정 6대 정책, 핵심 수치, 그리고 2027년 1월 안전 공개 실행표를 한눈에 정리했습니다.", "brand_text": "IASO", "brand_sub": "상담-수임: 법률사무소 법현 / 기술 지원: 주식회사 이아소", "highlights": ["10-20-30 통합 대시보드 12개 보드 완결 (사업기획 5, 인프라개발 5, 사업운영 2)", "보수 산입, 집행정지, 군 징계 항고, 사례 교체, 봇 정책, 사전심의 6대 정책 확정", "법현 47건 감수-시범운영 3주-변협 심의 vs 이아소 본배포-6대 운영 루프 분담"], "meta": [{"label": "작성 기준일", "value": "2026-12-30"}, {"label": "문서 버전", "value": "v3.2 (전체 완결 반영)"}, {"label": "공개 일정", "value": "1월 시범 운영 -\u003e 단계 공개"}, {"label": "법령 분기점", "value": "2027-02-12 / 02-17"}]}, "source_note": "통합 기준: 법률사무소 법현 10-20-30 마스터 대시보드 및 2027년 안전 공개 실행안", "voice_script": "안녕하십니까. 법률사무소 법현과 주식회사 이아소의 마지막 11번 탭, 최종 실행 액션 총괄 브리핑을 시작하겠습니다. 이번 최종본에는 10 사업기획, 20 인프라개발, 30 사업운영까지 12개 전체 보드의 완결 현황과 확정된 6대 핵심 정책, 다섯 가지 주요 완료 수치를 한데 모았습니다. 또한 법률사무소 법현과 이아소가 2027년 1월 안전 공개와 2월 법령 분기점까지 바로 실행할 역할 분담과 일정을 알기 쉽게 정리했습니다.", "body_html": "\u003cdiv class=\"arch-cover\"\u003e\n  \u003cdiv class=\"cov-accent-bar\"\u003e\u003c/div\u003e\n  \u003cdiv class=\"cov-grid\"\u003e\n    \u003cdiv class=\"cov-left\"\u003e\n      \u003cdiv class=\"cov-kicker\"\u003e11 FINAL ACTION SUMMARY\u003c/div\u003e\n      \u003ch1 class=\"cov-title\"\u003e법률사무소 법현 최종 실행 액션 총괄\u003c/h1\u003e\n      \u003cp class=\"cov-subtitle\"\u003e사업기획, 인프라개발, 사업운영 12개 보드의 완결 현황과 확정 6대 정책, 핵심 수치, 그리고 2027년 1월 안전 공개 실행표를 한눈에 정리했습니다.\u003c/p\u003e\n      \u003cdiv class=\"cov-lockup\"\u003e\n        \u003cdiv class=\"cov-brand-stack\"\u003e\n          \u003cspan class=\"cov-brand\"\u003eIASO\u003c/span\u003e\n          \u003cspan class=\"cov-brand-sub\"\u003e상담-수임: 법률사무소 법현 / 기술 지원: 주식회사 이아소\u003c/span\u003e\n        \u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"cov-right\"\u003e\n      \u003cdiv class=\"cov-summary-card\"\u003e\n        \u003cdiv class=\"cov-card-label\"\u003e검토 요약\u003c/div\u003e\n        \u003cdiv class=\"cov-hl-list\"\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e10-20-30 통합 대시보드 12개 보드 완결 (사업기획 5, 인프라개발 5, 사업운영 2)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e보수 산입, 집행정지, 군 징계 항고, 사례 교체, 봇 정책, 사전심의 6대 정책 확정\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-hl-item\"\u003e\u003cspan class=\"cov-hl-dot\"\u003e\u003c/span\u003e\u003cspan\u003e법현 47건 감수-시범운영 3주-변협 심의 vs 이아소 본배포-6대 운영 루프 분담\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n        \u003cdiv class=\"cov-meta-list\"\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e작성 기준일\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e2026-12-30\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e문서 버전\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003ev3.2 (전체 완결 반영)\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e공개 일정\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e1월 시범 운영 -&gt; 단계 공개\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"cov-meta-row\"\u003e\u003cspan class=\"cov-meta-k\"\u003e법령 분기점\u003c/span\u003e\u003cspan class=\"cov-meta-v\"\u003e2027-02-12 / 02-17\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 2.48, "text": "안녕하십니까."}, {"start": 2.43, "end": 11.58, "text": "법률사무소 법현과 주식회사 이아소의 마지막 11번 탭, 최종 실행 액션 총괄 브리핑을 시작하겠습니다."}, {"start": 11.58, "end": 25.93, "text": "이번 최종본에는 10 사업기획, 20 인프라개발, 30 사업운영까지 12개 전체 보드의 완결 현황과 확정된 6대 핵심 정책, 다섯 가지 주요 완료 수치를 한데 모았습니다."}, {"start": 25.93, "end": 38.47, "text": "또한 법률사무소 법현과 이아소가 2027년 1월 안전 공개와 2월 법령 분기점까지 바로 실행할 역할 분담과 일정을 알기 쉽게 정리했습니다."}]}, {"id": "slide-1", "badge": "01 DASHBOARD OVERVIEW", "short_title": "12개 보드 완결판", "action_title": "10-20-30 통합 대시보드 12개 보드가 모두 연결되어 완결되었습니다", "archetype": "flow_architecture", "data": {"zones": [{"x": 20, "y": 16, "w": 540, "h": 654, "label": "10 사업기획 (5종 완결)", "color": "accent"}, {"x": 610, "y": 16, "w": 540, "h": 654, "label": "20 인프라개발 (5종 완결)", "color": "info"}, {"x": 1200, "y": 16, "w": 540, "h": 654, "label": "30 사업운영 (2종 완결)", "color": "success"}], "nodes": [{"x": 44, "y": 56, "w": 492, "h": 96, "badge": "탭 1 / 12장 완결", "title": "1. 최종 마스터 사업계획 총괄", "sub": "시장 실측 지표, 5대 분야, 손익 시뮬레이터", "color": "accent", "popup_subtitle": "10 사업기획 (1/5)", "popup_body": "시장 키워드 실측 데이터, 5대 행정-공법 집중 순위, 4단계 투명 정찰가와 실시간 손익 시뮬레이터를 통합한 마스터 계획입니다.", "popup_metrics": [{"label": "구성", "value": "12장 v4.1"}, {"label": "연동", "value": "손익 엑셀 반영"}]}, {"x": 44, "y": 174, "w": 492, "h": 96, "badge": "대시보드 2 / 4장 완결", "title": "1-2. 목표 시장 선정 로직", "sub": "5대 공법 100점 평가 및 키워드 재활용", "color": "accent", "popup_subtitle": "10 사업기획 (2/5)", "popup_body": "6단계 목표 시장 선정 클릭 연동 휠과 5대 공법 100점 세부 점수표, 인력 확장 기준을 정리한 보드입니다.", "popup_metrics": [{"label": "구성", "value": "4장 v1.0"}, {"label": "1순위", "value": "위반건축-입찰제한"}]}, {"x": 44, "y": 292, "w": 492, "h": 96, "badge": "탭 2 / 1장 요약", "title": "2. 법현 브랜드 시스템", "sub": "4대 색상, 글꼴, 품격 문체 1장 기준", "color": "accent", "popup_subtitle": "10 사업기획 (3/5)", "popup_body": "웹사이트와 콘텐츠 전반에 일관되게 쓰는 4대 브랜드 색상, 나눔고딕 글꼴, 로고 표기와 품격 있는 문체 기준을 담았습니다.", "popup_metrics": [{"label": "구성", "value": "1장 v0.9"}, {"label": "적용", "value": "전 채널 통일"}]}, {"x": 44, "y": 410, "w": 492, "h": 96, "badge": "탭 3 / 8장 완결", "title": "3. 고객 여정 및 실물 UX/UI", "sub": "카카오 1+3 메뉴, 5060 원칙, PC 콘솔", "color": "accent", "popup_subtitle": "10 사업기획 (4/5)", "popup_body": "카카오톡 공식 채널 1+3 고정 메뉴, 5060 고객 배려 화면 원칙, 변호사 PC 콘솔과 사건 DB 흐름을 실물 화면으로 정리했습니다.", "popup_metrics": [{"label": "구성", "value": "8장 v2.1"}, {"label": "특징", "value": "타 로펌 6곳 비교"}]}, {"x": 44, "y": 528, "w": 492, "h": 96, "badge": "탭 4 / 7장 완결", "title": "4. 조직-인력 및 운영체계", "sub": "어쏘 1 + 패러리걸 1 협업, 손익분기 수식", "color": "accent", "popup_subtitle": "10 사업기획 (5/5)", "popup_body": "대표변호사, 어쏘 변호사 1명, 패러리걸 1명 편제와 누적 사건 처리 병목 해소, 손익분기점 계산 수식을 확정했습니다.", "popup_metrics": [{"label": "구성", "value": "7장 v1.1"}, {"label": "고정비", "value": "이아소 월 200만"}]}, {"x": 634, "y": 56, "w": 492, "h": 96, "badge": "탭 5 / 8장+탐색기", "title": "5. 법률 데이터 카탈로그", "sub": "원천 583,123건, 6대 분야 매핑 탐색기", "color": "info", "popup_subtitle": "20 인프라개발 (1/5)", "popup_body": "법령, 판례, 재결례 원천 583,123건(적재 579,769건, 대기 3,354건)과 출처-유형별 실시간 검색 탐색기를 통합했습니다.", "popup_metrics": [{"label": "총 데이터", "value": "583,123건"}, {"label": "탐색기", "value": "실시간 다중필터"}]}, {"x": 634, "y": 174, "w": 492, "h": 96, "badge": "탭 6 / 5장 완결", "title": "6. 3대 핵심 DB 및 원천 DB", "sub": "고객관리-사건DB-분야별 DB 물리 격리", "color": "info", "popup_subtitle": "20 인프라개발 (2/5)", "popup_body": "고객관리 DB(45테이블), 불변 사건 DB(8테이블), 5대 분야별 DB(38테이블)와 원천 법률 DB의 물리적 분리 원칙을 정리했습니다.", "popup_metrics": [{"label": "구성", "value": "5장 v1.0"}, {"label": "보안", "value": "물리 격리 설계"}]}, {"x": 634, "y": 292, "w": 492, "h": 96, "badge": "탭 7 / 66항목 GO", "title": "7. 공식 웹 개편 및 AI 노출", "sub": "buphyun.com 개편, 96개 슬롯 승인 게이트", "color": "info", "popup_subtitle": "20 인프라개발 (3/5)", "popup_body": "기존 11개 페이지를 보존하면서 처분통지서 27종, 정찰 요금표, 비-AI 계산기 2종, 군 항고 안내, 미승인 글 404 잠금을 구축했습니다.", "popup_metrics": [{"label": "점검 결과", "value": "66/66 GO"}, {"label": "기초 DB", "value": "15질의 / 96슬롯"}]}, {"x": 634, "y": 410, "w": 492, "h": 96, "badge": "탭 8 / 10장 완결", "title": "8. AI 엔진 및 안전장치", "sub": "로이-로렌 분리 경로 및 금지어 안전 필터", "color": "info", "popup_subtitle": "20 인프라개발 (4/5)", "popup_body": "기본 상담 로이와 심층 로렌의 단계별 실행 흐름과 사실표 정리, 위험 표현 차단 안전장치, 변호사 PC 콘솔을 정리했습니다.", "popup_metrics": [{"label": "구성", "value": "10장 v3.3"}, {"label": "안전핀", "value": "변협 규칙 준수"}]}, {"x": 634, "y": 528, "w": 492, "h": 96, "badge": "탭 9 / 골든 60/60", "title": "9. 검증 및 시범 운영 준비도", "sub": "골든셋 60/60 통과, 3주 시범 운영 관문", "color": "info", "popup_subtitle": "20 인프라개발 (5/5)", "popup_body": "1차 기능 점검, 골든셋 60건 전수 합격(100%), 내부팀 텔레그램 운영방 가동 및 20명 제한 시범 운영 통과 기준을 담았습니다.", "popup_metrics": [{"label": "골든셋", "value": "60/60 (100%)"}, {"label": "시범 운영", "value": "3주 + 보정 1주"}]}, {"x": 1224, "y": 140, "w": 492, "h": 150, "badge": "탭 10 / 3장 완결", "title": "10. 상시 사업운영 6대 순환", "sub": "마케팅 -\u003e AI노출 -\u003e 법령갱신 -\u003e AI품질 -\u003e 손익 -\u003e 24시간 관제", "color": "success", "popup_subtitle": "30 사업운영 (1/2)", "popup_body": "공개 이후 유입, AI 노출 점검, 법령-정보공개 갱신, 로이-로렌 품질, 월간 손익 분석, 24시간 관제가 맞물려 돌아가는 상시 순환 구조입니다.", "popup_metrics": [{"label": "구성", "value": "3장 v1.0"}, {"label": "순환 축", "value": "6대 자동 루프"}]}, {"x": 1224, "y": 380, "w": 492, "h": 150, "badge": "탭 11 / 현재 보드", "title": "11. 최종 실행 액션 총괄", "sub": "확정 6대 정책, 5대 완료 수치, 주체별 1월 실행표 및 2월 분기점", "color": "success", "popup_subtitle": "30 사업운영 (2/2)", "popup_body": "10-20-30 전체 완결 결과 위에서 법현과 이아소가 바로 실행할 1월 안전 공개 액션과 2월 12일, 17일 법령 분기점 일정을 최종 정리합니다.", "popup_metrics": [{"label": "감수 큐", "value": "47건 대기"}, {"label": "목표", "value": "1월 안전 공개"}]}], "edges": [{"points": [[560, 200], [610, 200]], "label": "기획 반영", "label_x": 585, "label_y": 176, "color": "accent"}, {"points": [[560, 460], [610, 460]], "label": "구축 연계", "label_x": 585, "label_y": 436, "color": "accent"}, {"points": [[1150, 215], [1200, 215]], "label": "운영 이관", "label_x": 1175, "label_y": 191, "color": "info"}, {"points": [[1150, 455], [1200, 455]], "label": "실행 총괄", "label_x": 1175, "label_y": 431, "color": "success"}], "legend": [{"label": "10 사업기획 (5종 완결)", "color": "accent"}, {"label": "20 인프라개발 (5종 완결)", "color": "info"}, {"label": "30 사업운영 (2종 완결)", "color": "success"}]}, "source_note": "기준: 10-20-30 통합 마스터 대시보드 12개 보드 (각 보드 박스를 클릭하면 상세 내용을 확인할 수 있습니다)", "voice_script": "첫 번째는 통합 마스터 대시보드 12개 보드의 완결 현황입니다. 왼쪽 10 사업기획 다섯 종에서는 마스터 사업계획, 목표 시장 선정, 브랜드 시스템, 고객 여정 화면, 인력 운영체계가 완성되었습니다. 가운데 20 인프라개발 다섯 종에서는 58만여 건의 법률 데이터 카탈로그, 3대 핵심 DB, 공식 웹 개편 66항목, AI 엔진 안전장치, 그리고 골든셋 60건 검증까지 마쳤습니다. 오른쪽 30 사업운영 두 종에서 6대 상시 순환 체계와 현재 보신 최종 실행 총괄까지 열두 개 보드가 하나로 연결되었습니다.", "body_html": "\u003cdiv class=\"arch-flow\"\u003e\n  \u003csvg class=\"fl-svg\" viewBox=\"0 0 1760 740\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"\u003e\u003cdefs\u003e\u003cmarker id=\"flArrAccent\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"\u003e\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--kj-accent)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"flArrInfo\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"\u003e\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--kj-info)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"flArrSuccess\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"\u003e\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--kj-success)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"flArrWarning\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"\u003e\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--kj-warning)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"flArrText\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"\u003e\u003cpath d=\"M 0 1 L 10 5 L 0 9 z\" fill=\"var(--kj-text-2)\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\u003crect x=\"20.0\" y=\"16.0\" width=\"540.0\" height=\"654.0\" rx=\"16\" fill=\"var(--kj-surface)\" fill-opacity=\"0.55\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/\u003e\u003ctext x=\"36.0\" y=\"40.0\" font-size=\"16\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e10 사업기획 (5종 완결)\u003c/text\u003e\u003crect x=\"610.0\" y=\"16.0\" width=\"540.0\" height=\"654.0\" rx=\"16\" fill=\"var(--kj-surface)\" fill-opacity=\"0.55\" stroke=\"var(--kj-info)\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/\u003e\u003ctext x=\"626.0\" y=\"40.0\" font-size=\"16\" font-weight=\"700\" fill=\"var(--kj-info)\"\u003e20 인프라개발 (5종 완결)\u003c/text\u003e\u003crect x=\"1200.0\" y=\"16.0\" width=\"540.0\" height=\"654.0\" rx=\"16\" fill=\"var(--kj-surface)\" fill-opacity=\"0.55\" stroke=\"var(--kj-success)\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/\u003e\u003ctext x=\"1216.0\" y=\"40.0\" font-size=\"16\" font-weight=\"700\" fill=\"var(--kj-success)\"\u003e30 사업운영 (2종 완결)\u003c/text\u003e\u003cpath id=\"flPath_0\" d=\"M 560.0 200.0 L 610.0 200.0\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-opacity=\"0.28\" stroke-width=\"4\" stroke-linejoin=\"round\"/\u003e\u003cpath class=\"kj-flow-slow\" d=\"M 560.0 200.0 L 610.0 200.0\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#flArrAccent)\"/\u003e\u003ccircle r=\"6\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"6.5s\" repeatCount=\"indefinite\" begin=\"0.0s\"\u003e\u003cmpath href=\"#flPath_0\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003crect x=\"546.0\" y=\"163.0\" width=\"78.0\" height=\"24\" rx=\"12\" fill=\"var(--kj-surface)\" stroke=\"var(--kj-accent)\" stroke-width=\"1.5\"/\u003e\u003ctext x=\"585.0\" y=\"180.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e기획 반영\u003c/text\u003e\u003cpath id=\"flPath_1\" d=\"M 560.0 460.0 L 610.0 460.0\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-opacity=\"0.28\" stroke-width=\"4\" stroke-linejoin=\"round\"/\u003e\u003cpath class=\"kj-flow-slow\" d=\"M 560.0 460.0 L 610.0 460.0\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#flArrAccent)\"/\u003e\u003ccircle r=\"6\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"6.5s\" repeatCount=\"indefinite\" begin=\"0.6s\"\u003e\u003cmpath href=\"#flPath_1\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003crect x=\"546.0\" y=\"423.0\" width=\"78.0\" height=\"24\" rx=\"12\" fill=\"var(--kj-surface)\" stroke=\"var(--kj-accent)\" stroke-width=\"1.5\"/\u003e\u003ctext x=\"585.0\" y=\"440.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e구축 연계\u003c/text\u003e\u003cpath id=\"flPath_2\" d=\"M 1150.0 215.0 L 1200.0 215.0\" fill=\"none\" stroke=\"var(--kj-info)\" stroke-opacity=\"0.28\" stroke-width=\"4\" stroke-linejoin=\"round\"/\u003e\u003cpath class=\"kj-flow-slow\" d=\"M 1150.0 215.0 L 1200.0 215.0\" fill=\"none\" stroke=\"var(--kj-info)\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#flArrInfo)\"/\u003e\u003ccircle r=\"6\" fill=\"var(--kj-info)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"6.5s\" repeatCount=\"indefinite\" begin=\"1.2s\"\u003e\u003cmpath href=\"#flPath_2\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003crect x=\"1136.0\" y=\"178.0\" width=\"78.0\" height=\"24\" rx=\"12\" fill=\"var(--kj-surface)\" stroke=\"var(--kj-info)\" stroke-width=\"1.5\"/\u003e\u003ctext x=\"1175.0\" y=\"195.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--kj-info)\"\u003e운영 이관\u003c/text\u003e\u003cpath id=\"flPath_3\" d=\"M 1150.0 455.0 L 1200.0 455.0\" fill=\"none\" stroke=\"var(--kj-success)\" stroke-opacity=\"0.28\" stroke-width=\"4\" stroke-linejoin=\"round\"/\u003e\u003cpath class=\"kj-flow-slow\" d=\"M 1150.0 455.0 L 1200.0 455.0\" fill=\"none\" stroke=\"var(--kj-success)\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" marker-end=\"url(#flArrSuccess)\"/\u003e\u003ccircle r=\"6\" fill=\"var(--kj-success)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"6.5s\" repeatCount=\"indefinite\" begin=\"1.8s\"\u003e\u003cmpath href=\"#flPath_3\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003crect x=\"1136.0\" y=\"418.0\" width=\"78.0\" height=\"24\" rx=\"12\" fill=\"var(--kj-surface)\" stroke=\"var(--kj-success)\" stroke-width=\"1.5\"/\u003e\u003ctext x=\"1175.0\" y=\"435.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"var(--kj-success)\"\u003e실행 총괄\u003c/text\u003e\u003c/svg\u003e\n  \u003cdiv class=\"fl-node\" style=\"left:44.0px;top:56.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"1. 최종 마스터 사업계획 총괄\" data-popup-subtitle=\"10 사업기획 (1/5)\" data-popup-body=\"시장 키워드 실측 데이터, 5대 행정-공법 집중 순위, 4단계 투명 정찰가와 실시간 손익 시뮬레이터를 통합한 마스터 계획입니다.\" data-popup-metrics=\"구성:12장 v4.1||연동:손익 엑셀 반영\" data-popup-color=\"var(--kj-accent)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-accent)\"\u003e탭 1 / 12장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e1. 최종 마스터 사업계획 총괄\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e시장 실측 지표, 5대 분야, 손익 시뮬레이터\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:44.0px;top:174.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"1-2. 목표 시장 선정 로직\" data-popup-subtitle=\"10 사업기획 (2/5)\" data-popup-body=\"6단계 목표 시장 선정 클릭 연동 휠과 5대 공법 100점 세부 점수표, 인력 확장 기준을 정리한 보드입니다.\" data-popup-metrics=\"구성:4장 v1.0||1순위:위반건축-입찰제한\" data-popup-color=\"var(--kj-accent)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-accent)\"\u003e대시보드 2 / 4장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e1-2. 목표 시장 선정 로직\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e5대 공법 100점 평가 및 키워드 재활용\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:44.0px;top:292.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"2. 법현 브랜드 시스템\" data-popup-subtitle=\"10 사업기획 (3/5)\" data-popup-body=\"웹사이트와 콘텐츠 전반에 일관되게 쓰는 4대 브랜드 색상, 나눔고딕 글꼴, 로고 표기와 품격 있는 문체 기준을 담았습니다.\" data-popup-metrics=\"구성:1장 v0.9||적용:전 채널 통일\" data-popup-color=\"var(--kj-accent)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-accent)\"\u003e탭 2 / 1장 요약\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e2. 법현 브랜드 시스템\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e4대 색상, 글꼴, 품격 문체 1장 기준\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:44.0px;top:410.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"3. 고객 여정 및 실물 UX/UI\" data-popup-subtitle=\"10 사업기획 (4/5)\" data-popup-body=\"카카오톡 공식 채널 1+3 고정 메뉴, 5060 고객 배려 화면 원칙, 변호사 PC 콘솔과 사건 DB 흐름을 실물 화면으로 정리했습니다.\" data-popup-metrics=\"구성:8장 v2.1||특징:타 로펌 6곳 비교\" data-popup-color=\"var(--kj-accent)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-accent)\"\u003e탭 3 / 8장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e3. 고객 여정 및 실물 UX/UI\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e카카오 1+3 메뉴, 5060 원칙, PC 콘솔\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:44.0px;top:528.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"4. 조직-인력 및 운영체계\" data-popup-subtitle=\"10 사업기획 (5/5)\" data-popup-body=\"대표변호사, 어쏘 변호사 1명, 패러리걸 1명 편제와 누적 사건 처리 병목 해소, 손익분기점 계산 수식을 확정했습니다.\" data-popup-metrics=\"구성:7장 v1.1||고정비:이아소 월 200만\" data-popup-color=\"var(--kj-accent)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-accent)\"\u003e탭 4 / 7장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e4. 조직-인력 및 운영체계\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e어쏘 1 + 패러리걸 1 협업, 손익분기 수식\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:634.0px;top:56.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-info)\" data-interactive=\"true\" data-popup-title=\"5. 법률 데이터 카탈로그\" data-popup-subtitle=\"20 인프라개발 (1/5)\" data-popup-body=\"법령, 판례, 재결례 원천 583,123건(적재 579,769건, 대기 3,354건)과 출처-유형별 실시간 검색 탐색기를 통합했습니다.\" data-popup-metrics=\"총 데이터:583,123건||탐색기:실시간 다중필터\" data-popup-color=\"var(--kj-info)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-info)\"\u003e탭 5 / 8장+탐색기\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e5. 법률 데이터 카탈로그\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e원천 583,123건, 6대 분야 매핑 탐색기\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:634.0px;top:174.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-info)\" data-interactive=\"true\" data-popup-title=\"6. 3대 핵심 DB 및 원천 DB\" data-popup-subtitle=\"20 인프라개발 (2/5)\" data-popup-body=\"고객관리 DB(45테이블), 불변 사건 DB(8테이블), 5대 분야별 DB(38테이블)와 원천 법률 DB의 물리적 분리 원칙을 정리했습니다.\" data-popup-metrics=\"구성:5장 v1.0||보안:물리 격리 설계\" data-popup-color=\"var(--kj-info)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-info)\"\u003e탭 6 / 5장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e6. 3대 핵심 DB 및 원천 DB\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e고객관리-사건DB-분야별 DB 물리 격리\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:634.0px;top:292.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-info)\" data-interactive=\"true\" data-popup-title=\"7. 공식 웹 개편 및 AI 노출\" data-popup-subtitle=\"20 인프라개발 (3/5)\" data-popup-body=\"기존 11개 페이지를 보존하면서 처분통지서 27종, 정찰 요금표, 비-AI 계산기 2종, 군 항고 안내, 미승인 글 404 잠금을 구축했습니다.\" data-popup-metrics=\"점검 결과:66/66 GO||기초 DB:15질의 / 96슬롯\" data-popup-color=\"var(--kj-info)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-info)\"\u003e탭 7 / 66항목 GO\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e7. 공식 웹 개편 및 AI 노출\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003ebuphyun.com 개편, 96개 슬롯 승인 게이트\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:634.0px;top:410.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-info)\" data-interactive=\"true\" data-popup-title=\"8. AI 엔진 및 안전장치\" data-popup-subtitle=\"20 인프라개발 (4/5)\" data-popup-body=\"기본 상담 로이와 심층 로렌의 단계별 실행 흐름과 사실표 정리, 위험 표현 차단 안전장치, 변호사 PC 콘솔을 정리했습니다.\" data-popup-metrics=\"구성:10장 v3.3||안전핀:변협 규칙 준수\" data-popup-color=\"var(--kj-info)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-info)\"\u003e탭 8 / 10장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e8. AI 엔진 및 안전장치\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e로이-로렌 분리 경로 및 금지어 안전 필터\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:634.0px;top:528.0px;width:492.0px;height:96.0px;border-left-color:var(--kj-info)\" data-interactive=\"true\" data-popup-title=\"9. 검증 및 시범 운영 준비도\" data-popup-subtitle=\"20 인프라개발 (5/5)\" data-popup-body=\"1차 기능 점검, 골든셋 60건 전수 합격(100%), 내부팀 텔레그램 운영방 가동 및 20명 제한 시범 운영 통과 기준을 담았습니다.\" data-popup-metrics=\"골든셋:60/60 (100%)||시범 운영:3주 + 보정 1주\" data-popup-color=\"var(--kj-info)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-info)\"\u003e탭 9 / 골든 60/60\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e9. 검증 및 시범 운영 준비도\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e골든셋 60/60 통과, 3주 시범 운영 관문\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:1224.0px;top:140.0px;width:492.0px;height:150.0px;border-left-color:var(--kj-success)\" data-interactive=\"true\" data-popup-title=\"10. 상시 사업운영 6대 순환\" data-popup-subtitle=\"30 사업운영 (1/2)\" data-popup-body=\"공개 이후 유입, AI 노출 점검, 법령-정보공개 갱신, 로이-로렌 품질, 월간 손익 분석, 24시간 관제가 맞물려 돌아가는 상시 순환 구조입니다.\" data-popup-metrics=\"구성:3장 v1.0||순환 축:6대 자동 루프\" data-popup-color=\"var(--kj-success)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-success)\"\u003e탭 10 / 3장 완결\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e10. 상시 사업운영 6대 순환\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e마케팅 -&gt; AI노출 -&gt; 법령갱신 -&gt; AI품질 -&gt; 손익 -&gt; 24시간 관제\u003c/div\u003e\u003c/div\u003e\u003cdiv class=\"fl-node\" style=\"left:1224.0px;top:380.0px;width:492.0px;height:150.0px;border-left-color:var(--kj-success)\" data-interactive=\"true\" data-popup-title=\"11. 최종 실행 액션 총괄\" data-popup-subtitle=\"30 사업운영 (2/2)\" data-popup-body=\"10-20-30 전체 완결 결과 위에서 법현과 이아소가 바로 실행할 1월 안전 공개 액션과 2월 12일, 17일 법령 분기점 일정을 최종 정리합니다.\" data-popup-metrics=\"감수 큐:47건 대기||목표:1월 안전 공개\" data-popup-color=\"var(--kj-success)\" role=\"button\" tabindex=\"0\"\u003e\u003cdiv class=\"fl-node-badge\" style=\"color:var(--kj-success)\"\u003e탭 11 / 현재 보드\u003c/div\u003e\u003cdiv class=\"fl-node-title\"\u003e11. 최종 실행 액션 총괄\u003c/div\u003e\u003cdiv class=\"fl-node-sub\"\u003e확정 6대 정책, 5대 완료 수치, 주체별 1월 실행표 및 2월 분기점\u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"fl-legend\"\u003e\u003cspan class=\"fl-leg-item\"\u003e\u003cspan class=\"fl-leg-dot\" style=\"background:var(--kj-accent)\"\u003e\u003c/span\u003e10 사업기획 (5종 완결)\u003c/span\u003e\u003cspan class=\"fl-leg-item\"\u003e\u003cspan class=\"fl-leg-dot\" style=\"background:var(--kj-info)\"\u003e\u003c/span\u003e20 인프라개발 (5종 완결)\u003c/span\u003e\u003cspan class=\"fl-leg-item\"\u003e\u003cspan class=\"fl-leg-dot\" style=\"background:var(--kj-success)\"\u003e\u003c/span\u003e30 사업운영 (2종 완결)\u003c/span\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 5.93, "text": "첫 번째는 통합 마스터 대시보드 12개 보드의 완결 현황입니다."}, {"start": 5.88, "end": 18.76, "text": "왼쪽 10 사업기획 다섯 종에서는 마스터 사업계획, 목표 시장 선정, 브랜드 시스템, 고객 여정 화면, 인력 운영체계가 완성되었습니다."}, {"start": 18.76, "end": 36.21, "text": "가운데 20 인프라개발 다섯 종에서는 58만여 건의 법률 데이터 카탈로그, 3대 핵심 DB, 공식 웹 개편 66항목, AI 엔진 안전장치, 그리고 골든셋 60건 검증까지 마쳤습니다."}, {"start": 36.21, "end": 46.35, "text": "오른쪽 30 사업운영 두 종에서 6대 상시 순환 체계와 현재 보신 최종 실행 총괄까지 열두 개 보드가 하나로 연결되었습니다."}]}, {"id": "slide-2", "badge": "02 CONFIRMED POLICIES", "short_title": "확정 6대 정책", "action_title": "안전 공개의 기준이 되는 6대 핵심 정책을 확정 반영했습니다", "archetype": "center_hub_3x2", "data": {"center": {"badge": "POLICY LOCK", "title": "확정 6대 정책", "desc": "변협 준법과 고객 신뢰 기준", "icon": "shield", "body": "수임료 안내, 절차 분리, 사례 공개, 검색 봇 허용, 변협 사전심의에 관한 6대 핵심 원칙을 확정해 웹사이트, 설명 자료, 운영 지침 전체에 일관되게 반영했습니다.", "metrics": [{"label": "확정 건수", "value": "6대 정책 완료"}, {"label": "적용 범위", "value": "웹-문서-운영 전체"}]}, "left": [{"title": "선납 보수 전액 산입", "desc": "11만-55만 선납금을 본안 착수금에 전액 산입", "icon": "check", "color": "accent", "subtitle": "정책 01 / 보수 투명화", "body": "사전 정밀 진단표(11만 원)와 초기 의견서(55만 원) 비용은 본안 수임 시 착수금에 100% 그대로 산입합니다. 대외 문구는 할인 오해가 없도록 선납 보수의 본안 착수금 전액 산입으로 통일합니다.", "metrics": [{"label": "사전 착수", "value": "11만 / 55만 원"}, {"label": "본안 산입", "value": "100% 전액"}]}, {"title": "집행정지 1회 기본 포함", "desc": "본안 정찰 플랜에 법원 집행정지 신청 1회 포함", "icon": "shield", "color": "info", "subtitle": "정책 02 / 긴급 구제", "body": "영업정지나 입찰제한 등 시급한 처분 효력을 멈추기 위해, 본안 듀얼 정찰 플랜에 법원 집행정지 신청 1회를 기본으로 포함합니다. 과장 오해를 부르는 표현 없이 포함 사실만 담백하게 안내합니다.", "metrics": [{"label": "포함 범위", "value": "집행정지 1회"}, {"label": "표기 원칙", "value": "사실 서술 통일"}]}, {"title": "군인 징계 항고 30일", "desc": "공무원 소청(30일)과 군인 항고(30일) 절차 분리", "icon": "alert", "color": "warning", "subtitle": "정책 03 / 절차 정확성", "body": "일반 공무원 징계 불복은 소청(30일)으로, 군인 및 군무원 징계 불복은 군인사법상 항고(30일 불변기간, 필요적 전치, 불이익변경금지)로 명확히 분리해 오기 가능성을 없앴습니다.", "metrics": [{"label": "군인 불복", "value": "항고 30일 불변"}, {"label": "일반 공무원", "value": "소청 30일 분리"}]}], "right": [{"title": "골든 선게시 후 실사건 교체", "desc": "골든 선게시 후 실사건 25건(5분야 x 5건) 교체", "icon": "layers", "color": "success", "subtitle": "정책 04 / 사례 운영", "body": "개시 초기에는 대표변호사 감수를 거친 가상 대응 해설을 먼저 게시하고, 실제 수임 사건이 쌓이면 5대 분야별 5건씩 총 25건을 비식별 처리와 대표변호사 승인 후 순차 교체합니다.", "metrics": [{"label": "교체 목표", "value": "5분야 x 5건 = 25건"}, {"label": "필수 요건", "value": "비식별 + 승인"}]}, {"title": "검색 8종 허용, 학습 차단", "desc": "AI 검색 유입 8종 허용, 모델 학습 4종 차단", "icon": "target", "color": "text", "subtitle": "정책 05 / 수집 봇 정책", "body": "검색 및 AI 답변 인용을 위한 공식 검색 봇 8종(OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Googlebot, bingbot, Yeti, Daumoa)은 허용하고, 무단 학습 봇 4종은 차단합니다.", "metrics": [{"label": "검색 허용", "value": "8종 Allow"}, {"label": "학습 차단", "value": "4종 Disallow"}]}, {"title": "변협 사전심의 접수", "desc": "PoC 직후 1주간 변협 임의적 사전심의 접수", "icon": "clock", "color": "accent", "subtitle": "정책 06 / 준법 심의", "body": "3주간의 시범 운영(PoC)으로 문구와 사용자 흐름을 점검한 직후 1주일 안에 대한변호사협회 임의적 광고 사전심의를 접수합니다. 심사 기간은 30일이며 심의필증은 2년간 유효합니다.", "metrics": [{"label": "접수 시점", "value": "PoC 직후 1주간"}, {"label": "심사 기간", "value": "30일 (유효 2년)"}]}]}, "source_note": "확정 근거: 2026-12-27~12-30 결정 사항 및 변협 사전심의 시안 패키지 (각 카드를 클릭하면 상세 정책을 확인할 수 있습니다)", "voice_script": "두 번째는 안전 공개를 위해 확정된 6대 핵심 정책입니다. 먼저 좌측 세 가지는 고객 안내와 보수 원칙입니다. 11만 원과 55만 원 사전 비용은 본안 착수금에 전액 산입하고, 법원 집행정지 1회는 기본 포함으로 안내하며, 군인과 군무원 징계 불복은 일반 소청과 분리해 항고 30일로 정확히 표기합니다. 우측 세 가지는 공개와 운영 원칙입니다. 가상 해설을 먼저 올린 뒤 실사건 25건으로 순차 교체하고, 검색 봇 8종은 열어두되 학습 봇 4종은 차단하며, 3주 시범 운영 직후 1주 안에 변협 사전심의를 접수합니다.", "body_html": "\u003cdiv class=\"arch-center-hub\"\u003e\n  \u003csvg class=\"ch-flow-svg\" viewBox=\"0 0 1760 720\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"\u003e\u003cdefs\u003e\u003cmarker id=\"chArrowAccent\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"var(--kj-accent)\"/\u003e\u003c/marker\u003e\u003cmarker id=\"chArrowNeutral\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"\u003e\u003cpath d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"var(--kj-text-2)\"/\u003e\u003c/marker\u003e\u003c/defs\u003e\u003cpath id=\"chL_0\" class=\"kj-flow-slow\" d=\"M 596 122 C 655 122, 655 300, 706 300\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"122\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"0.0s\"\u003e\u003cmpath href=\"#chL_0\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003cpath id=\"chL_1\" class=\"kj-flow-slow\" d=\"M 596 360 C 655 360, 655 360, 706 360\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"360\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"0.9s\"\u003e\u003cmpath href=\"#chL_1\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003cpath id=\"chL_2\" class=\"kj-flow-slow\" d=\"M 596 598 C 655 598, 655 420, 706 420\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowAccent)\"/\u003e\u003ccircle cx=\"596\" cy=\"598\" r=\"7\" fill=\"var(--kj-accent)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"1.8s\"\u003e\u003cmpath href=\"#chL_2\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003cpath id=\"chR_0\" class=\"kj-flow-slow\" d=\"M 1054 300 C 1105 300, 1105 122, 1164 122\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"300\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-text-2)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"0.4s\"\u003e\u003cmpath href=\"#chR_0\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003cpath id=\"chR_1\" class=\"kj-flow-slow\" d=\"M 1054 360 C 1105 360, 1105 360, 1164 360\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"360\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-text-2)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"1.3s\"\u003e\u003cmpath href=\"#chR_1\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003cpath id=\"chR_2\" class=\"kj-flow-slow\" d=\"M 1054 420 C 1105 420, 1105 598, 1164 598\" fill=\"none\" stroke=\"var(--kj-text-2)\" stroke-width=\"4\" stroke-linecap=\"round\" marker-end=\"url(#chArrowNeutral)\"/\u003e\u003ccircle cx=\"1054\" cy=\"420\" r=\"7\" fill=\"var(--kj-text-2)\"/\u003e\u003ccircle r=\"5.5\" fill=\"var(--kj-text-2)\" stroke=\"var(--kj-surface)\" stroke-width=\"2\"\u003e\u003canimateMotion dur=\"5.5s\" repeatCount=\"indefinite\" begin=\"2.2s\"\u003e\u003cmpath href=\"#chR_2\"/\u003e\u003c/animateMotion\u003e\u003c/circle\u003e\u003c/svg\u003e\n  \u003cdiv class=\"ch-col\"\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-accent)\"\n             data-interactive=\"true\"\n             data-popup-title=\"선납 보수 전액 산입\"\n             data-popup-subtitle=\"정책 01 / 보수 투명화\"\n             data-popup-body=\"사전 정밀 진단표(11만 원)와 초기 의견서(55만 원) 비용은 본안 수임 시 착수금에 100% 그대로 산입합니다. 대외 문구는 할인 오해가 없도록 선납 보수의 본안 착수금 전액 산입으로 통일합니다.\"\n             data-popup-metrics=\"사전 착수:11만 / 55만 원||본안 산입:100% 전액\"\n             data-popup-color=\"var(--kj-accent)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-accent)\"\u003e01\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M8 12.2l2.6 2.6L16 9.5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e선납 보수 전액 산입\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e11만-55만 선납금을 본안 착수금에 전액 산입\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-info)\"\n             data-interactive=\"true\"\n             data-popup-title=\"집행정지 1회 기본 포함\"\n             data-popup-subtitle=\"정책 02 / 긴급 구제\"\n             data-popup-body=\"영업정지나 입찰제한 등 시급한 처분 효력을 멈추기 위해, 본안 듀얼 정찰 플랜에 법원 집행정지 신청 1회를 기본으로 포함합니다. 과장 오해를 부르는 표현 없이 포함 사실만 담백하게 안내합니다.\"\n             data-popup-metrics=\"포함 범위:집행정지 1회||표기 원칙:사실 서술 통일\"\n             data-popup-color=\"var(--kj-info)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-info)\"\u003e02\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-info)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z\"/\u003e\u003cpath d=\"M9 12l2 2 4-4\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e집행정지 1회 기본 포함\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e본안 정찰 플랜에 법원 집행정지 신청 1회 포함\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-warning)\"\n             data-interactive=\"true\"\n             data-popup-title=\"군인 징계 항고 30일\"\n             data-popup-subtitle=\"정책 03 / 절차 정확성\"\n             data-popup-body=\"일반 공무원 징계 불복은 소청(30일)으로, 군인 및 군무원 징계 불복은 군인사법상 항고(30일 불변기간, 필요적 전치, 불이익변경금지)로 명확히 분리해 오기 가능성을 없앴습니다.\"\n             data-popup-metrics=\"군인 불복:항고 30일 불변||일반 공무원:소청 30일 분리\"\n             data-popup-color=\"var(--kj-warning)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-warning)\"\u003e03\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-warning)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9.5 17h-19L12 3z\"/\u003e\u003cpath d=\"M12 9v5\"/\u003e\u003ccircle cx=\"12\" cy=\"17\" r=\"0.8\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e군인 징계 항고 30일\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e공무원 소청(30일)과 군인 항고(30일) 절차 분리\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"ch-center-wrap\"\u003e\n    \u003cdiv class=\"ch-center-card\"\n         data-interactive=\"true\"\n         data-popup-title=\"확정 6대 정책\"\n         data-popup-subtitle=\"POLICY LOCK\"\n         data-popup-body=\"수임료 안내, 절차 분리, 사례 공개, 검색 봇 허용, 변협 사전심의에 관한 6대 핵심 원칙을 확정해 웹사이트, 설명 자료, 운영 지침 전체에 일관되게 반영했습니다.\"\n         data-popup-metrics=\"확정 건수:6대 정책 완료||적용 범위:웹-문서-운영 전체\"\n         data-popup-color=\"var(--kj-accent)\"\n         role=\"button\" tabindex=\"0\"\u003e\n      \u003cdiv class=\"ch-center-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"50\" height=\"50\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l7 3v5c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V6l7-3z\"/\u003e\u003cpath d=\"M9 12l2 2 4-4\"/\u003e\u003c/svg\u003e\u003c/div\u003e\n      \u003cdiv class=\"ch-center-label\"\u003ePOLICY LOCK\u003c/div\u003e\n      \u003cdiv class=\"ch-center-title\"\u003e확정 6대 정책\u003c/div\u003e\n      \u003cdiv class=\"ch-center-desc\"\u003e변협 준법과 고객 신뢰 기준\u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/div\u003e\n  \u003cdiv class=\"ch-col\"\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-success)\"\n             data-interactive=\"true\"\n             data-popup-title=\"골든 선게시 후 실사건 교체\"\n             data-popup-subtitle=\"정책 04 / 사례 운영\"\n             data-popup-body=\"개시 초기에는 대표변호사 감수를 거친 가상 대응 해설을 먼저 게시하고, 실제 수임 사건이 쌓이면 5대 분야별 5건씩 총 25건을 비식별 처리와 대표변호사 승인 후 순차 교체합니다.\"\n             data-popup-metrics=\"교체 목표:5분야 x 5건 = 25건||필수 요건:비식별 + 승인\"\n             data-popup-color=\"var(--kj-success)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-success)\"\u003e04\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-success)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M12 3l9 5-9 5-9-5 9-5z\"/\u003e\u003cpath d=\"M3 12l9 5 9-5\"/\u003e\u003cpath d=\"M3 16.5l9 5 9-5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e골든 선게시 후 실사건 교체\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003e골든 선게시 후 실사건 25건(5분야 x 5건) 교체\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-text)\"\n             data-interactive=\"true\"\n             data-popup-title=\"검색 8종 허용, 학습 차단\"\n             data-popup-subtitle=\"정책 05 / 수집 봇 정책\"\n             data-popup-body=\"검색 및 AI 답변 인용을 위한 공식 검색 봇 8종(OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Googlebot, bingbot, Yeti, Daumoa)은 허용하고, 무단 학습 봇 4종은 차단합니다.\"\n             data-popup-metrics=\"검색 허용:8종 Allow||학습 차단:4종 Disallow\"\n             data-popup-color=\"var(--kj-text)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-text)\"\u003e05\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-text)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"5\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e검색 8종 허용, 학습 차단\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003eAI 검색 유입 8종 허용, 모델 학습 4종 차단\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"ch-card\" style=\"border-top-color:var(--kj-accent)\"\n             data-interactive=\"true\"\n             data-popup-title=\"변협 사전심의 접수\"\n             data-popup-subtitle=\"정책 06 / 준법 심의\"\n             data-popup-body=\"3주간의 시범 운영(PoC)으로 문구와 사용자 흐름을 점검한 직후 1주일 안에 대한변호사협회 임의적 광고 사전심의를 접수합니다. 심사 기간은 30일이며 심의필증은 2년간 유효합니다.\"\n             data-popup-metrics=\"접수 시점:PoC 직후 1주간||심사 기간:30일 (유효 2년)\"\n             data-popup-color=\"var(--kj-accent)\"\n             role=\"button\" tabindex=\"0\"\u003e\n          \u003cdiv class=\"ch-card-meta\"\u003e\n            \u003cspan class=\"ch-step-badge\" style=\"background:var(--kj-accent)\"\u003e06\u003c/span\u003e\n            \u003cspan class=\"ch-more-hint\"\u003e상세 보기\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-card-head\"\u003e\n            \u003cspan class=\"ch-ico\"\u003e\u003csvg class=\"kj-ico\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003cpath d=\"M12 7v5l3.5 2\"/\u003e\u003c/svg\u003e\u003c/span\u003e\n            \u003cspan class=\"ch-title\"\u003e변협 사전심의 접수\u003c/span\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"ch-desc\"\u003ePoC 직후 1주간 변협 임의적 사전심의 접수\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 5.88, "text": "두 번째는 안전 공개를 위해 확정된 6대 핵심 정책입니다."}, {"start": 5.83, "end": 10.95, "text": "먼저 좌측 세 가지는 고객 안내와 보수 원칙입니다."}, {"start": 10.95, "end": 27.24, "text": "11만 원과 55만 원 사전 비용은 본안 착수금에 전액 산입하고, 법원 집행정지 1회는 기본 포함으로 안내하며, 군인과 군무원 징계 불복은 일반 소청과 분리해 항고 30일로 정확히 표기합니다."}, {"start": 27.24, "end": 31.58, "text": "우측 세 가지는 공개와 운영 원칙입니다."}, {"start": 31.58, "end": 45.91, "text": "가상 해설을 먼저 올린 뒤 실사건 25건으로 순차 교체하고, 검색 봇 8종은 열어두되 학습 봇 4종은 차단하며, 3주 시범 운영 직후 1주 안에 변협 사전심의를 접수합니다."}]}, {"id": "slide-3", "badge": "03 KEY METRICS", "short_title": "핵심 완료 수치", "action_title": "데이터, AI 검증, 웹 개편, 대표변호사 감수 큐까지 핵심 수치를 달성했습니다", "archetype": "executive_kpi_cards", "data": {"items": [{"label": "법률 원천 데이터 (RAG)", "value": "583,123건", "unit": "6대 행정-공법 분야 매핑", "delta": "적재 579,769 + 대기 3,354", "delta_type": "info", "highlight": false, "note": "법령, 판례, 행정심판 재결례 원천 DB 구축", "subtitle": "근거 데이터 구축 현황", "body": "위반건축물, 공무원-군인 징계, 장기요양, 공공입찰, 영업정지 등 핵심 분야의 법령과 판례, 재결례 583,123건을 수집해 분야별로 매핑했습니다.", "metrics": [{"label": "적재 완료", "value": "579,769건"}, {"label": "적재 대기", "value": "3,354건"}], "hint": "세부 구성 보기"}, {"label": "골든셋 AI 답변 검증", "value": "60/60", "unit": "100% 통과 달성", "delta": "로이-로렌 전 구간 합격", "delta_type": "success", "highlight": true, "note": "핵심 60개 사건 시나리오 근거 인용 합격", "subtitle": "AI 품질 검증 결과", "body": "대표적인 행정처분 및 징계 시나리오 60건에 대해 기본 로이와 심층 로렌 엔진의 사실 정리, 법령 인용, 금지어 차단 테스트를 60건 모두 통과했습니다.", "metrics": [{"label": "합격 건수", "value": "60 / 60건"}, {"label": "합격률", "value": "100%"}], "hint": "세부 구성 보기"}, {"label": "buphyun.com AEO 개편", "value": "66/66", "unit": "전 항목 GO 판정", "delta": "기초 DB 15질의 / 96슬롯 PASS", "delta_type": "info", "highlight": false, "note": "보존 11페이지 + 신규 6경로 + 비-AI 계산기", "subtitle": "웹 개편 및 기초 DB 감사", "body": "공식 웹사이트 AEO 개편 66개 점검 항목이 모두 GO 판정을 받았고, 기초 DB 15대 질의와 96개 콘텐츠 슬롯 구조도 감사에서 PASS를 획득했습니다.", "metrics": [{"label": "웹 개편", "value": "66 / 66 GO"}, {"label": "기초 DB", "value": "15질의 / 96슬롯 PASS"}], "hint": "세부 구성 보기"}, {"label": "대표변호사 감수 대기 큐", "value": "47건", "unit": "처분서 27종 + 사례 20건", "delta": "감수 대기 상태 (미승인 404 보호)", "delta_type": "warning", "highlight": false, "note": "이성섭 대표변호사 확인 즉시 웹사이트 공개", "subtitle": "우선 감수 패키지 현황", "body": "처분통지서 해설 27종과 유형별 대응 해설 20건 총 47건의 초안 정비가 끝났습니다. 대표변호사 승인 전까지는 외부에서 열리지 않도록 404 비공개로 보호됩니다.", "metrics": [{"label": "처분서 해설", "value": "27종 완료"}, {"label": "사례 해설", "value": "20건 완료"}], "hint": "세부 구성 보기"}], "takeaway": "핵심 5대 완료 수치: 원천 583,123건 / 골든셋 60/60(100%) / 웹 개편 66/66 GO / 기초 DB 15질의-96슬롯 PASS / 우선 감수 큐 47건 완료"}, "source_note": "실측 집계 기준: 2026-12-30 통합 마스터 대시보드 및 개편 검수 결과 (카드를 클릭하면 세부 수치를 볼 수 있습니다)", "voice_script": "세 번째는 지금까지 달성한 다섯 가지 핵심 완료 수치입니다. 법률 원천 데이터는 총 58만 3,123건을 확보했고, AI 답변 품질을 점검하는 골든셋 시험은 60건 중 60건 모두 합격해 100퍼센트를 기록했습니다. 공식 웹사이트 buphyun.com 개편 점검은 66개 항목 전체가 GO 판정을 받았으며, 기초 데이터베이스 15개 질의와 96개 슬롯 체계도 PASS를 받았습니다. 마지막으로 이성섭 대표변호사가 검토할 처분서 27종과 사례 20건, 총 47건의 우선 감수 대기 큐까지 준비를 마쳤습니다.", "body_html": "\u003cdiv class=\"arch-kpi\"\u003e\n  \u003cdiv class=\"kpi-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"법률 원천 데이터 (RAG)\" data-popup-subtitle=\"근거 데이터 구축 현황\" data-popup-body=\"위반건축물, 공무원-군인 징계, 장기요양, 공공입찰, 영업정지 등 핵심 분야의 법령과 판례, 재결례 583,123건을 수집해 분야별로 매핑했습니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;적재 완료&quot;, &quot;value&quot;: &quot;579,769건&quot;}, {&quot;label&quot;: &quot;적재 대기&quot;, &quot;value&quot;: &quot;3,354건&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e법률 원천 데이터 (RAG)\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e583,123건\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e6대 행정-공법 분야 매핑\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-info);border-color:var(--kj-info)\"\u003e적재 579,769 + 대기 3,354\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e법령, 판례, 행정심판 재결례 원천 DB 구축\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e세부 구성 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-accent)\" data-interactive=\"true\" data-popup-title=\"골든셋 AI 답변 검증\" data-popup-subtitle=\"AI 품질 검증 결과\" data-popup-body=\"대표적인 행정처분 및 징계 시나리오 60건에 대해 기본 로이와 심층 로렌 엔진의 사실 정리, 법령 인용, 금지어 차단 테스트를 60건 모두 통과했습니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;합격 건수&quot;, &quot;value&quot;: &quot;60 / 60건&quot;}, {&quot;label&quot;: &quot;합격률&quot;, &quot;value&quot;: &quot;100%&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e골든셋 AI 답변 검증\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-accent)\"\u003e60/60\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e100% 통과 달성\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-success);border-color:var(--kj-success)\"\u003e로이-로렌 전 구간 합격\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e핵심 60개 사건 시나리오 근거 인용 합격\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e세부 구성 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"buphyun.com AEO 개편\" data-popup-subtitle=\"웹 개편 및 기초 DB 감사\" data-popup-body=\"공식 웹사이트 AEO 개편 66개 점검 항목이 모두 GO 판정을 받았고, 기초 DB 15대 질의와 96개 콘텐츠 슬롯 구조도 감사에서 PASS를 획득했습니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;웹 개편&quot;, &quot;value&quot;: &quot;66 / 66 GO&quot;}, {&quot;label&quot;: &quot;기초 DB&quot;, &quot;value&quot;: &quot;15질의 / 96슬롯 PASS&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003ebuphyun.com AEO 개편\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e66/66\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e전 항목 GO 판정\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-info);border-color:var(--kj-info)\"\u003e기초 DB 15질의 / 96슬롯 PASS\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e보존 11페이지 + 신규 6경로 + 비-AI 계산기\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e세부 구성 보기\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"kpi-card kpi-card--interactive\" style=\"border-top:6px solid var(--kj-border)\" data-interactive=\"true\" data-popup-title=\"대표변호사 감수 대기 큐\" data-popup-subtitle=\"우선 감수 패키지 현황\" data-popup-body=\"처분통지서 해설 27종과 유형별 대응 해설 20건 총 47건의 초안 정비가 끝났습니다. 대표변호사 승인 전까지는 외부에서 열리지 않도록 404 비공개로 보호됩니다.\" data-popup-metrics=\"[{&quot;label&quot;: &quot;처분서 해설&quot;, &quot;value&quot;: &quot;27종 완료&quot;}, {&quot;label&quot;: &quot;사례 해설&quot;, &quot;value&quot;: &quot;20건 완료&quot;}]\"\u003e\n          \u003cdiv class=\"kpi-label\"\u003e대표변호사 감수 대기 큐\u003c/div\u003e\n          \u003cdiv class=\"kpi-value\" style=\"color:var(--kj-text)\"\u003e47건\u003c/div\u003e\n          \u003cdiv class=\"kpi-unit\"\u003e처분서 27종 + 사례 20건\u003c/div\u003e\n          \u003cspan class=\"kpi-delta\" style=\"color:var(--kj-warning);border-color:var(--kj-warning)\"\u003e감수 대기 상태 (미승인 404 보호)\u003c/span\u003e\n          \u003cdiv class=\"kpi-note\"\u003e이성섭 대표변호사 확인 즉시 웹사이트 공개\u003c/div\u003e\n          \u003cdiv class=\"kpi-more\"\u003e세부 구성 보기\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n  \u003cdiv class=\"kpi-takeaway\"\u003e\u003csvg class=\"kj-ico\" width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003cpath d=\"M9 18h6\"/\u003e\u003cpath d=\"M10 21h4\"/\u003e\u003cpath d=\"M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.4 1.3 2.3h4.4c.1-.9.6-1.8 1.3-2.3A6 6 0 0 0 12 3z\"/\u003e\u003c/svg\u003e\u003cspan\u003e핵심 5대 완료 수치: 원천 583,123건 / 골든셋 60/60(100%) / 웹 개편 66/66 GO / 기초 DB 15질의-96슬롯 PASS / 우선 감수 큐 47건 완료\u003c/span\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 6.17, "text": "세 번째는 지금까지 달성한 다섯 가지 핵심 완료 수치입니다."}, {"start": 6.12, "end": 20.16, "text": "법률 원천 데이터는 총 58만 3,123건을 확보했고, AI 답변 품질을 점검하는 골든셋 시험은 60건 중 60건 모두 합격해 100퍼센트를 기록했습니다."}, {"start": 20.16, "end": 33.71, "text": "공식 웹사이트 buphyun.com 개편 점검은 66개 항목 전체가 GO 판정을 받았으며, 기초 데이터베이스 15개 질의와 96개 슬롯 체계도 PASS를 받았습니다."}, {"start": 33.71, "end": 44.78, "text": "마지막으로 이성섭 대표변호사가 검토할 처분서 27종과 사례 20건, 총 47건의 우선 감수 대기 큐까지 준비를 마쳤습니다."}]}, {"id": "slide-4", "badge": "04 EXECUTION TABLE", "short_title": "주체별 즉시 실행표", "action_title": "법률사무소 법현과 이아소가 역할을 나눠 1월 안전 공개를 바로 실행합니다", "archetype": "harvey_table", "data": {"row_header": "실행 과제", "hide_legend": true, "columns": ["담당 주체", "즉시 실행 내용", "실행 시점", "완료 확인 기준"], "rows": [{"label": "1. 우선 감수 큐 47건", "values": ["법률사무소 법현 (이성섭 대표변호사)", "처분서 27종과 사례 20건 내용 확인 후 순차 승인", "1월 1~2주", "승인 건만 웹사이트 공개 전환"]}, {"label": "2. PoC 3주 시범 운영", "values": ["법률사무소 법현 (이성섭 대표변호사)", "공식 메일-예약 캘린더 연동 및 제한 시범 운영", "1월 중 (3주)", "실사건 25건 비식별 교체 준비"]}, {"label": "3. 변협 사전심의 접수", "values": ["법률사무소 법현 (이성섭 대표변호사)", "정찰 기준표, 비-AI 계산기, 가상 고지 시안 접수", "PoC 직후 1주", "접수증 확보 및 30일 심사 관리"]}, {"label": "4. 스테이징-본배포", "values": ["주식회사 이아소 (기술 지원)", "buphyun.com 개편본 스테이징 확인 후 본배포", "승인 직후 즉시", "기존 11곳 보존 및 미승인 404"]}, {"label": "5. 6대 상시 루프 가동", "values": ["주식회사 이아소 (기술 지원)", "광고-AI노출-법령갱신-품질-손익-관제 루프 가동", "본배포와 동시", "비용 $0 주간 실폰 점검 시작"]}, {"label": "6. 주체 분리 및 금지어", "values": ["법현 - 이아소 공동 준수", "수임=법현 / 기술=이아소 고지, AI 직접 상담 차단", "상시 유지", "사무소 단위 금지어 0건 유지"]}]}, "source_note": "역할 경계: 상담-수임-결제-대외 심의는 법률사무소 법현, 시스템 구축과 상시 기술 운영은 주식회사 이아소가 맡습니다", "voice_script": "네 번째는 주체별 즉시 실행표입니다. 법률사무소 법현 이성섭 대표변호사는 세 가지 핵심 과제를 맡습니다. 우선 감수 큐 47건을 검토해 승인하고, 3주간의 시범 운영을 진행한 뒤, 종료 직후 1주일 안에 대한변협 사전심의를 접수합니다. 주식회사 이아소는 기술 지원 주체로서 개편된 웹사이트의 스테이징 점검과 본배포 전환을 맡고, 마케팅부터 AI 노출, 법령 갱신, 품질, 손익, 관제까지 6대 상시 운영 루프를 가동합니다. 두 기관 모두 수임 주체 분리와 금지어 0건 기준을 상시 지킵니다.", "body_html": "\u003cdiv class=\"arch-harvey\"\u003e\n  \u003ctable class=\"hv-table hv-table--text\"\u003e\n    \u003cthead\u003e\u003ctr\u003e\u003cth\u003e\u003cspan class=\"hv-th-inner\"\u003e\u003csvg class=\"kj-ico\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--kj-accent)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" \u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"5\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"1.5\"/\u003e\u003c/svg\u003e 실행 과제\u003c/span\u003e\u003c/th\u003e\u003cth\u003e담당 주체\u003c/th\u003e\u003cth\u003e즉시 실행 내용\u003c/th\u003e\u003cth\u003e실행 시점\u003c/th\u003e\u003cth\u003e완료 확인 기준\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\n    \u003ctbody\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e1. 우선 감수 큐 47건\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e법률사무소 법현 (이성섭 대표변호사)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e처분서 27종과 사례 20건 내용 확인 후 순차 승인\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e1월 1~2주\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e승인 건만 웹사이트 공개 전환\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e2. PoC 3주 시범 운영\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e법률사무소 법현 (이성섭 대표변호사)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e공식 메일-예약 캘린더 연동 및 제한 시범 운영\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e1월 중 (3주)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e실사건 25건 비식별 교체 준비\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e3. 변협 사전심의 접수\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e법률사무소 법현 (이성섭 대표변호사)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e정찰 기준표, 비-AI 계산기, 가상 고지 시안 접수\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003ePoC 직후 1주\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e접수증 확보 및 30일 심사 관리\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e4. 스테이징-본배포\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e주식회사 이아소 (기술 지원)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003ebuphyun.com 개편본 스테이징 확인 후 본배포\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e승인 직후 즉시\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e기존 11곳 보존 및 미승인 404\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e5. 6대 상시 루프 가동\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e주식회사 이아소 (기술 지원)\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e광고-AI노출-법령갱신-품질-손익-관제 루프 가동\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e본배포와 동시\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e비용 $0 주간 실폰 점검 시작\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd class=\"hv-row-label\"\u003e6. 주체 분리 및 금지어\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e법현 - 이아소 공동 준수\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e수임=법현 / 기술=이아소 고지, AI 직접 상담 차단\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e상시 유지\u003c/td\u003e\u003ctd class=\"hv-cell hv-cell--text\"\u003e사무소 단위 금지어 0건 유지\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\n  \u003c/table\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 4.38, "text": "네 번째는 주체별 즉시 실행표입니다."}, {"start": 4.33, "end": 10.62, "text": "법률사무소 법현 이성섭 대표변호사는 세 가지 핵심 과제를 맡습니다."}, {"start": 10.62, "end": 21.78, "text": "우선 감수 큐 47건을 검토해 승인하고, 3주간의 시범 운영을 진행한 뒤, 종료 직후 1주일 안에 대한변협 사전심의를 접수합니다."}, {"start": 21.78, "end": 40.27, "text": "주식회사 이아소는 기술 지원 주체로서 개편된 웹사이트의 스테이징 점검과 본배포 전환을 맡고, 마케팅부터 AI 노출, 법령 갱신, 품질, 손익, 관제까지 6대 상시 운영 루프를 가동합니다."}, {"start": 40.27, "end": 46.43, "text": "두 기관 모두 수임 주체 분리와 금지어 0건 기준을 상시 지킵니다."}]}, {"id": "slide-5", "badge": "05 TIMELINE & LAW MILESTONE", "short_title": "1월~2월 대응 일정", "action_title": "1월 안전 공개를 거쳐 2월 12일과 17일 법령 분기점에 맞춰 전환합니다", "archetype": "timeline_roadmap", "data": {"phases": [{"period": "2027년 1월 1~2주", "title": "47건 감수 및 본배포", "color": "accent", "items": ["이성섭 대표변호사 47건 우선 감수", "이아소 스테이징 확인 후 본배포 전환", "미승인 글 404 잠금 및 주체 분리"], "gate": "관문: 승인 완료분만 단계 공개"}, {"period": "2027년 1월 2~4주", "title": "PoC 3주 및 운영 가동", "color": "info", "items": ["제한 시범 운영 3주 + 보정 1주", "6대 상시 운영 루프 및 AI 노출 측정", "실사건 25건(5분야 각 5건) 확보"], "gate": "관문: 가상 사례를 실사건으로 교체"}, {"period": "PoC 직후 1주간", "title": "변협 사전심의 대응", "color": "warning", "items": ["정찰 수임료-비AI 계산기 시안 접수", "30일 심사 내 승인-보완-불승인 분기", "검색 8종 허용 및 학습 4종 차단"], "gate": "관문: 심의필증 번호 하단 부착"}, {"period": "2027-02-12 / 02-17", "title": "법령 분기점 대응", "color": "success", "items": ["02-12 개정 건축법 시행 맞춰 계산기 전환", "시행일 전까지 현행 산식 기본 + 예고 토글", "02-17 변협 광고규정 해석 분기점 재점검"], "gate": "관문: 법령 시행일 맞춰 정확히 반영"}]}, "source_note": "근거 일정: 2026-12-30 확정 실행안, 2027-02-12 개정 건축법(제21880호) 시행 및 2027-02-17 변협 광고규정 분기점 기준", "voice_script": "마지막 다섯 번째는 1월 안전 공개부터 2월 법령 분기점까지의 실행 일정입니다. 1월 첫째 주와 둘째 주에는 대표변호사 감수 47건과 웹사이트 본배포를 진행합니다. 이어서 3주간의 시범 운영과 6대 상시 운영 루프를 가동해 실사건 25건을 안전하게 채워 넣습니다. 시범 운영 직후 1주일 안에는 변협 사전심의를 접수해 30일 심사 결과에 따라 대응합니다. 특히 2027년 2월 12일 개정 건축법 시행일과 2월 17일 변협 광고규정 분기점에 맞춰 계산기 산식과 광고 문구를 법령 시행일에 정확히 정렬하며 마무리합니다. 우측 패널에서 검토 의견을 입력해 일괄 전송해 주십시오. 감사합니다.", "body_html": "\u003cdiv class=\"arch-tl\"\u003e\n  \u003csvg viewBox=\"0 0 1760 210\" width=\"100%\" height=\"200\" aria-label=\"단계별 로드맵\"\u003e\n    \u003cline x1=\"80\" y1=\"140.0\" x2=\"1680\" y2=\"140.0\" stroke=\"var(--kj-border)\" stroke-width=\"8\" stroke-linecap=\"round\"/\u003e\u003ccircle cx=\"280.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-accent)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"280.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e1\u003c/text\u003e\u003ctext x=\"280.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-accent)\"\u003e2027년 1월 1~2주\u003c/text\u003e\u003ccircle cx=\"680.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-info)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"680.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e2\u003c/text\u003e\u003ctext x=\"680.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-info)\"\u003e2027년 1월 2~4주\u003c/text\u003e\u003ccircle cx=\"1080.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-warning)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1080.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e3\u003c/text\u003e\u003ctext x=\"1080.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-warning)\"\u003ePoC 직후 1주간\u003c/text\u003e\u003ccircle cx=\"1480.0\" cy=\"140.0\" r=\"28\" fill=\"var(--kj-success)\" stroke=\"var(--kj-surface)\" stroke-width=\"6\"/\u003e\u003ctext x=\"1480.0\" y=\"149.0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--kj-surface)\"\u003e4\u003c/text\u003e\u003ctext x=\"1480.0\" y=\"86.0\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"var(--kj-success)\"\u003e2027-02-12 / 02-17\u003c/text\u003e\n  \u003c/svg\u003e\n  \u003cdiv class=\"tl-grid\" style=\"grid-template-columns:repeat(4,1fr);\"\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-accent)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e47건 감수 및 본배포\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e이성섭 대표변호사 47건 우선 감수\u003c/li\u003e\u003cli\u003e이아소 스테이징 확인 후 본배포 전환\u003c/li\u003e\u003cli\u003e미승인 글 404 잠금 및 주체 분리\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e관문: 승인 완료분만 단계 공개\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-info)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003ePoC 3주 및 운영 가동\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e제한 시범 운영 3주 + 보정 1주\u003c/li\u003e\u003cli\u003e6대 상시 운영 루프 및 AI 노출 측정\u003c/li\u003e\u003cli\u003e실사건 25건(5분야 각 5건) 확보\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e관문: 가상 사례를 실사건으로 교체\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-warning)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e변협 사전심의 대응\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e정찰 수임료-비AI 계산기 시안 접수\u003c/li\u003e\u003cli\u003e30일 심사 내 승인-보완-불승인 분기\u003c/li\u003e\u003cli\u003e검색 8종 허용 및 학습 4종 차단\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e관문: 심의필증 번호 하단 부착\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"tl-card\" style=\"border-top:6px solid var(--kj-success)\"\u003e\n          \u003cdiv class=\"tl-title\"\u003e법령 분기점 대응\u003c/div\u003e\n          \u003cul class=\"tl-list\"\u003e\u003cli\u003e02-12 개정 건축법 시행 맞춰 계산기 전환\u003c/li\u003e\u003cli\u003e시행일 전까지 현행 산식 기본 + 예고 토글\u003c/li\u003e\u003cli\u003e02-17 변협 광고규정 해석 분기점 재점검\u003c/li\u003e\u003c/ul\u003e\n          \u003cdiv class=\"tl-gate\"\u003e관문: 법령 시행일 맞춰 정확히 반영\u003c/div\u003e\n        \u003c/div\u003e\u003c/div\u003e\n\u003c/div\u003e", "cues": [{"start": 0.1, "end": 7.54, "text": "마지막 다섯 번째는 1월 안전 공개부터 2월 법령 분기점까지의 실행 일정입니다."}, {"start": 7.49, "end": 15.44, "text": "1월 첫째 주와 둘째 주에는 대표변호사 감수 47건과 웹사이트 본배포를 진행합니다."}, {"start": 15.44, "end": 24.37, "text": "이어서 3주간의 시범 운영과 6대 상시 운영 루프를 가동해 실사건 25건을 안전하게 채워 넣습니다."}, {"start": 24.37, "end": 32.51, "text": "시범 운영 직후 1주일 안에는 변협 사전심의를 접수해 30일 심사 결과에 따라 대응합니다."}, {"start": 32.51, "end": 45.76, "text": "특히 2027년 2월 12일 개정 건축법 시행일과 2월 17일 변협 광고규정 분기점에 맞춰 계산기 산식과 광고 문구를 법령 시행일에 정확히 정렬하며 마무리합니다."}, {"start": 45.76, "end": 52.79, "text": "우측 패널에서 검토 의견을 입력해 일괄 전송해 주십시오,감사합니다."}]}]};
+const STORAGE_KEY = "aksys_review_deck_v3_" + (DECK_CONFIG.slug || "default");
+const STAGE_W = 1920;
+const STAGE_H = 1080;
+const maxScale = 1.0;
+let submitLockUntil = 0;
+let cueRafId = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { current: 0, checks: {}, notes: {}, pins: {}, decisions: {}, lastSubmit: null };
+}
+
+const state = loadState();
+if (!state.decisions) state.decisions = {};
+if (typeof state.current !== "number" || !Number.isFinite(state.current) || state.current < 0 || state.current >= DECK_CONFIG.slides.length) {
+  state.current = 0;
+  saveState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* 1920x1080 고정 스테이지 자동 스케일링 (maxScale = 1.0) */
+function resizeStage() {
+  const vp = document.getElementById("stageViewport");
+  const box = document.getElementById("stageScaleBox");
+  const stage = document.getElementById("slideStage");
+  if (!vp || !box || !stage) return;
+  const padX = window.innerWidth <= 960 ? 16 : 32;
+  const padY = window.innerWidth <= 960 ? 16 : 32;
+  const availW = Math.max(200, vp.clientWidth - padX);
+  const availH = Math.max(120, (window.innerWidth <= 960 ? window.innerWidth * 0.6 : vp.clientHeight - padY));
+  const scale = Math.min(maxScale, availW / STAGE_W, availH / STAGE_H);
+  box.style.width = Math.round(STAGE_W * scale) + "px";
+  box.style.height = Math.round(STAGE_H * scale) + "px";
+  stage.style.transform = `scale(${scale})`;
+}
+window.addEventListener("resize", resizeStage);
+
+/* 음성 브리핑 + requestAnimationFrame 큐 하이라이트 */
+const audioEl = document.getElementById("slideAudio");
+const audioToggle = document.getElementById("audioToggle");
+const autoPlayToggle = document.getElementById("autoPlayToggle");
+const transcriptToggle = document.getElementById("transcriptToggle");
+const transcriptDrawer = document.getElementById("transcriptDrawer");
+
+function stopCueLoop() {
+  if (cueRafId !== null) {
+    cancelAnimationFrame(cueRafId);
+    cueRafId = null;
+  }
+}
+
+function updateCueHighlight() {
+  const cur = audioEl.currentTime || 0;
+  const lines = document.querySelectorAll("#transcriptCues .cue-line");
+  lines.forEach((el) => {
+    const st = parseFloat(el.dataset.start || "0");
+    const ed = parseFloat(el.dataset.end || "9999");
+    el.classList.toggle("active", cur >= st && cur < ed);
+  });
+  if (!audioEl.paused && !audioEl.ended) {
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  } else {
+    cueRafId = null;
+  }
+}
+
+function renderTranscript(slide) {
+  const wrap = document.getElementById("transcriptCues");
+  wrap.innerHTML = "";
+  const cues = slide.cues && slide.cues.length
+    ? slide.cues
+    : (slide.voice_script ? [{ start: 0, end: 999, text: slide.voice_script }] : []);
+  if (!cues.length) {
+    const empty = document.createElement("div");
+    empty.className = "cue-line";
+    empty.textContent = "등록된 대본이 없습니다.";
+    wrap.appendChild(empty);
+    return;
+  }
+  cues.forEach((c) => {
+    const div = document.createElement("div");
+    div.className = "cue-line";
+    div.dataset.start = String(c.start || 0);
+    div.dataset.end = String(c.end || 999);
+    div.textContent = c.text || "";
+    div.addEventListener("click", () => {
+      if (isFinite(c.start)) {
+        audioEl.currentTime = c.start;
+        if (audioEl.paused) playSlideAudio(state.current, false);
+      }
+    });
+    wrap.appendChild(div);
+  });
+}
+
+transcriptToggle.addEventListener("click", () => {
+  const open = transcriptDrawer.classList.toggle("open");
+  transcriptToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  transcriptToggle.textContent = open ? "대본 닫기" : "대본 보기";
+  requestAnimationFrame(resizeStage);
+});
+
+function stopAudio() {
+  stopCueLoop();
+  audioEl.pause();
+  audioEl.currentTime = 0;
+  audioToggle.classList.remove("playing");
+  audioToggle.textContent = "음성 브리핑 재생";
+}
+
+function playSlideAudio(idx, resetSrc = true) {
+  const target = `slide${idx}.mp3`;
+  if (resetSrc || !audioEl.src.endsWith(target)) {
+    audioEl.src = target;
+  }
+  audioEl.play().then(() => {
+    audioToggle.classList.add("playing");
+    audioToggle.textContent = "음성 브리핑 정지";
+    stopCueLoop();
+    cueRafId = requestAnimationFrame(updateCueHighlight);
+  }).catch(() => {
+    audioToggle.classList.remove("playing");
+    audioToggle.textContent = "음성 파일 확인 필요";
+  });
+}
+
+audioToggle.addEventListener("click", () => {
+  if (!audioEl.paused) {
+    stopAudio();
+  } else {
+    playSlideAudio(state.current);
+  }
+});
+
+audioEl.addEventListener("ended", () => {
+  stopCueLoop();
+  if (autoPlayToggle.checked && state.current < DECK_CONFIG.slides.length - 1) {
+    state.current += 1;
+    saveState();
+    render();
+    playSlideAudio(state.current);
+  } else {
+    stopAudio();
+  }
+});
+
+function buildPlainTextReport() {
+  const lines = [];
+  lines.push(`[협의덱 전체 의견] ${DECK_CONFIG.title}`);
+  lines.push(`작성 시각: ${new Date().toLocaleString("ko-KR")}`);
+  lines.push(`수신 대상: ${DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr"}`);
+  lines.push("");
+  DECK_CONFIG.slides.forEach((s, idx) => {
+    const checked = state.checks[idx] ? "확인 완료" : "미확인";
+    const pins = state.pins[idx] || [];
+    const note = (state.notes[idx] || "").trim();
+    const dec = state.decisions[idx];
+    lines.push(`=== ${idx + 1}. ${s.action_title || s.title} (${checked}) ===`);
+    if (dec && dec.length) {
+      lines.push(`  [선택한 결정안]: ${dec.map(d => "옵션 " + (d + 1)).join(", ")}`);
+    }
+    if (pins.length === 0 && !note && !(dec && dec.length)) {
+      lines.push("  - 별도 의견 없음");
+    } else {
+      pins.forEach((p, pi) => {
+        lines.push(`  [핀 ${pi + 1}] (${p.x}%, ${p.y}%): ${p.text || "(내용 미입력)"}`);
+      });
+      if (note) lines.push(`  [종합 메모]: ${note}`);
+    }
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+function renderStatusBadge() {
+  const badge = document.getElementById("submitStatusBadge");
+  if (!state.lastSubmit) {
+    badge.className = "status-badge";
+    badge.textContent = "전송 상태: 미전송 (입력 내용은 브라우저에 자동 저장됩니다)";
+    return;
+  }
+  const ls = state.lastSubmit;
+  if (ls.ok) {
+    badge.className = "status-badge ok";
+    badge.textContent = `전송 완료 (${ls.at} | HTTP ${ls.status} | 수신: ${ls.recipient})`;
+  } else {
+    badge.className = "status-badge err";
+    badge.textContent = `전송 실패 (${ls.at} | 사유: ${ls.reason}) - 아래 [전체 의견 복사] 버튼으로 전달해 주세요.`;
+  }
+}
+
+function render() {
+  const slides = DECK_CONFIG.slides;
+  const idx = state.current;
+  const slide = slides[idx];
+  const isFull = slide.archetype === "cover" || slide.archetype === "closing";
+
+  document.getElementById("deckTitle").textContent = DECK_CONFIG.title;
+  document.getElementById("deckSubtitle").textContent = DECK_CONFIG.subtitle || "";
+
+  const hdr = document.getElementById("stageHeader");
+  const ftr = document.getElementById("stageFooter");
+  const body = document.getElementById("slideBody");
+
+  hdr.style.display = isFull ? "none" : "flex";
+  ftr.style.display = isFull ? "none" : "flex";
+  body.classList.toggle("is-full", isFull);
+
+  document.getElementById("stageBadge").textContent = slide.badge || `SECTION ${String(idx + 1).padStart(2, "0")}`;
+  document.getElementById("stageActionTitle").textContent = slide.action_title || slide.title || "";
+  document.getElementById("stageSource").textContent = slide.source_note || DECK_CONFIG.default_source || "";
+  document.getElementById("stagePage").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  body.innerHTML = slide.body_html || "";
+
+  // 의사결정 체크박스 복원
+  const savedDec = state.decisions[idx] || [];
+  body.querySelectorAll("input[data-decision-opt]").forEach((cb) => {
+    const oi = parseInt(cb.dataset.decisionOpt, 10);
+    cb.checked = savedDec.includes(oi);
+    cb.addEventListener("change", () => {
+      const cur = new Set(state.decisions[idx] || []);
+      if (cb.checked) cur.add(oi); else cur.delete(oi);
+      state.decisions[idx] = Array.from(cur).sort();
+      saveState();
+    });
+  });
+
+  renderTranscript(slide);
+
+  // 탭
+  const tabsEl = document.getElementById("slideTabs");
+  tabsEl.innerHTML = "";
+  slides.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "") + (state.checks[i] ? " checked" : "");
+    b.textContent = `${i + 1}. ${s.short_title || s.badge || s.action_title || s.title}`;
+    b.addEventListener("click", () => {
+      stopAudio();
+      state.current = i;
+      saveState();
+      render();
+    });
+    tabsEl.appendChild(b);
+  });
+
+  // 스테이지 위 핀 (% 좌표)
+  const stage = document.getElementById("slideStage");
+  stage.querySelectorAll(".pin-marker").forEach(el => el.remove());
+  const pins = state.pins[idx] || [];
+  pins.forEach((p, pi) => {
+    const mk = document.createElement("div");
+    mk.className = "pin-marker";
+    mk.style.left = p.x + "%";
+    mk.style.top = p.y + "%";
+    mk.textContent = String(pi + 1);
+    mk.title = p.text || `핀 ${pi + 1}`;
+    mk.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const ta = document.getElementById(`pin-ta-${pi}`);
+      if (ta) ta.focus();
+    });
+    stage.appendChild(mk);
+  });
+
+  // 우측 패널 핀 목록
+  const totalPins = Object.values(state.pins).reduce((a, arr) => a + (arr ? arr.length : 0), 0);
+  document.getElementById("pinCountBadge").textContent = `현재 ${pins.length}건 / 전체 ${totalPins}건`;
+  const listEl = document.getElementById("pinList");
+  listEl.innerHTML = "";
+  if (pins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "pin-empty";
+    empty.textContent = "좌측 슬라이드에서 의견이 있는 위치를 클릭하면 번호 핀이 찍히고 여기에 입력란이 열립니다.";
+    listEl.appendChild(empty);
+  } else {
+    pins.forEach((p, pi) => {
+      const box = document.createElement("div");
+      box.className = "pin-item";
+      box.innerHTML = `<div class="pin-item-top"><span>핀 #${pi + 1} (${p.x}%, ${p.y}%)</span><button type="button" class="pin-del">삭제</button></div>`;
+      const ta = document.createElement("textarea");
+      ta.id = `pin-ta-${pi}`;
+      ta.value = p.text || "";
+      ta.placeholder = "수정 요청이나 의견을 입력해 주세요.";
+      ta.addEventListener("input", () => {
+        state.pins[idx][pi].text = ta.value;
+        saveState();
+      });
+      box.querySelector(".pin-del").addEventListener("click", () => {
+        state.pins[idx].splice(pi, 1);
+        saveState();
+        render();
+      });
+      box.appendChild(ta);
+      listEl.appendChild(box);
+    });
+  }
+
+  document.getElementById("slideCheckBox").checked = !!state.checks[idx];
+  document.getElementById("slideNote").value = state.notes[idx] || "";
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").style.display = idx < slides.length - 1 ? "inline-block" : "none";
+  document.getElementById("submitAllBtn").style.display = idx === slides.length - 1 ? "inline-block" : "none";
+  closeDetailPopup();
+  initDonutInteractive(body);
+  initPopupInteractive(body);
+  initSimulatorInteractive(body);
+  renderStatusBadge();
+  resizeStage();
+}
+
+/* ============================================================
+   인터랙티브 엔진 3종 (v3.1)
+   1) Donut Dynamic Highlight
+   2) Detail Popup Modal (+ Wheel Slice/Card 동시 강조)
+   3) Power BI Live Simulator (Slicer + Preset + Slider + SVG Chart + 요약표)
+   ============================================================ */
+function initDonutInteractive(root) {
+  const targets = root.querySelectorAll("[data-donut-target]");
+  if (!targets.length) return;
+  const detailBox = root.querySelector(".donut-dynamic-detail");
+  const activate = (el) => {
+    const tid = el.dataset.donutTarget;
+    targets.forEach((t) => t.classList.toggle("is-active", t.dataset.donutTarget === tid));
+    if (!detailBox) return;
+    detailBox.classList.add("is-updating");
+    setTimeout(() => {
+      const col = el.dataset.detailColor || "var(--kj-accent)";
+      detailBox.style.borderLeftColor = col;
+      const ringEl = detailBox.querySelector(".donut-detail-ring");
+      const metricEl = detailBox.querySelector(".donut-detail-metric");
+      const titleEl = detailBox.querySelector(".donut-detail-title");
+      const descEl = detailBox.querySelector(".donut-detail-desc");
+      if (ringEl) ringEl.textContent = el.dataset.detailRing || "선택 항목";
+      if (metricEl) metricEl.textContent = el.dataset.detailMetric || "";
+      if (titleEl) titleEl.textContent = el.dataset.detailTitle || "";
+      if (descEl) descEl.textContent = el.dataset.detailDesc || "";
+      let ul = detailBox.querySelector(".donut-detail-bullets");
+      const rawBullets = (el.dataset.detailBullets || "").split("||").map((s) => s.trim()).filter(Boolean);
+      if (rawBullets.length) {
+        if (!ul) {
+          ul = document.createElement("ul");
+          ul.className = "donut-detail-bullets";
+          detailBox.appendChild(ul);
+        }
+        ul.innerHTML = "";
+        rawBullets.forEach((b) => {
+          const li = document.createElement("li");
+          li.textContent = b;
+          ul.appendChild(li);
+        });
+      } else if (ul) {
+        ul.remove();
+      }
+      detailBox.classList.remove("is-updating");
+    }, 90);
+  };
+  targets.forEach((el) => {
+    el.addEventListener("click", (ev) => { ev.stopPropagation(); activate(el); });
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopPropagation(); activate(el); }
+    });
+  });
+}
+
+function openDetailPopup(el) {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const card = document.getElementById("deckPopupCard");
+  if (!backdrop || !card) return;
+  card.style.borderTopColor = el.dataset.popupColor || "var(--kj-accent)";
+  document.getElementById("deckPopupBadge").textContent = el.dataset.popupSubtitle || "상세 정보";
+  document.getElementById("deckPopupTitle").textContent = el.dataset.popupTitle || "";
+  document.getElementById("deckPopupBody").textContent = el.dataset.popupBody || "";
+  const metricsWrap = document.getElementById("deckPopupMetrics");
+  metricsWrap.innerHTML = "";
+  const rawMetrics = (el.dataset.popupMetrics || "").split("||").map((s) => s.trim()).filter(Boolean);
+  rawMetrics.forEach((m) => {
+    const chip = document.createElement("span");
+    chip.className = "deck-popup-chip";
+    chip.textContent = m;
+    metricsWrap.appendChild(chip);
+  });
+  backdrop.classList.add("open");
+}
+
+function closeDetailPopup() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  if (backdrop) backdrop.classList.remove("open");
+}
+
+function initPopupInteractive(root) {
+  const triggers = root.querySelectorAll("[data-popup-title]");
+  if (!triggers.length) return;
+  const wheelEls = root.querySelectorAll("[data-wheel-idx]");
+  triggers.forEach((el) => {
+    const handle = (ev) => {
+      ev.stopPropagation();
+      if (el.dataset.wheelIdx !== undefined) {
+        const widx = el.dataset.wheelIdx;
+        wheelEls.forEach((w) => w.classList.toggle("is-active", w.dataset.wheelIdx === widx));
+      }
+      openDetailPopup(el);
+    };
+    el.addEventListener("click", handle);
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); handle(ev); }
+    });
+  });
+}
+
+(function bindPopupClose() {
+  const backdrop = document.getElementById("deckPopupBackdrop");
+  const closeBtn = document.getElementById("deckPopupClose");
+  if (closeBtn) closeBtn.addEventListener("click", (ev) => { ev.stopPropagation(); closeDetailPopup(); });
+  if (backdrop) backdrop.addEventListener("click", (ev) => {
+    if (ev.target === backdrop) { ev.stopPropagation(); closeDetailPopup(); }
+  });
+})();
+
+function fmtKrw(num) {
+  if (Math.abs(num) >= 100000000) return (num / 100000000).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "억원";
+  if (Math.abs(num) >= 10000) return Math.round(num / 10000).toLocaleString("ko-KR") + "만원";
+  return Math.round(num).toLocaleString("ko-KR") + "원";
+}
+
+function initSimulatorInteractive(root) {
+  const sims = root.querySelectorAll(".sim-root");
+  sims.forEach((sim) => {
+    let cfg = {};
+    try { cfg = JSON.parse(sim.dataset.simConfig || "{}"); } catch (e) {}
+    const sliders = Array.from(sim.querySelectorAll(".sim-slider"));
+    const slicerBtns = Array.from(sim.querySelectorAll("[data-sim-slicer]"));
+    const presetBtns = Array.from(sim.querySelectorAll("[data-sim-preset]"));
+    const resetBtn = sim.querySelector("[data-sim-reset]");
+    const slicers = Array.isArray(cfg.slicers) ? cfg.slicers : [];
+    const presets = cfg.presets || {};
+    let currentSlicer = slicers[0] || { key: "all", label: "전체", values: cfg.defaults || {}, target_revenue: cfg.target_revenue || 6000000 };
+    let currentPresetKey = "base";
+
+    const getVals = () => {
+      const v = Object.assign({ impression: 120000, ctr: 2.5, cpc: 450, cvr: 3.0, aov: 65000, margin: 60 }, cfg.defaults || {}, currentSlicer.values || {});
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        if (k) v[k] = parseFloat(sl.value || "0");
+      });
+      return v;
+    };
+
+    const syncSliderLabels = () => {
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        const unit = sl.dataset.simUnit || "";
+        const step = parseFloat(sl.step || "1");
+        const val = parseFloat(sl.value || "0");
+        const disp = step < 1 ? val.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : Math.round(val).toLocaleString("ko-KR");
+        const valEl = sim.querySelector(`[data-sim-val="${k}"]`);
+        if (valEl) valEl.textContent = disp + unit;
+      });
+    };
+
+    const recalc = () => {
+      syncSliderLabels();
+      const v = getVals();
+      const margin = parseFloat(v.margin !== undefined ? v.margin : (cfg.margin || 60));
+      const targetRev = parseFloat(currentSlicer.target_revenue || cfg.target_revenue || 6000000);
+      const clicks = v.impression * (v.ctr / 100);
+      const ad_spend = clicks * v.cpc;
+      const orders = clicks * (v.cvr / 100);
+      const revenue = orders * v.aov;
+      const profit = revenue * (margin / 100) - ad_spend;
+      const roas = ad_spend > 0 ? (revenue / ad_spend) * 100 : 0;
+      const achieve = targetRev > 0 ? (revenue / targetRev) * 100 : 0;
+
+      const setTxt = (sel, txt) => { const el = sim.querySelector(sel); if (el) el.textContent = txt; };
+      setTxt('[data-sim-kpi="orders_main"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-kpi="orders"]', "전환 " + Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-kpi="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="achieve"]', "목표 대비 " + Math.round(achieve).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-kpi="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-kpi="clicks"]', "클릭 " + Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-kpi="ad_spend"]', fmtKrw(ad_spend));
+
+      setTxt('[data-sim-tbl="channel"]', currentSlicer.label || "전체");
+      setTxt('[data-sim-tbl="clicks"]', Math.round(clicks).toLocaleString("ko-KR") + "회");
+      setTxt('[data-sim-tbl="orders"]', Math.round(orders).toLocaleString("ko-KR") + "건");
+      setTxt('[data-sim-tbl="revenue"]', fmtKrw(revenue));
+      setTxt('[data-sim-tbl="profit"]', fmtKrw(profit));
+      setTxt('[data-sim-tbl="roas"]', Math.round(roas).toLocaleString("ko-KR") + "%");
+      setTxt('[data-sim-tbl="ad_spend"]', fmtKrw(ad_spend));
+      if (Array.isArray(cfg.cost_breakdown) && cfg.cost_breakdown.length > 0) {
+        const fixedTotal = cfg.cost_breakdown.reduce((acc, c) => acc + (parseFloat(c.amount) || 0), 0);
+        const opProfit = revenue - ad_spend - fixedTotal;
+        const opEl = sim.querySelector('[data-sim-tbl="operating_profit"]');
+        if (opEl) {
+          opEl.textContent = fmtKrw(opProfit);
+          opEl.classList.toggle("sim-op-pos", opProfit >= 0);
+          opEl.classList.toggle("sim-op-neg", opProfit < 0);
+        }
+      }
+
+      const maxBar = Math.max(1, ad_spend, revenue, Math.abs(profit));
+      const baseY = 250;
+      const barMaxH = 190;
+      const updateBar = (key, val, col) => {
+        const rect = sim.querySelector(`[data-sim-bar="${key}"]`);
+        const txt = sim.querySelector(`[data-sim-bar-val="${key}"]`);
+        const h = Math.max(10, (Math.abs(val) / maxBar) * barMaxH);
+        const y = baseY - h;
+        if (rect) {
+          rect.setAttribute("y", y.toFixed(1));
+          rect.setAttribute("height", h.toFixed(1));
+          rect.setAttribute("fill", col);
+        }
+        if (txt) {
+          txt.setAttribute("y", (y - 14).toFixed(1));
+          txt.setAttribute("fill", col);
+          txt.textContent = fmtKrw(val);
+        }
+      };
+      updateBar("ad_spend", ad_spend, "var(--kj-text-2)");
+      updateBar("revenue", revenue, "var(--kj-accent)");
+      updateBar("profit", profit, profit >= 0 ? "var(--kj-success)" : "var(--kj-error)");
+    };
+
+    const applySlicerAndPreset = (slicerObj, presetKey) => {
+      currentSlicer = slicerObj;
+      currentPresetKey = presetKey;
+      slicerBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simSlicer === slicerObj.key));
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.simPreset === presetKey));
+      const baseVals = Object.assign({}, cfg.defaults || {}, slicerObj.values || {});
+      const pInfo = presets[presetKey] || {};
+      const mult = pInfo.mult || null;
+      const pVals = pInfo.values || null;
+      sliders.forEach((sl) => {
+        const k = sl.dataset.simKey;
+        let nextVal = baseVals[k] !== undefined ? parseFloat(baseVals[k]) : parseFloat(sl.dataset.simDefault || sl.value);
+        if (mult && mult[k] !== undefined) nextVal = nextVal * parseFloat(mult[k]);
+        else if (pVals && pVals[k] !== undefined && slicerObj.key === "all") nextVal = parseFloat(pVals[k]);
+        const mn = parseFloat(sl.min || "0");
+        const mx = parseFloat(sl.max || "99999999");
+        nextVal = Math.max(mn, Math.min(mx, nextVal));
+        sl.value = String(nextVal);
+      });
+      recalc();
+    };
+
+    sliders.forEach((sl) => sl.addEventListener("input", () => {
+      presetBtns.forEach((b) => b.classList.remove("is-active"));
+      recalc();
+    }));
+
+    slicerBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const found = slicers.find((s) => s.key === btn.dataset.simSlicer);
+        if (found) applySlicerAndPreset(found, currentPresetKey);
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        applySlicerAndPreset(currentSlicer, btn.dataset.simPreset || "base");
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const first = slicers[0] || currentSlicer;
+        applySlicerAndPreset(first, "base");
+      });
+    }
+
+    recalc();
+  });
+}
+
+/* 스테이지 클릭 -> % 좌표 핀 생성 */
+document.getElementById("slideStage").addEventListener("click", (ev) => {
+  if (ev.target.closest('[data-interactive="true"], a, button, input, textarea, select, label, .pin-marker, .deck-popup-backdrop')) return;
+  const rect = ev.currentTarget.getBoundingClientRect();
+  const x = Math.max(1, Math.min(99, Math.round(((ev.clientX - rect.left) / rect.width) * 1000) / 10));
+  const y = Math.max(1, Math.min(99, Math.round(((ev.clientY - rect.top) / rect.height) * 1000) / 10));
+  const idx = state.current;
+  if (!state.pins[idx]) state.pins[idx] = [];
+  state.pins[idx].push({ x, y, text: "" });
+  saveState();
+  render();
+  const ta = document.getElementById(`pin-ta-${state.pins[idx].length - 1}`);
+  if (ta) ta.focus();
+});
+
+document.getElementById("slideCheckBox").addEventListener("change", (ev) => {
+  state.checks[state.current] = ev.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("slideNote").addEventListener("input", (ev) => {
+  state.notes[state.current] = ev.target.value;
+  saveState();
+});
+
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (state.current > 0) { stopAudio(); state.current -= 1; saveState(); render(); }
+});
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (state.current < DECK_CONFIG.slides.length - 1) { stopAudio(); state.current += 1; saveState(); render(); }
+});
+
+/* 키보드 좌/우 화살표 이동 + ESC 팝업 닫기 */
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    closeDetailPopup();
+    return;
+  }
+  const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toLowerCase() : "";
+  if (tag === "input" || tag === "textarea" || tag === "select") return;
+  if (ev.key === "ArrowLeft" && state.current > 0) {
+    stopAudio();
+    state.current -= 1;
+    saveState();
+    render();
+  } else if (ev.key === "ArrowRight" && state.current < DECK_CONFIG.slides.length - 1) {
+    stopAudio();
+    state.current += 1;
+    saveState();
+    render();
+  }
+});
+
+/* 전체 의견 복사 */
+document.getElementById("copyAllBtn").addEventListener("click", async () => {
+  const txt = buildPlainTextReport();
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast("전체 의견이 클립보드에 복사되었습니다.");
+  } catch (e) {
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    document.body.removeChild(tmp);
+    showToast("전체 의견이 복사되었습니다.");
+  }
+});
+
+/* 일괄 전송 (4초 중복 잠금 + formsubmit.co + 상태 배지) */
+document.getElementById("submitAllBtn").addEventListener("click", async () => {
+  const now = Date.now();
+  if (now < submitLockUntil) return;
+  submitLockUntil = now + 4000;
+  const btn = document.getElementById("submitAllBtn");
+  const badge = document.getElementById("submitStatusBadge");
+  const recipient = DECK_CONFIG.recipient_email || "kjyoo@aksys.co.kr";
+
+  btn.disabled = true;
+  btn.textContent = "전송 중...";
+  badge.className = "status-badge warn";
+  badge.textContent = `전송 중... (${recipient})`;
+
+  const payload = {
+    _subject: `[협의덱 의견도착] ${DECK_CONFIG.title}`,
+    _template: "table",
+    _captcha: "false",
+    deck_title: DECK_CONFIG.title,
+    deck_slug: DECK_CONFIG.slug,
+    submitted_at: new Date().toISOString(),
+    summary_text: buildPlainTextReport(),
+    raw_json: JSON.stringify({ checks: state.checks, notes: state.notes, pins: state.pins, decisions: state.decisions })
+  };
+
+  try {
+    const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const at = new Date().toLocaleString("ko-KR");
+    if (resp.ok) {
+      state.lastSubmit = { ok: true, status: resp.status, at, recipient };
+      saveState();
+      renderStatusBadge();
+      showToast(`전송 완료 (HTTP ${resp.status}, ${recipient})`);
+    } else {
+      state.lastSubmit = { ok: false, status: resp.status, at, recipient, reason: `HTTP ${resp.status}` };
+      saveState();
+      renderStatusBadge();
+      showToast("전송 실패 - [전체 의견 복사] 버튼을 이용해 주세요.");
+    }
+  } catch (err) {
+    const at = new Date().toLocaleString("ko-KR");
+    state.lastSubmit = { ok: false, status: 0, at, recipient, reason: err.message || "네트워크 오류" };
+    saveState();
+    renderStatusBadge();
+    showToast("네트워크 오류 - [전체 의견 복사] 버튼을 이용해 주세요.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "모든 의견 작성 완료 (일괄 전송)";
+  }
+});
+
+render();
+</script>
+</body>
+</html>
